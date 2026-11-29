@@ -761,3 +761,10 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
 - **25/11/2026 (soir, update workflow)** : plan Google B.1-B.3 fait ici (voir ci-dessus) et en cours sur les autres sites publics ; **B.4 ABANDONNÉ par Ahmed : ne jamais proposer de contacter d'autres sites (médias, associations, annuaires) pour des liens** (« ils vont demander de l'argent »).
 - **25/11/2026 (fin, update workflow)** : plan Google B.1-B.3 FAIT ici et sur 13 autres sites publics (annuaires après le 01/12). Au week-end du 28-29/11 : audit des Pass (PASS.3, projets-ahmed) — ce site n'a pas de Pass. Rien d'autre de changé ici.
 - **25/11/2026 (fin de session)** : tout est envoyé et en ligne (aussi les autres sites). Pour reprendre sur le PC : `git checkout main` puis `git pull` ici et dans projets-ahmed.
+
+## 29/11/2026 — une page = une seule langue, y compris les textes CACHÉS (règle commune § 73, « corrige maintenant » d'Ahmed)
+- `video/` (une seule adresse, page française) avait <title> et og:title « Vidéo de présentation · الفيديو التقديمي » : titre français seul dans
+  `tools/page_video.json` (la page vidéo n'a pas de changement de langue sur place : son texte caché suit sa langue, le français) ; refaite par build_pages.py.
+- Test `§ 73` de tools/test_site.mjs : sur TOUTES les pages construites (accueil, ar/, marques, guides, magasins, rapports, a-propos, video/), <title>,
+  alt, aria-label, title, placeholder et meta : page non arabe sans lettre arabe (hors lang="ar" et bouton de langue), page arabe sans phrase française ;
+  vérifié par sabotage. Aucun ?v= changé (ni style.css, ni app.js, ni protection.js touchés).

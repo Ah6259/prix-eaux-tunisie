@@ -818,5 +818,39 @@ for (const [f, url, adresse] of [["index.html", "https://hygiene.clicvia.com/", 
     && a.dataset.lienSite === "eau-hygiene" && ouvert && comptes.length === 1 && comptes[0].path === "lien-site/eau-hygiene" && comptes[0].event === true);
 }
 
+// UNE PAGE = UNE SEULE LANGUE, Y COMPRIS LES TEXTES CACHÉS (règle commune § 73, 29/11/2026 ; défaut vu : <title> et og:title de video/
+// « Vidéo de présentation · الفيديو التقديمي » sur une page française) : sur TOUTES les pages construites (accueil, ar/, marques, guides,
+// magasins, rapports, a-propos, video/…), <title> (page et SVG), alt, aria-label, title, placeholder et meta (description, og, twitter) :
+// page non arabe = aucune lettre arabe (hors élément marqué lang="ar" et bouton de langue) ; page arabe = aucune phrase française.
+{
+  const ARABE = /[؀-ۿ]/;
+  const PETITS = /^(le|la|les|des|du|de|une|un|pour|avec|sur|dans|ou|et|au|aux|vos|votre|voir|par|est|en)$/i;
+  const phraseFr = v => { const t = v.replace(/&[a-z#0-9]+;/gi, " "); if (ARABE.test(t)) return false;
+    const m = t.match(/[A-Za-zÀ-ÿ’']{2,}/g) || []; return m.length >= 3 && m.some(w => PETITS.test(w)) && /[a-zàâçéèêëîïôûù]{3}/.test(t); };
+  const caches = h => { const out = [], sans = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
+    for (const m of sans.matchAll(/<title\b([^>]*)>([^<]*)<\/title>/g)) if (!/\blang="/.test(m[1])) out.push(["title", m[2]]);
+    for (const m of sans.matchAll(/<[a-zA-Z][^<>]*>/g)) { const b = m[0];
+      if (/\slang="/.test(b) && !/^<html\b/i.test(b)) continue;
+      if (/class="[^"]*\b(?:langue-btn|lang-btn|btn-langue|langues?)\b|\shreflang=|data-autre-langue|href="[^"]*(?:(?:^|\/)ar\/|[?&]lang=)/.test(b)) continue;
+      for (const a of b.matchAll(/\s(alt|aria-label|title|placeholder)="([^"]*)"/g)) out.push([a[1], a[2]]);
+      if (/^<meta\b/.test(b) && /(?:name|property)="(?:description|og:title|og:description|og:image:alt|twitter:title|twitter:description)"/.test(b)) {
+        const c = b.match(/\scontent="([^"]*)"/); if (c) out.push(["meta", c[1]]); } }
+    return out; };
+  const pages = [];
+  (function parcourir(d) { for (const n of readdirSync(join(root, d))) { const p = d ? d + "/" + n : n;
+    if (["node_modules", ".git", "tools", "assets", "data"].includes(n) || n.startsWith(".")) continue;
+    if (statSync(join(root, p)).isDirectory()) parcourir(p); else if (n.endsWith(".html")) pages.push(p); } })("");
+  const ko = [];
+  for (const p of pages) {
+    const h = lire(p), lang = (h.match(/<html[^>]*\slang="([^"]+)"/) || [])[1] || "";
+    for (const [k, v0] of caches(h)) {
+      const v = v0.replace(/“[^”]*”|«[^»]*»|"[^"]*"/g, " ");
+      if (lang === "ar" ? phraseFr(v) : ARABE.test(v)) ko.push(`${p} ${k} « ${v0.slice(0, 50)} »`);
+    }
+  }
+  check(`§ 73 : textes cachés (title, alt, aria-label, placeholder, meta) dans la langue de chaque page (${pages.length} pages) ${ko.slice(0, 3).join(" | ")}`,
+    pages.length > 80 && pages.includes("video/index.html") && !ko.length);
+}
+
 console.log(erreurs ? `\n${erreurs} PROBLÈME(S)` : "\nTOUT PASSE");
 process.exit(erreurs ? 1 : 0);
