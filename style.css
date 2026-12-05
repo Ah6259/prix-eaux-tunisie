@@ -1058,3 +1058,21 @@ html[dir="rtl"] .page-hero h1{line-height:1.35}
 .courbe-axe{stroke:var(--line); stroke-width:1}
 .courbe-txt{fill:var(--muted); font-size:10px}
 .prix-max{margin:10px 0 0; text-align:center; font-size:13px; color:var(--muted)}
+
+/* DESIGN.1 (§ 77, 05/12/2026 : amélioration de voiture.clicvia.com faite sur tous les sites) :
+   1. en-tête au téléphone : le titre (lien) ne passe plus sous les boutons « ع » et Partager (marge au lieu d'un remplissage) ;
+   2. carte « La moins chère » : le bouton Partager est sous le lien de la carte, plus posé dessus (même carte verte) ;
+   3. liens du pied à 44 px, nom des marques et « Signaler un prix vu en magasin » à 24 px au moins (19-23 px avant),
+      sans faire bouger la mise en page ; texte des sources du pied = un paragraphe (liens dans le texte). */
+@media (max-width:560px){
+  .titre, html[dir="rtl"] .titre{padding-inline-end:0; margin-inline-end:88px; flex-basis:calc(100% - 88px)}
+}
+.top-carte{display:flex; flex-direction:column; background:var(--best-soft); border:1.5px solid var(--best); border-radius:13px}
+.top-carte .top-gagnant{background:none; border:0; padding-bottom:4px}
+.top-carte .top-detail, html[dir="rtl"] .top-carte .top-detail{padding-right:0; padding-left:0}
+.top-carte .top-partage{position:static; align-self:flex-end; margin:0 14px 10px}
+.pied-nav{gap:0 16px}
+.pied-nav a{min-height:44px; display:inline-flex; align-items:center}
+.marque-lien{padding-block:2px}
+.sig-btn{padding-block:3px; margin-block:-3px}
+p.pied-sources{margin:0 0 6px}

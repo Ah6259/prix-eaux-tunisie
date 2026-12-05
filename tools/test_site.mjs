@@ -884,5 +884,15 @@ for (const [f, url, adresse] of [["index.html", "https://hygiene.clicvia.com/", 
     avec > 0 && !ko.length);
 }
 
+// DESIGN.1 (§ 77, 05/12/2026) : rien qui se chevauche dans l'en-tête et la carte « La moins chère », cibles à toucher ≥ 24 px
+{ const st = lire("style.css"), ix = lire("index.html");
+  check("DESIGN.1 : en-tête au téléphone, le titre ne passe plus sous les boutons (marge, pas de remplissage, aussi en arabe)",
+    /\.titre, html\[dir="rtl"\] \.titre\{padding-inline-end:0; margin-inline-end:88px; flex-basis:calc\(100% - 88px\)\}/.test(st));
+  check("DESIGN.1 : carte « La moins chère », bouton Partager sous le lien (plus posé dessus)", /\.top-carte \.top-partage\{position:static/.test(st) && /\.top-carte\{display:flex; flex-direction:column/.test(st));
+  check("DESIGN.1 : liens du pied à 44 px, nom des marques et « Signaler un prix » à 24 px au moins",
+    /\.pied-nav a\{min-height:44px/.test(st) && /\.marque-lien\{padding-block:2px\}/.test(st) && /\.sig-btn\{padding-block:3px; margin-block:-3px\}/.test(st));
+  check("DESIGN.1 : texte des sources du pied = un paragraphe (liens dans le texte)", /<p class="pied-sources" id="foot"><\/p>/.test(ix));
+}
+
 console.log(erreurs ? `\n${erreurs} PROBLÈME(S)` : "\nTOUT PASSE");
 process.exit(erreurs ? 1 : 0);
