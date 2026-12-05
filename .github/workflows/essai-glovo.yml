@@ -1,7 +1,7 @@
 name: Essai Glovo (silencieux)
 
-# Essai demandé par Ahmed le 22/11/2026 (« fais ») : lit chaque jour le rayon eaux de 3 magasins sur Glovo
-# (Monoprix Tunis, Carrefour Market Sousse, Aziza Gabès) et l'enregistre dans tools/essai/glovo.json.
+# Essai demandé par Ahmed le 22/11/2026 (« fais ») : lit chaque jour le rayon eaux de 6 magasins sur Glovo
+# (Monoprix Tunis, Sfax et Sousse, Carrefour Market Sousse, Aziza Gabès et Tunis) et l'enregistre dans tools/essai/glovo.json.
 # RIEN n'est affiché sur le site. Comparaison Carrefour (Glovo) / carrefour.tn pour vérifier que les prix Glovo sont justes.
 on:
   schedule:

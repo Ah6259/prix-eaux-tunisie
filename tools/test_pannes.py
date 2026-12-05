@@ -367,6 +367,18 @@ _lit = [k for k in RETIREES if f"def {k}(" in _code or f"{k}.json" in _code or f
 resultats.append((not _lit and set(c.ENSEIGNES) == set(NOMS) and set(c.MINIMUM_OFFRES) <= set(NOMS),
                   "Le robot ne lit plus Otrity ni Monoprix (retirés le 23/10/2026)",
                   "aucune fonction, aucun fichier, aucune clé d'enseigne retirée dans collect_prices.py", str(_lit or "rien"), "—"))
+# Essai silencieux Glovo (05/12/2026, idée 7) : magasin SANS catalogue ce jour = noté à part, jamais une panne
+import essai_glovo as EG  # noqa: E402
+_tuile = '<h3 class="ItemTile_title__a">Safia 1,5 L</h3><div class="ItemTile_priceContainer__b"><span>0,690 DT</span></div>'
+_cas = [EG.etat_page(_tuile, EG.produits(_tuile)),
+        EG.etat_page("<html><title>Glovo</title></html>", []),
+        EG.etat_page('<a href="?content=eaux-c.1">Eaux</a><div class="ItemTile_x">nouveau format</div>', []),
+        EG.etat_page("", [], "URLError: timeout")]
+_ids = [m["id"] for m in EG.MAGASINS]
+resultats.append((_cas == ["ok", "sans_catalogue", "panne", "panne"] and len(_ids) == len(set(_ids))
+                  and {"monoprix-sfax", "monoprix-sousse", "aziza-tunis"} <= set(_ids),
+                  "Essai Glovo : magasin sans catalogue ce jour noté à part d'une vraie panne ; Monoprix Sfax / Sousse et Aziza Tunis lus",
+                  "ok, sans_catalogue, panne (format changé), panne (injoignable)", str(_cas), "—"))
 n_ok = sum(r[0] for r in resultats)
 print(f"\n{n_ok}/{len(resultats)} scénarios réussis")
 sys.exit(0 if n_ok == len(resultats) else 1)

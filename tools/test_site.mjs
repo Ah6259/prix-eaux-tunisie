@@ -629,6 +629,8 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
     ["questions fréquentes", /class="faq"/.test(acc), /Questions fréquentes/],
     ["votre avis", /id="avis-form"/.test(acc), /Votre avis/],
     ["pages des marques", ex("marque"), /Une page par marque/],
+    ["courbe du prix de la stika (pages marques, 30 jours)", existsSync(join(root, "marque")) && readdirSync(join(root, "marque")).some(m => existsSync(join(root, "marque", m, "index.html")) && /class="courbe-stika"/.test(lire(`marque/${m}/index.html`))), /courbe du prix de la stika<\/b> sur les 30 derniers jours/],
+    ["prix maximum officiels (sous le classement)", /class="prix-max"/.test(acc), /Prix maximum officiels<\/b>[\s\S]{0,120}19\/08\/2026/],
     ["pages des magasins", ex("prix-eau-carrefour/index.html") && ex("prix-eau-geant/index.html"), /href="\.\.\/prix-eau-carrefour\/"[\s\S]*href="\.\.\/prix-eau-geant\/"/],
     ["prix de la stika", ex("prix-stika/index.html"), /href="\.\.\/prix-stika\/"/],
     ["quelle eau choisir", ex("quelle-eau/index.html"), /href="\.\.\/quelle-eau\/"/],
@@ -850,6 +852,36 @@ for (const [f, url, adresse] of [["index.html", "https://hygiene.clicvia.com/", 
   }
   check(`§ 73 : textes cachés (title, alt, aria-label, placeholder, meta) dans la langue de chaque page (${pages.length} pages) ${ko.slice(0, 3).join(" | ")}`,
     pages.length > 80 && pages.includes("video/index.html") && !ko.length);
+}
+
+// ---- 05/12/2026 (idées 3 et 12 du carnet, « fais tout » d'Ahmed) : prix maximum officiels sous le classement (FR + AR) et
+//      courbe du prix de la stika sur chaque page marque (30 derniers jours de data/historique.json, ≥ 3 jours, SVG sans script)
+{
+  const acc = lire("index.html"), accAr = lire("ar/index.html");
+  const pm = (acc.match(/<p class="prix-max">([^<]*)<\/p>/) || [])[1] || "", pmAr = (accAr.match(/<p class="prix-max">([^<]*)<\/p>/) || [])[1] || "";
+  check("prix maximum officiels : une ligne sous le classement, FR (0,600 · 0,800 · 0,850 · 0,950 DT, 19/08/2026) et AR (en arabe)",
+    /0,5 L 0,600 · 1 L 0,800 · 1,5 L 0,850 · 2 L 0,950 DT/.test(pm) && /19\/08\/2026/.test(pm)
+    && acc.indexOf('class="prix-max"') > acc.indexOf('id="compare"') && /[\u0600-\u06FF]/.test(pmAr) && /0,850/.test(pmAr) && !/Prix maximum/.test(pmAr));
+  const histo = JSON.parse(lire("data/historique.json")).serie || [];
+  const fin = histo.length ? histo.map(j => j.date).sort().at(-1) : "";
+  const debut = fin ? new Date(Date.parse(fin) - 29 * 864e5).toISOString().slice(0, 10) : "";
+  const eaux = JSON.parse(lire("data/eaux.json"));
+  let avec = 0; const ko = [];
+  for (const b of eaux.brands) {
+    const n = histo.filter(j => j.date >= debut && (j.parMarque || {})[b.name]).length;
+    for (const [f, ar] of [[`marque/${b.id}/index.html`, false], [`ar/marque/${b.id}/index.html`, true]]) {
+      if (!existsSync(join(root, f))) continue;
+      const h = lire(f), fig = (h.match(/<figure class="courbe-stika">[\s\S]*?<\/figure>/) || [])[0] || "";
+      if (n < 3) { if (fig) ko.push(f + " : courbe avec moins de 3 jours"); continue; }
+      const pts = (fig.match(/<circle class="courbe-pt"/g) || []).length, t = (fig.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+      if (pts !== n) ko.push(`${f} : ${pts} points au lieu de ${n}`);
+      if (ar ? !/[\u0600-\u06FF]/.test(t) || /\bsur\b|\bjours\b/.test(t) : /[\u0600-\u06FF]/.test(t) || !/jours/.test(t)) ko.push(f + " : titre de la courbe pas dans la langue de la page");
+      if (/<script|\son[a-z]+=/.test(fig) || /NaN|undefined/.test(fig)) ko.push(f + " : script ou NaN dans la courbe");
+      if (!ar) avec++;
+    }
+  }
+  check(`pages marques : courbe du prix de la stika sur 30 jours (${avec} marques), un point par jour de prix, rien sous 3 jours, titre dans la langue de la page ${ko.slice(0, 3).join(" | ")}`,
+    avec > 0 && !ko.length);
 }
 
 console.log(erreurs ? `\n${erreurs} PROBLÈME(S)` : "\nTOUT PASSE");

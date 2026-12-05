@@ -1048,3 +1048,13 @@ html[dir="rtl"] .page-hero h1{line-height:1.35}
   .langue-btn .lb-long{display:none} .langue-btn .lb-court{display:inline}
   .titre, html[dir="rtl"] .titre{padding-inline-end:88px}
 }
+
+/* 05/12/2026 : courbe du prix de la stika sur les pages marques (idée 12) et prix maximum officiels sous le classement (idée 3) */
+.courbe-stika{margin:14px 0 0; max-width:680px}
+.courbe-stika h2{font-size:17px; margin:0 0 6px}
+.courbe{display:block; width:100%; max-width:480px; height:auto; color:var(--accent)}
+.courbe-ligne{fill:none; stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round}
+.courbe-pt{fill:currentColor}
+.courbe-axe{stroke:var(--line); stroke-width:1}
+.courbe-txt{fill:var(--muted); font-size:10px}
+.prix-max{margin:10px 0 0; text-align:center; font-size:13px; color:var(--muted)}

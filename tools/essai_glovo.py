@@ -8,7 +8,8 @@ RIEN n'est affiché sur le site : c'est seulement pour vérifier, pendant quelqu
   2. que les prix Glovo ressemblent aux vrais prix : on compare Carrefour Market Sousse (Glovo)
      au prix de carrefour.tn déjà relevé chaque nuit (data/eaux.json).
 Une page lue une seule fois par jour, 3 s entre deux pages (règle commune § 36). Jamais de contournement.
-Robot : .github/workflows/essai-glovo.yml. Sortie rouge (code 1) si une page ne donne AUCUN produit (format changé).
+Robot : .github/workflows/essai-glovo.yml. Sortie rouge (code 1) si une page est injoignable ou a un catalogue sans produit lisible (format changé) ;
+un magasin SANS catalogue ce jour (fermé sur Glovo) est noté « sans_catalogue », sans rouge (05/12/2026).
 """
 import datetime as dt
 import html
@@ -31,6 +32,14 @@ MAGASINS = [
      "url": "https://glovoapp.com/fr/tn/sousse/stores/carrefour-nso?content=eaux-plates-c.36071216"},
     {"id": "aziza-gabes", "nom": "Aziza Gabès", "enseigne": "Aziza",
      "url": "https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs?content=eaux-c.50827073"},
+    # 05/12/2026 (idées 6 et 9 du carnet, « fais tout » d'Ahmed) : adresses publiques notées dans tools/sources_a_explorer.md
+    # (23/11 et 24/11), vérifiées lisibles par GitHub ; robots.txt de Glovo « Allow: / », aucun barrage, rien contourné.
+    {"id": "monoprix-sfax", "nom": "Monoprix Sfax", "enseigne": "Monoprix",
+     "url": "https://glovoapp.com/fr/tn/sfax/stores/monoprix-sfx?content=eaux-plates-c.37013312"},
+    {"id": "monoprix-sousse", "nom": "Monoprix Sousse", "enseigne": "Monoprix",
+     "url": "https://glovoapp.com/fr/tn/sousse/stores/monoprix-sou?content=eaux-plates-c.37014852"},
+    {"id": "aziza-tunis", "nom": "Aziza Tunis", "enseigne": "Aziza",
+     "url": "https://glovoapp.com/fr/tn/tunis/stores/magasins-aziza-tis?content=eaux-c.50809234"},
 ]
 
 TUILE = re.compile(r'ItemTile_title__\w+">([^<]+)</h3><div class="ItemTile_priceContainer__\w+">(.*?)</div>', re.S)
@@ -55,6 +64,20 @@ def produits(page):
         res.append({"nom": nom, "prix": round(prix[0], 3),
                     "prix_barre": round(prix[1], 3) if len(prix) > 1 else None})
     return res
+
+
+def etat_page(page, prods, erreur=None):
+    """« ok », « sans_catalogue » ou « panne » (idée 7 du carnet, 05/12/2026).
+    sans_catalogue = la page du magasin répond mais n'a AUCUN rayon ni aucune tuile de produit (magasin fermé ou pas encore
+    ouvert sur Glovo ce jour-là, vu à Gabès le 23/11 : petite page « Glovo » de ~150 Ko) : noté à part, jamais rouge.
+    panne = page injoignable, ou page avec un catalogue dont on ne lit plus aucun produit (format changé) : rouge."""
+    if erreur:
+        return "panne"
+    if prods:
+        return "ok"
+    if "ItemTile" not in page and "content=" not in page:
+        return "sans_catalogue"
+    return "panne"
 
 
 def litres(nom):
@@ -89,24 +112,30 @@ def main():
     except Exception:
         donnees = {"note": "Essai silencieux de Glovo (22/11/2026) : rien n'est affiché sur le site.", "releves": []}
     releve = {"date": jour, "magasins": {}}
-    vides = []
+    vides, sans_cat = [], []
     for i, m in enumerate(MAGASINS):
         if i:
             time.sleep(3)
+        page = ""
         try:
-            prods = produits(lire_page(m["url"]))
+            page = lire_page(m["url"])
+            prods = produits(page)
             erreur = None
         except Exception as e:  # page injoignable : notée, jamais devinée
             prods, erreur = [], f"{type(e).__name__}: {e}"[:200]
-        if not prods:
+        etat = etat_page(page, prods, erreur)
+        if etat == "panne":
             vides.append(m["nom"])
-        entree = {"nom": m["nom"], "url": m["url"], "produits": prods}
+        elif etat == "sans_catalogue":
+            sans_cat.append(m["nom"])
+        entree = {"nom": m["nom"], "url": m["url"], "etat": etat, "produits": prods}
         if erreur:
             entree["erreur"] = erreur
         if m["enseigne"] == "Carrefour":
             entree["comparaison_carrefour_tn"] = comparer_carrefour(prods)
         releve["magasins"][m["id"]] = entree
-        print(f"{m['nom']} : {len(prods)} produits" + (f" — ÉCHEC {erreur}" if erreur else ""))
+        print(f"{m['nom']} : {len(prods)} produits" + (f" — ÉCHEC {erreur}" if erreur else "")
+              + (" — magasin sans catalogue ce jour (pas une panne)" if etat == "sans_catalogue" else ""))
         for p in prods:
             print(f"   {p['nom']} : {p['prix']:.3f} DT" + (f" (barré {p['prix_barre']:.3f})" if p["prix_barre"] else ""))
         for c in entree.get("comparaison_carrefour_tn", []):
@@ -115,6 +144,8 @@ def main():
     donnees["releves"] = sorted(donnees["releves"], key=lambda r: r["date"])[-JOURS_GARDES:]
     FICHIER.parent.mkdir(parents=True, exist_ok=True)
     FICHIER.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if sans_cat:
+        print("Magasin(s) sans catalogue ce jour (fermé ou pas ouvert sur Glovo, PAS une panne) : " + ", ".join(sans_cat))
     if vides:
         print("ÉCHEC : aucune eau lue pour " + ", ".join(vides) + " (page changée ou injoignable)")
         return 1

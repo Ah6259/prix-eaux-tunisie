@@ -29,7 +29,7 @@ Dépôt PUBLIC : ne rien écrire ici de personnel ni de secret.
   Doit rester **public** (Pages gratuit). `gh` : "C:\Program Files\GitHub CLI\gh.exe".
 - `Ah6259/prix-eau-tunisie` = simple **redirection** à garder (liens partagés + référencement). Ne pas y remettre de noindex ni de scraping.
 - 35 marques, prix bouteille + **stika** (6 × bouteille, 12 si ≤ 0,75 L).
-- Cache des téléphones : **changer le `?v=` de style.css / app.js dans index.html à chaque modification (`CSS_V` de build_guides.py, style.css, app.js et protection.js : 20261128a ; assets/son.js : 20261020b ; assets/textes-ar.js prend le ?v= d'app.js).**
+- Cache des téléphones : **changer le `?v=` de style.css / app.js dans index.html à chaque modification (`CSS_V` de build_guides.py, style.css, app.js et protection.js : 20261205a ; assets/son.js : 20261020b ; assets/textes-ar.js prend le ?v= d'app.js).**
 - Image d'aperçu des liens partagés : `assets/og-image-v7.jpg` (05/10 : texte à gauche + nouvelle icône goutte + photo NEUTRE de l'eau versée à droite ; modèle `tools/og-image.html`, capture Edge 1200×630 puis JPEG qualité 88 ; aussi sur les 2 guides et les 35 pages marques, avec og:image:type JPEG), volontairement **sans nombre de marques ni noms de magasins**
   (l'ancienne affichait « 22 marques, Monoprix, Aziza »). Si on la change : nouveau nom de fichier (WhatsApp/Facebook gardent l'ancienne en cache).
 - Tests d'affichage mobile : headless Chrome dans des iframes de 340/390 px (les petites fenêtres sont ignorées).
@@ -768,3 +768,13 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
 - Test `§ 73` de tools/test_site.mjs : sur TOUTES les pages construites (accueil, ar/, marques, guides, magasins, rapports, a-propos, video/), <title>,
   alt, aria-label, title, placeholder et meta : page non arabe sans lettre arabe (hors lang="ar" et bouton de langue), page arabe sans phrase française ;
   vérifié par sabotage. Aucun ?v= changé (ni style.css, ni app.js, ni protection.js touchés).
+
+## 05/12/2026 — idées du matin 3, 6, 7, 9, 12 (« fais tout ce que tu peux » d'Ahmed)
+- **Prix maximum officiels** (idée 3) : ligne `p.prix-max` sous le classement de l'accueil (0,5 L 0,600 · 1 L 0,800 · 1,5 L 0,850 · 2 L 0,950 DT,
+  « fixé par l'État depuis le 19/08/2026 » ; source = presse, aucun texte officiel trouvé), traduite dans `ACCUEIL` de tools/langues.py.
+- **Courbe de la stika** (idée 12) : `courbe_stika()` / `points_stika()` de tools/build_pages.py, SVG écrit dans chaque page marque (FR + ar/,
+  aucun script : CSP), 30 derniers jours de data/historique.json (`parMarque` × 6), seulement dès 3 jours de prix ; title / aria-label dans la langue.
+- **Essai Glovo** (idées 6, 7, 9) : Monoprix Sfax, Monoprix Sousse et Aziza Tunis ajoutés à `MAGASINS` de tools/essai_glovo.py ; `etat_page()` :
+  « sans_catalogue » (page sans rayon ni tuile = magasin fermé sur Glovo ce jour) noté à part, jamais rouge ; panne = injoignable ou format changé.
+- Tests : test_site.mjs (prix maximum FR + AR, courbe = un point par jour, rien sous 3 jours ; FONCTIONS 40), test_pannes.py (29 : essai Glovo).
+  Versions 20261205a (style.css, app.js, protection.js, CSS_V).

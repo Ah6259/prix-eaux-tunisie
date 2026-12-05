@@ -86,7 +86,7 @@
 }
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Amiri+Quran&family=Amiri:wght@700&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="../style.css?v=20261128a">
+<link rel="stylesheet" href="../style.css?v=20261205a">
 </head>
 <body>
 
@@ -219,6 +219,8 @@
     <select id="mon-carrefour"><option value="">كل المغازات</option></select></p>
   <section class="top-reponse" id="top-reponse" aria-label="الأرخص اليوم"></section>
   <div class="top-classement" id="compare"></div>
+  <!-- prix maximum officiels de l'eau (idée 3 du carnet, 05/12/2026) : traduit dans ACCUEIL de tools/langues.py -->
+  <p class="prix-max">السعر الأقصى للقارورة الذي حدّدته الدولة منذ 19/08/2026: 0,5 لتر 0,600 · 1 لتر 0,800 · 1,5 لتر 0,850 · 2 لتر 0,950 د.ت.</p>
   <p class="alerte-maj" id="alerte-maj" role="status" hidden></p>
 
   <!-- baisses de prix du jour (data/baisses.js, écrit chaque nuit par tools/price_drops.py) -->
@@ -523,10 +525,10 @@
 <script src="../data/baisses.js"></script>
 <script src="../data/votes.js"></script>
 <script src="../data/signalements.js?v=20260930a"></script>
-<script src="../protection.js?v=20261128a"></script>
+<script src="../protection.js?v=20261205a"></script>
 <script src="../assets/son.js?v=20261020b"></script>
-<script src="../assets/textes-ar.js?v=20261128a"></script>
-<script src="../app.js?v=20261128a"></script>
+<script src="../assets/textes-ar.js?v=20261205a"></script>
+<script src="../app.js?v=20261205a"></script>
 <!-- Mesure d'audience privée (GoatCounter) : invisible pour les visiteurs,
      statistiques consultables uniquement sur prix-eaux-tunisie.goatcounter.com -->
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

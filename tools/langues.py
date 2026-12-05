@@ -222,6 +222,9 @@ def page_unique(fichier):
 # seul le texte affiché change.
 # ------------------------------------------------------------------------------------------------------------------------------
 ACCUEIL = [
+    # prix maximum officiels de la bouteille (idée 3 du carnet, 05/12/2026)
+    ("""  <p class="prix-max">Prix maximum de la bouteille fixé par l'État depuis le 19/08/2026 : 0,5 L 0,600 · 1 L 0,800 · 1,5 L 0,850 · 2 L 0,950 DT.</p>""",
+     """  <p class="prix-max">السعر الأقصى للقارورة الذي حدّدته الدولة منذ 19/08/2026: 0,5 لتر 0,600 · 1 لتر 0,800 · 1,5 لتر 0,850 · 2 لتر 0,950 د.ت.</p>"""),
     # l'essentiel en texte (plan Google B.3, 25/11/2026), sans aucun prix écrit
     ("""    <h2>Prix de l'eau en Tunisie : l'essentiel</h2>
     <h3>Quel est le prix d'une stika d'eau ?</h3>

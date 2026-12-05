@@ -57,6 +57,70 @@ def maigre(b):
     return not (b.get("products") or []) and not COMPO["waters"].get(b["id"])
 
 
+try:
+    HISTO = json.loads((ROOT / "data" / "historique.json").read_text(encoding="utf-8")).get("serie", [])
+except Exception:
+    HISTO = []
+COURBE_JOURS = 30   # courbe du prix de la stika sur les 30 derniers jours (idée 12 du carnet, 05/12/2026)
+COURBE_MIN = 3      # au moins 3 jours de prix, sinon pas de courbe
+
+
+def points_stika(nom, serie=None):
+    """[(date, prix de la stika 1,5 L)] des COURBE_JOURS derniers jours de data/historique.json (prix de la bouteille 1,5 L
+    plate la moins chère des enseignes suivies ce jour-là × 6). Jours sans prix pour la marque : absents (rien deviné)."""
+    from datetime import date as _d, timedelta
+    serie = HISTO if serie is None else serie
+    if not serie:
+        return []
+    fin = _d.fromisoformat(max(j["date"] for j in serie))
+    debut = (fin - timedelta(days=COURBE_JOURS - 1)).isoformat()
+    return [(j["date"], round(j["parMarque"][nom] * 6, 3)) for j in sorted(serie, key=lambda j: j["date"])
+            if j["date"] >= debut and (j.get("parMarque") or {}).get(nom)]
+
+
+def courbe_stika(nom, lang="fr", serie=None):
+    """Petite courbe SVG écrite dans la page (aucun script : CSP). Rien si moins de COURBE_MIN jours de prix."""
+    from datetime import date as _d
+    pts = points_stika(nom, serie)
+    if len(pts) < COURBE_MIN:
+        return ""
+    T = lambda fr, ar: ar if lang == "ar" else fr
+    n3 = lambda v: f"{v:.3f}".replace(".", ",")
+    jj = lambda d: f"{d[8:10]}/{d[5:7]}"
+    x0, x1, y0, y1 = 48, 312, 14, 84
+    d0, d1 = _d.fromisoformat(pts[0][0]), _d.fromisoformat(pts[-1][0])
+    duree = max((d1 - d0).days, 1)
+    bas, haut = min(v for _, v in pts), max(v for _, v in pts)
+    ecart = haut - bas or 1
+    xy = [(x0 + (x1 - x0) * (_d.fromisoformat(d) - d0).days / duree,
+           (y0 + y1) / 2 if haut == bas else y1 - (y1 - y0) * (v - bas) / ecart) for d, v in pts]
+    ligne = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
+    premier, dernier = pts[0][1], pts[-1][1]
+    if dernier > premier:
+        sens = T("en hausse", "في ارتفاع")
+    elif dernier < premier:
+        sens = T("en baisse", "في انخفاض")
+    else:
+        sens = T("stable", "مستقرّ")
+    titre = T(f"Prix de la stika {nom} sur {len(pts)} jours : de {n3(bas)} à {n3(haut)} DT, {sens}",
+              f"سعر ستيكة {nom} على {len(pts)} يومًا: من {n3(bas)} إلى {n3(haut)} د.ت، {sens}")
+    svg = (f'<svg class="courbe" viewBox="0 0 320 104" role="img" aria-label="{esc(titre)}" style="direction:ltr">'
+           f'<title>{esc(titre)}</title>'
+           f'<line class="courbe-axe" x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}"/>'
+           f'<text class="courbe-txt" x="{x0 - 6}" y="{(y0 if haut != bas else (y0 + y1) / 2) + 4:g}" text-anchor="end">{n3(haut)}</text>'
+           + (f'<text class="courbe-txt" x="{x0 - 6}" y="{y1 + 4}" text-anchor="end">{n3(bas)}</text>' if haut != bas else "")
+           + f'<polyline class="courbe-ligne" points="{ligne}"/>'
+           + "".join(f'<circle class="courbe-pt" cx="{x:.1f}" cy="{y:.1f}" r="2.2"/>' for x, y in xy)
+           + f'<text class="courbe-txt" x="{x0}" y="100">{jj(pts[0][0])}</text>'
+           f'<text class="courbe-txt" x="{x1}" y="100" text-anchor="end">{jj(pts[-1][0])}</text></svg>')
+    legende = T(f"Prix de la stika {esc(nom)} 1,5 L (6 bouteilles, la moins chère des enseignes suivies) sur les "
+                f"{COURBE_JOURS} derniers jours, en DT : {sens}, aujourd'hui {LG.dt(dernier)}.",
+                f"سعر ستيكة {LG.iso(esc(nom))} 1,5 لتر (6 قوارير، الأرخص في المغازات التي نتابعها) خلال آخر "
+                f"{COURBE_JOURS} يومًا، بالدينار: {sens}، اليوم {LG.iso(LG.dt(dernier, 'ar'))}.")
+    return (f'<figure class="courbe-stika"><h2>{T("Évolution du prix de la stika", "تطوّر سعر الستيكة")}</h2>'
+            f'{svg}<figcaption class="sub">{legende}</figcaption></figure>')
+
+
 def page_marque(b, lang="fr"):
     """Page d'une marque, en français (marque/<id>/) ou en arabe (ar/marque/<id>/, rangée par tools/langues.py)."""
     T = lambda fr, ar: ar if lang == "ar" else fr
@@ -230,6 +294,7 @@ def page_marque(b, lang="fr"):
       {f'<div class="meta">{" · ".join(meta_bits)}</div>' if meta_bits else ""}
       {tableau}
     </div>
+    {courbe_stika(nom, lang)}
     {bas}
     {credit}
     <a class="bouton-wa" href="{wa}" target="_blank" rel="noopener">{ICONE_WA}{T("Partager sur WhatsApp", "شارك على واتساب")}</a>

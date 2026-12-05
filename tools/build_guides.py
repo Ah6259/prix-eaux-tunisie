@@ -34,7 +34,7 @@ SOURCES_HTML = ('Prix indicatifs relevés sur les boutiques en ligne : '
                 'Les noms, marques et logos des enseignes appartiennent à leurs propriétaires.')
 
 # Version de la feuille de style (cache des téléphones) : la changer avec celle d'index.html
-CSS_V = "20261128a"
+CSS_V = "20261205a"
 
 # Logo (goutte en aplats dans un carré bleu, comme l'icône du téléphone) : même dessin que l'en-tête de l'accueil
 LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg-eau{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1797C4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg-eau{n})"/><path d="M256 84C256 84 142 236 142 318a114 114 0 0 0 228 0C370 236 256 84 256 84Z" fill="#fff"/><path d="M256 84C256 84 370 236 370 318a114 114 0 0 1-114 114Z" fill="#D5EEF7"/><path d="M150 336Q203 306 256 336T362 336Q356 410 256 432Q156 410 150 336Z" fill="#7FCBE6"/><path d="M256 336Q309 366 362 336Q356 410 256 432Z" fill="#5DB7D9"/></svg>')
@@ -549,6 +549,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         "<b>الأسعار، علامة بعلامة</b>: كل بطاقة تعرض سعر كل حجم في كل مغازة؛ السهم ↓ يشير إلى الأرخص؛ « التركيبة » تفتح تفاصيل الماء.",
         f"<b>تخفيضات اليوم</b>: تظهر القائمة عندما ينخفض سعر بـ1{N}% على الأقل منذ القراءة السابقة.",
         "<b>تطوّر الأسعار</b>: منحنى أرخص ستيكة، يومًا بيوم.",
+        "<b>السعر الأقصى الرسمي</b>: تحت الترتيب، سطر صغير يذكّر بالسعر الأقصى للقارورة الذي حدّدته الدولة منذ 19/08/2026 (0,5 و1 و1,5 و2 لتر).",
         "<b>الماء المفضّل لدى الحرفاء</b>: صوّت لمائك (صوت واحد لكل هاتف أو حاسوب) وشاهد الترتيب.",
         "<b>بلّغ عن سعر رأيته في المغازة</b>: العلامة، الحجم، السعر، المغازة والتاريخ؛ يُنشر بعد التثبّت في بطاقة العلامة وعلى تيليغرام.",
         "<b>الطلب والتوصيل (قريبًا)</b>: أزرار « + » تحضّر سلة، لكن الطلب غير مفتوح بعد.",
@@ -557,7 +558,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         "<b>أسئلة متكرّرة</b> و<b>رأيك</b> (استمارة لتكتب لنا) في أسفل الصفحة.",
         "<b>عنوان لكل لغة</b>: كل صفحة موجودة بالفرنسية وبالعربية (في ar/)، وزر اللغة في أعلى كل صفحة ينقلك إلى الصفحة نفسها باللغة الأخرى."])}
   {bloc("الصفحات الأخرى", [
-        "صفحة لكل علامة (سعر القارورة والستيكة، التركيبة، العين).",
+        "صفحة لكل علامة (سعر القارورة والستيكة، التركيبة، العين)، مع <b>منحنى سعر الستيكة</b> خلال آخر 30 يومًا (عندما تتوفّر أسعار 3 أيام على الأقل).",
         f"صفحة لكل مغازة: {liens_mag}، مع أفضل سعر في مكان آخر للمقارنة.",
         '<a href="../prix-stika/">سعر الستيكة اليوم</a>: كل العلامات، من الأرخص إلى الأغلى.',
         '<a href="../quelle-eau/">أي ماء تختار؟</a>: مياه قليلة الملح، خفيفة، غنية بالكالسيوم أو المغنيزيوم.',
@@ -618,6 +619,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         "<b>Les prix, marque par marque</b> : chaque fiche montre le prix de chaque format dans chaque magasin ; la flèche ↓ marque le moins cher ; « Composition » ouvre le détail de l'eau.",
         f"<b>Baisses de prix du jour</b> : la liste apparaît quand un prix a baissé d'au moins 1{N}% depuis le relevé précédent.",
         "<b>Évolution des prix</b> : la courbe de la stika la moins chère, jour par jour.",
+        "<b>Prix maximum officiels</b> : sous le classement, une petite ligne rappelle le prix maximum de la bouteille fixé par l'État depuis le 19/08/2026 (0,5, 1, 1,5 et 2 L).",
         "<b>L'eau préférée des clients</b> : votez pour votre eau (un vote par téléphone ou ordinateur) et voyez le classement.",
         "<b>Signaler un prix vu en magasin</b> : marque, format, prix, magasin et date ; il est publié après vérification, sur la fiche de la marque et sur Telegram.",
         "<b>Commande &amp; livraison (bientôt)</b> : les boutons « + » préparent un panier, mais la commande n'est pas encore ouverte.",
@@ -626,7 +628,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         "<b>Questions fréquentes</b> et <b>Votre avis</b> (formulaire pour nous écrire) en bas de la page.",
         "<b>Une adresse par langue</b> : chaque page existe en français et en arabe (dans ar/) ; le bouton de langue, en haut de chaque page, ouvre la même page dans l’autre langue."])}
   {bloc("Les autres pages", [
-        "Une page par marque (prix de la bouteille et de la stika, composition, source).",
+        "Une page par marque (prix de la bouteille et de la stika, composition, source), avec la <b>courbe du prix de la stika</b> sur les 30 derniers jours (dès 3 jours de prix).",
         f"Une page par magasin : {liens_mag}, avec le meilleur prix ailleurs pour comparer.",
         '<a href="../prix-stika/">Prix de la stika aujourd&#39;hui</a> : toutes les marques, de la moins chère à la plus chère.',
         '<a href="../quelle-eau/">Quelle eau choisir ?</a> : eaux peu salées, légères, riches en calcium ou en magnésium.',
