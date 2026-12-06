@@ -1,5 +1,5 @@
 window.EAUX_DATA = {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -37,19 +37,6 @@ window.EAUX_DATA = {
     "plate"
    ],
    "products": [
-    {
-     "liters": 0.5,
-     "format": "500 ml",
-     "category": "plate",
-     "flavor": null,
-     "img": "assets/img/aqualine_15l.jpg",
-     "prices": {
-      "Géant": 0.395
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
-    },
     {
      "liters": 1.5,
      "format": "1.5 L",
@@ -703,7 +690,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       34,
+       33,
        39
       ]
      },
@@ -737,7 +724,6 @@ window.EAUX_DATA = {
        "mrezgua_lcv": 0.64,
        "sahloul": 0.62,
        "sfax_express": 0.66,
-       "sfax_jadida": 0.66,
        "sfax_lafrane": 0.66,
        "sfax_mall": 0.66,
        "sousse_express": 0.62,
@@ -784,7 +770,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       31,
+       30,
        39
       ]
      },
@@ -799,7 +785,6 @@ window.EAUX_DATA = {
        "gabes": 0.83,
        "gabes_lcv": 0.83,
        "gammarth": 0.83,
-       "gazelle": 0.83,
        "hammamet": 0.83,
        "ksarsaid": 0.83,
        "ksarsaid_lcv": 0.83,
@@ -1262,7 +1247,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       9,
+       11,
        39
       ]
      },
@@ -1271,6 +1256,8 @@ window.EAUX_DATA = {
        "aouina": 0.76,
        "ennasr_1": 0.76,
        "gazelle": 0.76,
+       "mahdia": 0.76,
+       "mahdia_lcv": 0.76,
        "manzah9": 0.76,
        "marsa": 0.76,
        "marsa_express": 0.76,
@@ -1525,18 +1512,18 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       22,
+       25,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "aouina": 0.68,
-       "ariana": 0.68,
        "borj_cedria": 0.68,
        "boumhal": 0.68,
        "boumhal_lcv": 0.68,
        "cun": 0.68,
+       "gazelle": 0.68,
        "ksarsaid": 0.68,
        "ksarsaid_lcv": 0.68,
        "lac2": 0.68,
@@ -1546,12 +1533,15 @@ window.EAUX_DATA = {
        "marsa": 0.68,
        "marsa_express": 0.68,
        "mof_lcv": 0.68,
+       "mos": 0.68,
        "mourouj": 0.68,
        "sahloul": 0.68,
        "sfax_express": 0.68,
        "sfax_jadida": 0.68,
        "sfax_lafrane": 0.68,
        "sfax_mall": 0.68,
+       "sousse_express": 0.68,
+       "sousse_livraison": 0.68,
        "tunis_livraison": 0.68
       }
      }
@@ -1670,7 +1660,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       25,
+       23,
        39
       ]
      },
@@ -1686,7 +1676,6 @@ window.EAUX_DATA = {
        "gabes_lcv": 0.44,
        "gammarth": 0.44,
        "gazelle": 0.44,
-       "hammamet": 0.44,
        "ksarsaid": 0.44,
        "ksarsaid_lcv": 0.44,
        "lac2": 0.44,
@@ -1695,7 +1684,6 @@ window.EAUX_DATA = {
        "manzah9": 0.44,
        "mof_lcv": 0.44,
        "mos": 0.44,
-       "mrezgua_lcv": 0.44,
        "sahloul": 0.44,
        "sfax_express": 0.44,
        "sfax_mall": 0.44,
@@ -1716,7 +1704,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       28,
+       26,
        39
       ]
      },
@@ -1732,7 +1720,6 @@ window.EAUX_DATA = {
        "gabes_lcv": 0.68,
        "gammarth": 0.68,
        "gazelle": 0.68,
-       "hammamet": 0.69,
        "ksarsaid": 0.68,
        "ksarsaid_lcv": 0.68,
        "lac2": 0.68,
@@ -1743,7 +1730,6 @@ window.EAUX_DATA = {
        "marsa_express": 0.68,
        "mof_lcv": 0.68,
        "mourouj": 0.68,
-       "mrezgua_lcv": 0.69,
        "sahloul": 0.68,
        "sfax_express": 0.68,
        "sfax_jadida": 0.68,
@@ -1799,13 +1785,13 @@ window.EAUX_DATA = {
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-05",
+   "dernier_ok": "2026-12-06",
    "nb": 25,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-05",
-   "nb": 46
+   "dernier_ok": "2026-12-06",
+   "nb": 45
   },
   "aziza": {
    "dernier_ok": "2026-12-04",
