@@ -785,3 +785,6 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
   dessus) ; liens du pied à 44 px ; nom des marques (23 px) et « Signaler un prix vu en magasin » (19 px) à 24 px au moins sans faire bouger la
   page ; texte des sources du pied = `<p class="pied-sources" id="foot">` (liens dans le texte). Test « DESIGN.1 » de tools/test_site.mjs (vérifié
   par sabotage). Contrôle `audit_accueils.mjs` (projets-ahmed) : 0 défaut (accueil FR, ar/, page marque ; 390 et 1280 px). Versions 20261205b.
+
+## 06/12/2026 — messages Telegram MUETS (règle commune § 78, Ahmed : « ne pas déranger les visiteurs avec les alarmes »)
+- Tout message d'un robot vers le canal / groupe Telegram part avec `disable_notification` (le message arrive sans sonnerie) ; test qui le vérifie (tools/test_pannes.py).
