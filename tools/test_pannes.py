@@ -379,6 +379,10 @@ resultats.append((_cas == ["ok", "sans_catalogue", "panne", "panne"] and len(_id
                   and {"monoprix-sfax", "monoprix-sousse", "aziza-tunis"} <= set(_ids),
                   "Essai Glovo : magasin sans catalogue ce jour noté à part d'une vraie panne ; Monoprix Sfax / Sousse et Aziza Tunis lus",
                   "ok, sans_catalogue, panne (format changé), panne (injoignable)", str(_cas), "—"))
+# 06/12/2026 (Ahmed) : tout message du canal Telegram part MUET (disable_notification), jamais de sonnerie chez les abonnés
+_envois = [f for f in ("price_drops.py", "image_semaine.py")]
+_muets = [f for f in _envois if "disable_notification" in (Path(__file__).parent / f).read_text(encoding="utf-8")]
+resultats.append((_muets == _envois, "Telegram : messages du canal envoyés muets (disable_notification)", str(_envois), str(_muets), "—"))
 n_ok = sum(r[0] for r in resultats)
 print(f"\n{n_ok}/{len(resultats)} scénarios réussis")
 sys.exit(0 if n_ok == len(resultats) else 1)

@@ -107,7 +107,7 @@ def envoyer_telegram(image, texte):
         return
     limite = uuid.uuid4().hex
     parties = []
-    for nom, valeur in (("chat_id", CANAL), ("caption", texte[:1024])):
+    for nom, valeur in (("chat_id", CANAL), ("caption", texte[:1024]), ("disable_notification", "true")):  # muet (Ahmed, 06/12/2026)
         parties.append(f'--{limite}\r\nContent-Disposition: form-data; name="{nom}"\r\n\r\n{valeur}\r\n'.encode())
     parties.append(f'--{limite}\r\nContent-Disposition: form-data; name="photo"; filename="semaine.png"\r\n'
                    f'Content-Type: image/png\r\n\r\n'.encode() + Path(image).read_bytes() + b"\r\n")

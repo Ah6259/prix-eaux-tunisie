@@ -87,6 +87,7 @@ def telegram(texte):
     corps = urllib.parse.urlencode({
         "chat_id": CANAL, "text": texte, "parse_mode": "HTML",
         "disable_web_page_preview": "true",
+        "disable_notification": "true",
     }).encode()
     with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", corps, timeout=30) as r:
         print("Telegram :", json.loads(r.read()).get("ok"))
