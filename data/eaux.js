@@ -1276,12 +1276,13 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       1,
+       2,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
+       "mahdia": 0.92,
        "sfax_jadida": 0.92
       }
      },
@@ -1787,7 +1788,7 @@ window.EAUX_DATA = {
    "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-04",
+   "dernier_ok": "2026-12-07",
    "nb": 7
   }
  },
