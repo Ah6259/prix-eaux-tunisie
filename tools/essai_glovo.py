@@ -134,6 +134,13 @@ def main():
         if m["enseigne"] == "Carrefour":
             entree["comparaison_carrefour_tn"] = comparer_carrefour(prods)
         releve["magasins"][m["id"]] = entree
+        if m["id"] == "aziza-gabes" and page:
+            # 07/12/2026 : tuiles (avec rupture de stock) gardées pour le robot des prix du matin (magasin fermé le matin)
+            import collect_prices as CP
+            tuiles = CP.tuiles_glovo(page)
+            if tuiles:
+                (FICHIER.parent / "aziza-soir.json").write_text(
+                    json.dumps({"date": jour, "tuiles": tuiles}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"{m['nom']} : {len(prods)} produits" + (f" — ÉCHEC {erreur}" if erreur else "")
               + (" — magasin sans catalogue ce jour (pas une panne)" if etat == "sans_catalogue" else ""))
         for p in prods:

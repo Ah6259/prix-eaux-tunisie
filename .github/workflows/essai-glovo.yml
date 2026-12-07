@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/essai/glovo.json
+          git add tools/essai/glovo.json tools/essai/aziza-soir.json
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git commit -m "Essai Glovo ($(date -u +%Y-%m-%d))"
           for i in 1 2 3; do

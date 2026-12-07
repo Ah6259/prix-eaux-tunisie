@@ -379,11 +379,32 @@ def tuiles_glovo(page):
     return out
 
 
+AZIZA_SOIR = ROOT / "tools" / "essai" / "aziza-soir.json"
+
+
+def tuiles_aziza_du_soir(aujourdhui=None):
+    """07/12/2026 : le magasin Aziza de Gabès est FERMÉ sur Glovo le matin (page sans aucun produit), à l'heure où
+    passe ce robot ; le robot du soir (essai_glovo.py, magasin ouvert) garde ses tuiles dans tools/essai/aziza-soir.json.
+    Reprises seulement si elles datent d'aujourd'hui ou d'hier ; sinon [] (l'enseigne passe en échec, comme avant)."""
+    aujourdhui = aujourdhui or date.today()
+    try:
+        d = json.loads(AZIZA_SOIR.read_text(encoding="utf-8"))
+        if 0 <= (aujourdhui - date.fromisoformat(d["date"])).days <= 1:
+            return d.get("tuiles") or []
+    except Exception:
+        pass
+    return []
+
+
 def aziza():
     page = http_get(AZIZA_GLOVO, headers={"Accept-Language": "fr"}).decode("utf-8", errors="replace")
     (RAW_DIR / "aziza-glovo.html").write_text(page, encoding="utf-8", newline="\n")
+    tuiles = tuiles_glovo(page)
+    if not tuiles:
+        tuiles = tuiles_aziza_du_soir()
+        print(f"  Aziza : magasin sans produit sur Glovo à cette heure (fermé) -> relevé du soir : {len(tuiles)} produits")
     out = []
-    for t in tuiles_glovo(page):
+    for t in tuiles:
         if t["rupture"] or not est_eau(t["nom"]):
             continue
         vol, nb = parse_volume(t["nom"])

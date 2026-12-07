@@ -379,6 +379,29 @@ resultats.append((_cas == ["ok", "sans_catalogue", "panne", "panne"] and len(_id
                   and {"monoprix-sfax", "monoprix-sousse", "aziza-tunis"} <= set(_ids),
                   "Essai Glovo : magasin sans catalogue ce jour noté à part d'une vraie panne ; Monoprix Sfax / Sousse et Aziza Tunis lus",
                   "ok, sans_catalogue, panne (format changé), panne (injoignable)", str(_cas), "—"))
+# 07/12/2026 : Aziza Gabès FERMÉ sur Glovo le matin (page sans produit) -> relevé du soir (essai_glovo.py) repris s'il a au plus 1 jour
+import datetime as _dt  # noqa: E402
+_soir = Path(tempfile.mkdtemp()) / "aziza-soir.json"
+_vrai_soir = c.AZIZA_SOIR
+c.AZIZA_SOIR = _soir
+c.RAW_DIR = Path(tempfile.mkdtemp())
+_j = c.date.today()   # le test peut remplacer la date du robot
+_soir.write_text(json.dumps({"date": (_j - _dt.timedelta(days=1)).isoformat(), "tuiles": [
+    {"nom": "Eau De Source 1,5l Tiba", "prix": 0.69, "image": None, "rupture": False},
+    {"nom": "Eau Minerale 2L Dima", "prix": 0.92, "image": None, "rupture": True}]}), encoding="utf-8")
+c.http_get = lambda *a, **k: b"<html><title>Glovo</title></html>"
+_ferme = AZIZA_VRAI()
+_soir.write_text(json.dumps({"date": (_j - _dt.timedelta(days=3)).isoformat(), "tuiles": [
+    {"nom": "Eau De Source 1,5l Tiba", "prix": 0.69, "image": None, "rupture": False}]}), encoding="utf-8")
+_vieux = AZIZA_VRAI()
+c.http_get, c.AZIZA_SOIR = _get, _vrai_soir
+_eg = (ROOT / "tools" / "essai_glovo.py").read_text(encoding="utf-8")
+_wf = (ROOT / ".github" / "workflows" / "essai-glovo.yml").read_text(encoding="utf-8")
+resultats.append(([(o["marque"], o["prix"]) for o in _ferme] == [("TIBA", 0.69)] and _vieux == []
+                  and "aziza-soir.json" in _eg and "tools/essai/aziza-soir.json" in _wf,
+                  "17f. Aziza fermé sur Glovo le matin : relevé du soir repris (rupture écartée), jamais s'il a plus d'un jour",
+                  "Tiba 0,690 repris (veille) ; rien avec un relevé de 3 jours ; fichier écrit par essai_glovo et enregistré par son robot",
+                  str([(o["marque"], o["prix"]) for o in _ferme]) + " / " + str(_vieux), "—"))
 # 06/12/2026 (Ahmed) : tout message du canal Telegram part MUET (disable_notification), jamais de sonnerie chez les abonnés
 _envois = [f for f in ("price_drops.py", "image_semaine.py")]
 _muets = [f for f in _envois if "disable_notification" in (Path(__file__).parent / f).read_text(encoding="utf-8")]
