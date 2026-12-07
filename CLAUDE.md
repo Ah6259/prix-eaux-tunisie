@@ -788,3 +788,9 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
 
 ## 06/12/2026 — messages Telegram MUETS (règle commune § 78, Ahmed : « ne pas déranger les visiteurs avec les alarmes »)
 - Tout message d'un robot vers le canal / groupe Telegram part avec `disable_notification` (le message arrive sans sonnerie) ; test qui le vérifie (tools/test_pannes.py).
+
+## 07/12/2026 — Aziza rouge depuis le 05/12 : magasin de Gabès FERMÉ sur Glovo le matin (réparé)
+- Le robot des prix passe vers 8h-9h à Tunis (GitHub le lance en retard) : la page Glovo d'Aziza Gabès n'a alors AUCUN produit (magasin fermé) ;
+  le soir (essai_glovo, 18h50) elle en a 7-8. Désormais `essai_glovo.py` garde les tuiles d'Aziza Gabès (avec rupture) dans `tools/essai/aziza-soir.json`
+  (enregistré par essai-glovo.yml) et `aziza()` de collect_prices.py les reprend si la page du matin est vide ET si elles ont au plus 1 jour
+  (`tuiles_aziza_du_soir()`), sinon échec comme avant. Test 17f de test_pannes.py (31 scénarios).
