@@ -373,12 +373,14 @@ _tuile = '<h3 class="ItemTile_title__a">Safia 1,5 L</h3><div class="ItemTile_pri
 _cas = [EG.etat_page(_tuile, EG.produits(_tuile)),
         EG.etat_page("<html><title>Glovo</title></html>", []),
         EG.etat_page('<a href="?content=eaux-c.1">Eaux</a><div class="ItemTile_x">nouveau format</div>', []),
-        EG.etat_page("", [], "URLError: timeout")]
+        EG.etat_page("", [], "URLError: timeout"),
+        EG.etat_page('<meta name="viewport" content="width=device-width"/><a href="?content=eaux-c.1">Eaux</a>', []),
+        EG.etat_page('<meta content="x"/>' + "x" * 600_000, [])]
 _ids = [m["id"] for m in EG.MAGASINS]
-resultats.append((_cas == ["ok", "sans_catalogue", "panne", "panne"] and len(_ids) == len(set(_ids))
+resultats.append((_cas == ["ok", "sans_catalogue", "panne", "panne", "sans_catalogue", "panne"] and len(_ids) == len(set(_ids))
                   and {"monoprix-sfax", "monoprix-sousse", "aziza-tunis"} <= set(_ids),
                   "Essai Glovo : magasin sans catalogue ce jour noté à part d'une vraie panne ; Monoprix Sfax / Sousse et Aziza Tunis lus",
-                  "ok, sans_catalogue, panne (format changé), panne (injoignable)", str(_cas), "—"))
+                  "ok, sans_catalogue, panne (format changé), panne (injoignable), sans_catalogue (petite page avec <meta content=>), panne (grande page sans tuile)", str(_cas), "—"))
 # 07/12/2026 : Aziza Gabès FERMÉ sur Glovo le matin (page sans produit) -> relevé du soir (essai_glovo.py) repris s'il a au plus 1 jour
 import datetime as _dt  # noqa: E402
 _soir = Path(tempfile.mkdtemp()) / "aziza-soir.json"

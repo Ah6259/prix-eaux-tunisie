@@ -66,6 +66,9 @@ def produits(page):
     return res
 
 
+PAGE_FERMEE_MAX = 350_000  # page d'un magasin fermé : ~150 Ko ; page avec catalogue : 600 à 850 Ko
+
+
 def etat_page(page, prods, erreur=None):
     """« ok », « sans_catalogue » ou « panne » (idée 7 du carnet, 05/12/2026).
     sans_catalogue = la page du magasin répond mais n'a AUCUN rayon ni aucune tuile de produit (magasin fermé ou pas encore
@@ -75,7 +78,10 @@ def etat_page(page, prods, erreur=None):
         return "panne"
     if prods:
         return "ok"
-    if "ItemTile" not in page and "content=" not in page:
+    # 09/12/2026 : l'ancien repère « content= » se trouvait dans TOUTE page (balises <meta content=…> et adresse du rayon) :
+    # un magasin fermé (Aziza Tunis, ~150 Ko, aucune tuile) sonnait rouge. Fermé = aucune tuile ET petite page ; une grande
+    # page sans tuile ni produit = format changé (panne).
+    if "ItemTile" not in page and len(page) < PAGE_FERMEE_MAX:
         return "sans_catalogue"
     return "panne"
 
