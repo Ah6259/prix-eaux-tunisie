@@ -1,17 +1,17 @@
 window.EAUX_BAISSES = {
- "date": "2026-11-27",
+ "date": "2026-12-10",
  "baisses": [
   {
-   "id": "garci",
-   "marque": "Garci",
+   "id": "jektiss",
+   "marque": "Jektiss",
    "format": "1 L",
    "litres": 1.0,
-   "gazeuse": false,
+   "gazeuse": true,
    "saveur": null,
    "enseigne": "Carrefour",
-   "avant": 0.63,
+   "avant": 0.66,
    "prix": 0.62,
-   "pct": 1.6
+   "pct": 6.1
   }
  ]
 };
