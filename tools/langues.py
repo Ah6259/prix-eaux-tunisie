@@ -57,9 +57,9 @@ def bouton_langue(lang, href="#"):
     """Bouton de langue de l'en-tête : un vrai lien vers l'autre adresse (lisible par Google, marche sans JavaScript).
     Jamais un span data-l (règle commune § 53 : le style le cacherait)."""
     if lang == "ar":
-        return (f'<a class="langue-btn" href="{href}" hreflang="fr" lang="fr" title="Lire cette page en français">'
+        return (f'<a class="langue-btn" href="{href}" hreflang="fr" rel="alternate" lang="fr" title="Lire cette page en français">'
                 '<span class="lb-long">Français</span><span class="lb-court" aria-hidden="true">Fr</span></a>')
-    return (f'<a class="langue-btn" href="{href}" hreflang="ar" lang="ar" title="اقرأ هذه الصفحة بالعربية">'
+    return (f'<a class="langue-btn" href="{href}" hreflang="ar" rel="alternate" lang="ar" title="اقرأ هذه الصفحة بالعربية">'
             '<span class="lb-long">العربية</span><span class="lb-court" aria-hidden="true">ع</span></a>')
 
 
@@ -108,6 +108,56 @@ def tete_langues(chemin):
 
 def _sans_langues(page):
     page = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", page)
+    page = re.sub(r'<meta http-equiv="content-language" content="[^"]*">\n?', "", page)
+    return page
+
+
+# LANGUES.LIENS (10/12/2026) : Bing montrait la page d'une langue aux recherches de l'autre (vu sur Documents). Bing lit d'abord
+# <meta http-equiv="content-language"> et <html lang>, coupe ou réécrit les titres > 60 (70 en arabe) et descriptions > 155.
+TITRE_MAX = {"fr": 60, "ar": 70}
+DESC_MAX = 155
+
+
+def titre_court(t, lang="fr"):
+    """Titre <= 60 caractères (70 en arabe), sans « … » : d'abord sans le suffixe « | … », puis coupé à un séparateur, puis à un mot."""
+    maxi = TITRE_MAX[lang]
+    t = re.sub(r"\s+", " ", t).strip()
+    if len(t) <= maxi:
+        return t
+    t = t.split(" | ")[0].strip()
+    if len(t) <= maxi:
+        return t
+    for sep in (" : ", " — ", " (", " – ", ": ", "، ", ", "):
+        i = t.rfind(sep, 0, maxi)
+        if i >= 25:
+            return t[:i].rstrip(" ,;:—–-،")
+    return t[:maxi + 1].rsplit(" ", 1)[0].rstrip(" ,;:—–-(،")
+
+
+def desc_courte(d):
+    """Description <= 155 caractères, sans « … » : coupée après la dernière phrase entière, sinon à un mot (+ « . »)."""
+    d = re.sub(r"\s+", " ", d).strip()
+    if len(d) <= DESC_MAX:
+        return d
+    coupe = d[:DESC_MAX]
+    i = max(coupe.rfind(". "), coupe.rfind(".\u2069 "), coupe.rfind("."))
+    if i >= 60:
+        return coupe[:i + 1].strip()
+    return d[:DESC_MAX].rsplit(" ", 1)[0].rstrip(" ,;:—–-(،…") + "."
+
+
+def _seo_langue(page, lang):
+    """content-language = <html lang>, titre et description aux longueurs de Bing (texte mesuré sans les entités HTML)."""
+    page = page.replace('<link rel="alternate" hreflang=', f'<meta http-equiv="content-language" content="{lang}">\n<link rel="alternate" hreflang=', 1)
+    def titre(m):
+        t = H.unescape(m.group(1))
+        return m.group(0) if titre_court(t, lang) == t else f"<title>{H.escape(titre_court(t, lang))}</title>"
+
+    def desc(m):
+        d = H.unescape(m.group(1))
+        return m.group(0) if desc_courte(d) == d else f'<meta name="description" content="{H.escape(desc_courte(d))}">'
+    page = re.sub(r"<title>([\s\S]*?)</title>", titre, page, count=1)
+    page = re.sub(r'<meta name="description" content="([^"]*)">', desc, page, count=1)
     return page
 
 
@@ -145,6 +195,7 @@ def finir(fr, ar, chemin):
         else:
             ar = p
     ar = BOUTON.sub(lambda m: bouton_langue("ar", vers_fr), ar, count=1)
+    fr, ar = _seo_langue(fr, "fr"), _seo_langue(ar, "ar")
     # police arabe (Noto Sans Arabic, Google Fonts : déjà permis par la CSP) ajoutée au lien des polices de la page arabe
     if POLICE_AR not in ar:
         ar = re.sub(r'(<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?[^"]*?)(&amp;display=swap|&display=swap)"',
@@ -253,7 +304,7 @@ ACCUEIL = [
     بالقارورة أو بالستيكة، حسب الحجم ونوع الماء (معدني، ماء منبع، معالج، غازي). يتغيّر الجواب مع التخفيضات:
     لذلك لا يُكتب مسبقًا هنا. لاختيار الماء حسب الذوق أو الصحة، انظر دليل <a href="quelle-eau/">أيّ ماء أختار</a>.</p>"""),
     ('<!-- l\'essentiel en texte (plan Google B.3, 25/11/2026) : lisible sans JavaScript, AUCUN prix écrit ici (ils changent chaque nuit) -->', ''),
-    ('<title>Prix de l\'eau minérale en Tunisie : stika et bouteille, comparateur</title>',
+    ('<title>Prix de l\'eau minérale en Tunisie : stika et bouteille</title>',
      '<title>أسعار الماء المعدني في تونس — مقارن مجاني، القارورة والستيكة</title>'),
     ('<meta property="og:title" content="Prix des Eaux de Tunisie — comparateur gratuit">',
      '<meta property="og:title" content="أسعار الماء المعدني في تونس — مقارن مجاني">'),

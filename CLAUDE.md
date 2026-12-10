@@ -794,3 +794,10 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
   le soir (essai_glovo, 18h50) elle en a 7-8. Désormais `essai_glovo.py` garde les tuiles d'Aziza Gabès (avec rupture) dans `tools/essai/aziza-soir.json`
   (enregistré par essai-glovo.yml) et `aziza()` de collect_prices.py les reprend si la page du matin est vide ET si elles ont au plus 1 jour
   (`tuiles_aziza_du_soir()`), sinon échec comme avant. Test 17f de test_pannes.py (31 scénarios).
+
+## 10/12/2026 — LANGUES.LIENS (Bing montrait la page d'une langue aux recherches de l'autre, vu sur Documents)
+- Manquait : `<meta http-equiv="content-language">`, titre de l'accueil > 60, descriptions > 155 (accueil, marques), plan du site sans `xhtml:link`.
+- Réparé dans le générateur : `tools/langues.py` (`finir()` ajoute content-language = `<html lang>`, `titre_court()` ≤ 60 / 70 en arabe sans « … »,
+  `desc_courte()` ≤ 155 ; le bouton de langue porte `rel="alternate"`), `build_guides.py` (mêmes fonctions), `build_pages.py` (descriptions des marques
+  plus courtes ; plan avec `xmlns:xhtml` et xhtml:link fr / ar / x-default = adresses du `<head>`), `index.html` + `ACCUEIL` (titre et description courts).
+- Test qui bloque (vérifié par sabotage) : 2 contrôles « LANGUES.LIENS » de `tools/test_site.mjs` ; contrôle en ligne : `outils visibilite/liens_langues.py prix-eau`.

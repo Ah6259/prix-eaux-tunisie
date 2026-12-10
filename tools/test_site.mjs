@@ -748,6 +748,37 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
     && !existsSync(join(root, "ar/prix-eau-monoprix")) && !existsSync(join(root, "ar/video")));
   check("pages retirées (Monoprix, Otrity) et vidéo : une seule adresse, sans bouton de langue ni hreflang",
     ["prix-eau-monoprix/index.html", "prix-eau-otrity/index.html", "video/index.html"].every(f => !/langue-btn|hreflang|data-langue-fixe/.test(lire(f))));
+  // LANGUES.LIENS (10/12/2026) : Bing montrait la page d'une langue aux recherches de l'autre (vu sur Documents). Sur CHAQUE page des deux
+  //   langues : content-language = <html lang>, lien <a hreflang rel="alternate"> lisible sans script vers l'autre version, titre <= 60
+  //   (70 en arabe) sans « … », description 40-155 ; plan du site : xhtml:link fr / ar / x-default = les adresses du <head>.
+  {
+    const deco = t => t.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    const ko = [];
+    for (const f of [...frPages, ...arPages]) {
+      const h = lire(f), lang = f.startsWith("ar/") ? "ar" : "fr", autre = lang === "ar" ? "fr" : "ar";
+      if (!h.includes(`<meta http-equiv="content-language" content="${lang}">`)) ko.push(`${f} : content-language`);
+      const t = deco((h.match(/<title>([^<]*)<\/title>/) || [, ""])[1]), d = deco((h.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+      if (!t || t.length > (lang === "ar" ? 70 : 60) || /…|\.\.\./.test(t)) ko.push(`${f} : titre ${t.length} « ${t} »`);
+      if (d.length < 40 || d.length > 155) ko.push(`${f} : description ${d.length}`);
+      const cible = lang === "ar" ? f.slice(3) : "ar/" + f;
+      const liens = [...h.replace(/<head>[\s\S]*?<\/head>/, "").matchAll(/<a\b[^>]*>/g)].map(m => m[0])
+        .filter(a => a.includes(`hreflang="${autre}"`) && /\brel="alternate"/.test(a) && resoudre(f, (a.match(/\shref="([^"]*)"/) || [, "#"])[1]) === cible);
+      if (!liens.length) ko.push(`${f} : aucun lien <a hreflang="${autre}" rel="alternate"> vers ${cible}`);
+    }
+    check("LANGUES.LIENS : chaque page fr/ar a content-language, un lien <a hreflang rel=alternate> vers l'autre langue, titre <= 60 (ar 70), description 40-155"
+      + (ko.length ? ` — ${ko.length} défaut(s) : ` + ko.slice(0, 4).join(" ; ") : ""), frPages.length >= 45 && !ko.length);
+    const smKo = [];
+    if (!sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) smKo.push("xmlns:xhtml absent");
+    const blocs = new Map([...sm.matchAll(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].map(m => [m[1], m[2]]));
+    for (const f of frPages.filter(f => !/<meta name="robots" content="[^"]*noindex/.test(lire(f)))) {
+      const fr = SITE + chemin(f), ar = SITE + "ar/" + chemin(f);
+      for (const u of [fr, ar]) {
+        const b = blocs.get(u) || "";
+        if (![["fr", fr], ["ar", ar], ["x-default", fr]].every(([hl, a]) => b.includes(`<xhtml:link rel="alternate" hreflang="${hl}" href="${a}"/>`))) smKo.push(u);
+      }
+    }
+    check("LANGUES.LIENS : plan du site avec xhtml:link fr / ar / x-default pour chaque page des deux langues" + (smKo.length ? " — " + smKo.slice(0, 3).join(", ") : ""), !smKo.length);
+  }
   check("formulaire « Signaler un prix » de la page arabe : valeurs envoyées en français (lues par tools/signalements.py), texte en arabe",
     /<option value="1,5 L" selected>1,5 لتر<\/option>/.test(lire("ar/index.html")) && /<option value="une stika">ستيكة<\/option>/.test(lire("ar/index.html"))
     && /<option value="Plate">عادي<\/option>/.test(lire("ar/index.html")) && /<option value="Autre">مغازة أخرى<\/option>/.test(lire("ar/index.html")));

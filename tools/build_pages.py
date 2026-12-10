@@ -190,7 +190,7 @@ def page_marque(b, lang="fr"):
            if p["category"] == "plate" and abs(p["liters"] - 1.5) < .01 and p["prices"]]
     if c15:
         prix15 = min(c15)
-    # SEO (08/11/2026) : description <= 165 caractères (Google coupe au-delà), sans promesse de livraison (commande fermée)
+    # SEO (08/11/2026 ; 155 depuis le 10/12/2026, LANGUES.LIENS) : description <= 155 caractères (Google coupe au-delà), sans promesse de livraison (commande fermée)
     if lang == "ar":
         desc = (f"سعر ماء {LG.iso(nom)} في تونس: القارورة والستيكة في Géant وCarrefour وAziza، يُحدَّث كل يوم."
                 + (f" قارورة 1,5 لتر من {LG.iso(D(prix15))}." if prix15 else "")
@@ -198,7 +198,7 @@ def page_marque(b, lang="fr"):
     else:
         desc = (f"Prix de l'eau {nom} en Tunisie : bouteille et stika chez Géant, Carrefour et Aziza, mis à jour chaque jour."
                 + (f" 1,5 L dès {D(prix15).replace(chr(160), ' ')}." if prix15 else "")
-                + " Composition, comparateur gratuit.")
+                + " Comparateur gratuit.")
 
     img = f"../../{b['img']}" if b.get("img") else None
     photo_html = f'<img src="{esc(img)}" alt="{T("Bouteille", "قارورة")} {esc(nom)}" loading="lazy">' if img else ""
@@ -385,20 +385,26 @@ import lastmod as LM  # noqa: E402
 fichier = lambda u: (u.replace(SITE + "/", "") + "index.html")
 candidats = [(u, None) for u in urls] + urls_rapports + [(u, None) for u in urls_video]
 noindex = lambda f: (ROOT / f).exists() and re.search(r'<meta name="robots" content="[^"]*noindex', (ROOT / f).read_text(encoding="utf-8"))
+# LANGUES.LIENS (10/12/2026) : chaque page qui existe dans les deux langues porte dans le plan ses xhtml:link fr / ar / x-default,
+# exactement les adresses des <link rel="alternate" hreflang> de son <head> (tools/langues.py, tete_langues)
 toutes, fichiers = [], []
 for i, (u, lm) in enumerate(candidats):
     chemin = u.replace(SITE + "/", "")
-    for v in [u] + ([f"{SITE}/ar/{chemin}"] if chemin in LG.MIROIR else []):
-        if noindex(fichier(v)):
-            continue
-        toutes.append((v, lm, i == 0))
+    paire = [u] + ([f"{SITE}/ar/{chemin}"] if chemin in LG.MIROIR else [])
+    gardees = [v for v in paire if not noindex(fichier(v))]
+    alt = ""
+    if len(gardees) == 2:
+        alt = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{a}"/>'
+                      for h, a in (("fr", gardees[0]), ("ar", gardees[1]), ("x-default", gardees[0])))
+    for v in gardees:
+        toutes.append((v, lm, i == 0, alt))
         fichiers.append(fichier(v))
 DATES = LM.dates(ROOT, fichiers)
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for v, lm, accueil in toutes:
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for v, lm, accueil, alt in toutes:
     sm.append(f"  <url><loc>{v}</loc><lastmod>{lm or DATES.get(fichier(v), date.today().isoformat())}</lastmod>"
-              f"<changefreq>daily</changefreq><priority>{'1.0' if accueil else '0.7'}</priority></url>")
+              f"<changefreq>daily</changefreq><priority>{'1.0' if accueil else '0.7'}</priority>{alt}</url>")
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
 
