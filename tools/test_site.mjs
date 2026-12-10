@@ -131,7 +131,7 @@ check("recherche effacée : toutes les cartes reviennent", cartes().length > 12)
 { const S = window.sonRecherche, noms = t => (tape(t), cartes().map(c => c.querySelector("h3").textContent).join("|"));
   const commun = join(root, "..", "projets-ahmed", "outils communs", "recherche-au-son", "son.js");
   check("recherche au son : assets/son.js chargé avant app.js (copie identique de l'outil commun quand il est présent)", !!S
-    && /<script src="assets\/son\.js\?v=[^"]+"><\/script>\s*<script src="app\.js\?v=/.test(lire("index.html")) && (!existsSync(commun) || readFileSync(commun, "utf8") === lire("assets/son.js")));
+    && /<script src="assets\/son\.js\?v=[^"]+"( defer)?><\/script>\s*<script src="app\.js\?v=/.test(lire("index.html")) && (!existsSync(commun) || readFileSync(commun, "utf8") === lire("assets/son.js")));
   const paires = [["Djerba", "Jerba"], ["Kairouan", "Qairouan"], ["Hammamet", "Hamamet"], ["Houmt Souk", "Houmet Essouk"]];
   check("recherche au son : Djerba = Jerba, Kairouan = Qairouan, Hammamet = Hamamet, Houmt Souk = Houmet Essouk (même résultat), « demisssion » = « Démission »",
     paires.every(([a, b]) => noms(a) === noms(b)) && paires.every(([a, b]) => S.trouve(S.cle("Eau de " + a), b) && S.trouve(S.cle("Eau de " + b), a))
@@ -270,6 +270,14 @@ const sur = (desc, test) => { const ko = toutesPages.filter(f => !test(lire(f), 
 sur("meta noai, noimageai", s => /<meta name="robots" content="(noindex, follow, )?noai, noimageai">/.test(s));
 sur("pas de traduction automatique (translate=\"no\" + meta google notranslate)", s => /<html lang="fr" translate="no"[ >]/.test(s) && s.includes('<meta name="google" content="notranslate">'));
 sur("referrer strict-origin-when-cross-origin", s => s.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'));
+// § 60 (10/12/2026) : accueil FR et AR prêts <= 5 s au téléphone -> aucun script du site qui bloque l'affichage (tous en « defer » :
+// téléchargés ensemble, 5,7 s -> 2,6 s mesurés) ; l'ordre data -> protection -> son -> app est gardé
+for (const f of ["index.html", "ar/index.html"]) {
+  const h = lire(f), tags = [...h.matchAll(/<script\b[^>]*\ssrc="(?!https?:)([^"]+)"[^>]*>/g)];
+  const bloquants = tags.filter(m => !/\s(defer|async)\b/.test(m[0])).map(m => m[1]);
+  check(`${f} : aucun script qui bloque l'affichage (§ 60)` + (bloquants.length ? " : " + bloquants.join(", ") : ""), tags.length >= 8 && !bloquants.length
+    && tags.findIndex(m => /data\/eaux\.js/.test(m[1])) < tags.findIndex(m => /(^|\/)app\.js/.test(m[1])));
+}
 sur("script anti-copie protection.js chargé", s => /<script src="(\.\.\/)*protection\.js\?v=/.test(s));
 sur("CSP présente, sans script en ligne permis", s => /http-equiv="Content-Security-Policy" content="[^"]*script-src 'self'/.test(s) && !/script-src[^;]*unsafe/.test(s));
 sur("aucun script dans la page (bloqué par la CSP)", s => !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(s) && !/<[a-z]+ [^>]*\son(error|load|click)=/.test(s));

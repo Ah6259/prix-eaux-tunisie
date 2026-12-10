@@ -560,7 +560,8 @@ def accueil_ar(fr, nb_marques):
     # liste des pages des marques (fabriquée par build_pages.py entre <!--MARQUES--> et <!--/MARQUES-->)
     ar = re.sub(r'(<li><a href="marque/[^"]+/">)Prix eau ([^<]+)(</a></li>)', lambda m: f"{m.group(1)}سعر ماء {m.group(2)}{m.group(3)}", ar)
     # textes et données en arabe pour app.js (notes des marques…), chargé avant app.js
-    ar = ar.replace('<script src="app.js', '<script src="assets/textes-ar.js?v=' + _version(fr) + '"></script>\n<script src="app.js', 1)
+    # (« defer » comme les autres scripts de l'accueil, § 60 du 10/12/2026 : sans lui, il bloquait l'affichage de la page arabe)
+    ar = ar.replace('<script src="app.js', '<script src="assets/textes-ar.js?v=' + _version(fr) + '" defer></script>\n<script src="app.js', 1)
     return ar
 
 
