@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -362,7 +362,7 @@
      },
      "magasins": {
       "Carrefour": [
-       17,
+       16,
        39
       ]
      },
@@ -373,7 +373,6 @@
        "boumhal": 0.4,
        "boumhal_lcv": 0.4,
        "cun": 0.4,
-       "ennasr_1": 0.4,
        "gammarth": 0.4,
        "ksarsaid": 0.4,
        "ksarsaid_lcv": 0.4,
@@ -399,7 +398,7 @@
      },
      "magasins": {
       "Carrefour": [
-       9,
+       12,
        39
       ]
      },
@@ -412,7 +411,10 @@
        "gammarth": 0.61,
        "marsa": 0.61,
        "marsa_express": 0.61,
+       "mof_lcv": 0.61,
+       "sfax_express": 0.61,
        "sfax_lafrane": 0.61,
+       "sfax_mall": 0.61,
        "tunis_livraison": 0.61
       }
      },
@@ -458,7 +460,7 @@
      },
      "magasins": {
       "Carrefour": [
-       32,
+       29,
        39
       ]
      },
@@ -485,14 +487,11 @@
        "marsa": 0.8,
        "marsa_express": 0.8,
        "midoun_lcv": 0.8,
-       "mof_lcv": 0.8,
        "mos": 0.8,
        "mourouj": 0.8,
        "sahloul": 0.8,
-       "sfax_express": 0.8,
        "sfax_jadida": 0.8,
        "sfax_lafrane": 0.8,
-       "sfax_mall": 0.8,
        "sousse_express": 0.8,
        "sousse_livraison": 0.8,
        "tunis_livraison": 0.8
@@ -803,6 +802,7 @@
       "Carrefour": {
        "aouina": 0.83,
        "ariana": 0.83,
+       "borj_cedria": 0.83,
        "boumhal": 0.83,
        "boumhal_lcv": 0.83,
        "cun": 0.83,
@@ -815,10 +815,9 @@
        "ksarsaid": 0.83,
        "ksarsaid_lcv": 0.83,
        "lac2": 0.83,
-       "mahdia": 0.83,
-       "mahdia_lcv": 0.83,
        "manar_city": 0.83,
        "manar_city_lcv": 0.83,
+       "manzah9": 0.83,
        "marsa": 0.83,
        "marsa_express": 0.83,
        "midoun_lcv": 0.83,
@@ -1122,7 +1121,8 @@
      "flavor": null,
      "img": "assets/img/melliti_15l.jpg",
      "prices": {
-      "Géant": 0.61
+      "Géant": 0.61,
+      "Aziza": 0.68
      },
      "non_dispo": [
       "Carrefour"
@@ -1208,21 +1208,11 @@
      "flavor": null,
      "img": "assets/img/mira_095l.jpg",
      "prices": {
-      "Carrefour": 0.61,
       "Géant": 0.61
      },
-     "magasins": {
-      "Carrefour": [
-       2,
-       39
-      ]
-     },
-     "par_mag": {
-      "Carrefour": {
-       "mof_lcv": 0.61,
-       "sfax_mall": 0.61
-      }
-     }
+     "non_dispo": [
+      "Carrefour"
+     ]
     },
     {
      "liters": 2.0,
@@ -1821,17 +1811,17 @@
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-11",
-   "nb": 25,
+   "dernier_ok": "2026-12-12",
+   "nb": 24,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-11",
+   "dernier_ok": "2026-12-12",
    "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-11",
-   "nb": 7
+   "dernier_ok": "2026-12-12",
+   "nb": 8
   }
  },
  "via": {
