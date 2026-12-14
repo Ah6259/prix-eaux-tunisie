@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -317,7 +317,7 @@
      "flavor": null,
      "img": "assets/img/produits/f337a82540a9.jpg",
      "prices": {
-      "Géant": 0.9
+      "Géant": 0.95
      },
      "non_dispo": [
       "Carrefour"
@@ -606,7 +606,7 @@
      "flavor": null,
      "img": "assets/img/delice_1l.jpg",
      "prices": {
-      "Géant": 0.69
+      "Géant": 0.73
      },
      "non_dispo": [
       "Carrefour"
@@ -1086,8 +1086,7 @@
      "flavor": null,
      "img": "assets/img/melina_x.jpg",
      "prices": {
-      "Géant": 0.76,
-      "Aziza": 0.9
+      "Géant": 0.76
      },
      "non_dispo": [
       "Carrefour"
@@ -1815,17 +1814,17 @@
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-13",
+   "dernier_ok": "2026-12-14",
    "nb": 24,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-13",
+   "dernier_ok": "2026-12-14",
    "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-13",
-   "nb": 8
+   "dernier_ok": "2026-12-14",
+   "nb": 7
   }
  },
  "via": {
