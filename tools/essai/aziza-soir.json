@@ -1,12 +1,6 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "tuiles": [
-  {
-   "nom": "Eau De Source Delice 1.5L - 026",
-   "prix": 0.73,
-   "image": "https://glovo.dhmedia.io/image/pim-glovo/689f1f4e0acdc9a57dc329dd.jpg",
-   "rupture": false
-  },
   {
    "nom": "Eau De Source Naturelle Vivian 2L - 032",
    "prix": 0.8,
@@ -14,9 +8,9 @@
    "rupture": false
   },
   {
-   "nom": "Eau Minerale 2L Melina - 059",
-   "prix": 0.9,
-   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/e825fa9d-f3fb-4248-86a3-6b0ec1755978.png",
+   "nom": "Eau De Source Delice 1.5L - 026",
+   "prix": 0.73,
+   "image": "https://glovo.dhmedia.io/image/pim-glovo/689f1f4e0acdc9a57dc329dd.jpg",
    "rupture": false
   },
   {
@@ -38,15 +32,15 @@
    "rupture": false
   },
   {
-   "nom": "Eau de source naturelle MAY TUNISIA 2L - 061",
-   "prix": 0.9,
-   "image": "https://glovo.dhmedia.io/image/pim-glovo/67e1b38106f64ef25035c486.jpg",
-   "rupture": false
-  },
-  {
    "nom": "Eau Minérale Melliti 1.5L - 302",
    "prix": 0.68,
    "image": "https://glovo.dhmedia.io/image/pim-glovo/689f1fb90acdc9a57dc361e4.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau de source naturelle MAY TUNISIA 2L - 061",
+   "prix": 0.9,
+   "image": "https://glovo.dhmedia.io/image/pim-glovo/67e1b38106f64ef25035c486.jpg",
    "rupture": false
   }
  ]
