@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -44,11 +44,32 @@
      "flavor": null,
      "img": "assets/img/aqualine_15l.jpg",
      "prices": {
-      "Géant": 0.395
+      "Géant": 0.395,
+      "Carrefour": 0.4
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       13,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "ariana": 0.4,
+       "boumhal": 0.4,
+       "boumhal_lcv": 0.4,
+       "cun": 0.4,
+       "ksarsaid": 0.4,
+       "ksarsaid_lcv": 0.4,
+       "mahdia": 0.4,
+       "mahdia_lcv": 0.4,
+       "manzah9": 0.4,
+       "mos": 0.4,
+       "sahloul": 0.4,
+       "sousse_express": 0.4,
+       "sousse_livraison": 0.4
+      }
+     }
     },
     {
      "liters": 1.5,
@@ -241,13 +262,48 @@
      },
      "magasins": {
       "Carrefour": [
-       1,
+       36,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
-       "borj_cedria": 0.47
+       "aouina": 0.47,
+       "ariana": 0.47,
+       "borj_cedria": 0.47,
+       "boumhal": 0.47,
+       "boumhal_lcv": 0.47,
+       "cun": 0.47,
+       "djerba": 0.47,
+       "ennasr_1": 0.47,
+       "gabes": 0.47,
+       "gabes_lcv": 0.47,
+       "gammarth": 0.47,
+       "gazelle": 0.47,
+       "hammamet": 0.47,
+       "ksarsaid": 0.47,
+       "ksarsaid_lcv": 0.47,
+       "lac2": 0.47,
+       "mahdia": 0.47,
+       "mahdia_lcv": 0.47,
+       "manar_city": 0.47,
+       "manar_city_lcv": 0.47,
+       "manzah9": 0.47,
+       "marsa": 0.47,
+       "marsa_express": 0.47,
+       "midoun_lcv": 0.47,
+       "mof_lcv": 0.47,
+       "mos": 0.47,
+       "mourouj": 0.47,
+       "mrezgua_lcv": 0.47,
+       "sahloul": 0.47,
+       "sfax_express": 0.47,
+       "sfax_jadida": 0.47,
+       "sfax_lafrane": 0.47,
+       "sfax_mall": 0.47,
+       "sousse_express": 0.47,
+       "sousse_livraison": 0.47,
+       "tunis_livraison": 0.47
       }
      }
     },
@@ -262,7 +318,7 @@
      },
      "magasins": {
       "Carrefour": [
-       36,
+       37,
        39
       ]
      },
@@ -276,6 +332,7 @@
        "borj_cedria": 0.65,
        "boumhal": 0.65,
        "boumhal_lcv": 0.65,
+       "cun": 0.65,
        "djerba": 0.65,
        "ennasr_1": 0.65,
        "gammarth": 0.65,
@@ -315,13 +372,57 @@
      "format": "2 L",
      "category": "plate",
      "flavor": null,
-     "img": "assets/img/produits/f337a82540a9.jpg",
+     "img": "assets/img/produits/4abb506d15be.webp",
      "prices": {
+      "Carrefour": 0.9,
       "Géant": 0.95
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       36,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "aouina": 0.9,
+       "ariana": 0.9,
+       "borj_cedria": 0.9,
+       "boumhal": 0.9,
+       "boumhal_lcv": 0.9,
+       "cun": 0.9,
+       "djerba": 0.9,
+       "ennasr_1": 0.9,
+       "gabes": 0.9,
+       "gabes_lcv": 0.9,
+       "gammarth": 0.9,
+       "gazelle": 0.9,
+       "hammamet": 0.9,
+       "ksarsaid": 0.9,
+       "ksarsaid_lcv": 0.9,
+       "lac2": 0.9,
+       "mahdia": 0.9,
+       "mahdia_lcv": 0.9,
+       "manar_city": 0.9,
+       "manar_city_lcv": 0.9,
+       "manzah9": 0.9,
+       "marsa": 0.9,
+       "marsa_express": 0.9,
+       "midoun_lcv": 0.9,
+       "mof_lcv": 0.9,
+       "mos": 0.9,
+       "mourouj": 0.9,
+       "mrezgua_lcv": 0.9,
+       "sahloul": 0.9,
+       "sfax_express": 0.9,
+       "sfax_jadida": 0.9,
+       "sfax_lafrane": 0.9,
+       "sfax_mall": 0.9,
+       "sousse_express": 0.9,
+       "sousse_livraison": 0.9,
+       "tunis_livraison": 0.9
+      }
+     }
     }
    ]
   },
@@ -450,11 +551,37 @@
    "source": "Hajeb El Ayoun (Kairouan)",
    "depuis": 2018,
    "note": null,
-   "img": "assets/img/produits/d1aeeb2cec92.webp",
+   "img": "assets/img/produits/2df55c3e5df9.webp",
    "types": [
     "plate"
    ],
    "products": [
+    {
+     "liters": 0.5,
+     "format": "500 ml",
+     "category": "plate",
+     "flavor": null,
+     "img": "assets/img/produits/2df55c3e5df9.webp",
+     "prices": {
+      "Carrefour": 0.46
+     },
+     "magasins": {
+      "Carrefour": [
+       3,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "marsa": 0.46,
+       "marsa_express": 0.46,
+       "tunis_livraison": 0.46
+      }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
+    },
     {
      "liters": 2.0,
      "format": "2 L",
@@ -580,11 +707,21 @@
      "flavor": null,
      "img": "assets/img/delice_delio_250ml_pomme.jpg",
      "prices": {
+      "Carrefour": 0.25,
       "Géant": 0.3
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       2,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "manar_city": 0.25,
+       "manar_city_lcv": 0.25
+      }
+     }
     },
     {
      "liters": 0.5,
@@ -593,11 +730,55 @@
      "flavor": null,
      "img": "assets/img/delice_delio_250ml_pomme.jpg",
      "prices": {
+      "Carrefour": 0.48,
       "Géant": 0.5
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       36,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "aouina": 0.48,
+       "ariana": 0.48,
+       "bizerte": 0.54,
+       "bizerte_lcv": 0.54,
+       "borj_cedria": 0.48,
+       "boumhal": 0.48,
+       "boumhal_lcv": 0.48,
+       "cun": 0.48,
+       "djerba": 0.48,
+       "ennasr_1": 0.48,
+       "gabes": 0.48,
+       "gabes_lcv": 0.48,
+       "gammarth": 0.48,
+       "gazelle": 0.48,
+       "hammamet": 0.48,
+       "lac2": 0.48,
+       "mahdia": 0.48,
+       "mahdia_lcv": 0.48,
+       "manar_city": 0.48,
+       "manar_city_lcv": 0.48,
+       "manzah9": 0.48,
+       "marsa": 0.48,
+       "marsa_express": 0.48,
+       "midoun_lcv": 0.48,
+       "mof_lcv": 0.48,
+       "mos": 0.48,
+       "mourouj": 0.48,
+       "mrezgua_lcv": 0.48,
+       "sahloul": 0.48,
+       "sfax_express": 0.48,
+       "sfax_jadida": 0.48,
+       "sfax_lafrane": 0.48,
+       "sfax_mall": 0.48,
+       "sousse_express": 0.48,
+       "sousse_livraison": 0.48,
+       "tunis_livraison": 0.48
+      }
+     }
     },
     {
      "liters": 1.0,
@@ -606,11 +787,44 @@
      "flavor": null,
      "img": "assets/img/delice_1l.jpg",
      "prices": {
+      "Carrefour": 0.69,
       "Géant": 0.73
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       25,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "Khzema": 0.69,
+       "bizerte": 0.68,
+       "bizerte_lcv": 0.68,
+       "borj_cedria": 0.69,
+       "gabes": 0.68,
+       "gabes_lcv": 0.68,
+       "gammarth": 0.69,
+       "gazelle": 0.69,
+       "lac2": 0.69,
+       "mahdia": 0.68,
+       "mahdia_lcv": 0.68,
+       "manar_city": 0.69,
+       "manar_city_lcv": 0.69,
+       "manzah9": 0.69,
+       "marsa": 0.69,
+       "marsa_express": 0.69,
+       "mof_lcv": 0.68,
+       "mos": 0.69,
+       "sahloul": 0.69,
+       "sfax_express": 0.68,
+       "sfax_lafrane": 0.68,
+       "sfax_mall": 0.68,
+       "sousse_express": 0.69,
+       "sousse_livraison": 0.69,
+       "tunis_livraison": 0.69
+      }
+     }
     },
     {
      "liters": 1.5,
@@ -625,14 +839,49 @@
      },
      "magasins": {
       "Carrefour": [
-       2,
+       37,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
+       "aouina": 0.69,
+       "ariana": 0.69,
+       "bizerte": 0.73,
+       "bizerte_lcv": 0.73,
+       "borj_cedria": 0.69,
+       "boumhal": 0.69,
+       "boumhal_lcv": 0.69,
+       "cun": 0.69,
+       "djerba": 0.69,
+       "ennasr_1": 0.69,
+       "gabes": 0.69,
+       "gabes_lcv": 0.69,
+       "gammarth": 0.69,
+       "gazelle": 0.69,
+       "hammamet": 0.69,
        "ksarsaid": 0.69,
-       "mof_lcv": 0.69
+       "ksarsaid_lcv": 0.69,
+       "lac2": 0.69,
+       "mahdia": 0.69,
+       "mahdia_lcv": 0.69,
+       "manar_city": 0.69,
+       "manar_city_lcv": 0.69,
+       "marsa": 0.69,
+       "marsa_express": 0.69,
+       "midoun_lcv": 0.69,
+       "mof_lcv": 0.69,
+       "mos": 0.69,
+       "mourouj": 0.69,
+       "mrezgua_lcv": 0.69,
+       "sahloul": 0.69,
+       "sfax_express": 0.69,
+       "sfax_jadida": 0.69,
+       "sfax_lafrane": 0.69,
+       "sfax_mall": 0.69,
+       "sousse_express": 0.69,
+       "sousse_livraison": 0.69,
+       "tunis_livraison": 0.69
       }
      }
     }
@@ -800,7 +1049,7 @@
      },
      "magasins": {
       "Carrefour": [
-       32,
+       33,
        39
       ]
      },
@@ -834,6 +1083,7 @@
        "sahloul": 0.83,
        "sfax_express": 0.83,
        "sfax_jadida": 0.83,
+       "sfax_lafrane": 0.83,
        "sfax_mall": 0.83,
        "sousse_express": 0.83,
        "sousse_livraison": 0.83,
@@ -866,11 +1116,21 @@
      "flavor": null,
      "img": "assets/img/jektiss_x.jpg",
      "prices": {
-      "Géant": 0.43
+      "Géant": 0.43,
+      "Carrefour": 0.47
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       2,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "djerba": 0.47,
+       "midoun_lcv": 0.47
+      }
+     }
     },
     {
      "liters": 1.0,
@@ -978,11 +1238,56 @@
      "flavor": null,
      "img": "assets/img/marwa_15l.jpg",
      "prices": {
+      "Carrefour": 0.64,
       "Géant": 0.64
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       37,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "aouina": 0.64,
+       "ariana": 0.64,
+       "bizerte": 0.61,
+       "bizerte_lcv": 0.61,
+       "borj_cedria": 0.64,
+       "boumhal": 0.64,
+       "boumhal_lcv": 0.64,
+       "cun": 0.64,
+       "djerba": 0.64,
+       "ennasr_1": 0.64,
+       "gabes": 0.64,
+       "gabes_lcv": 0.64,
+       "gammarth": 0.64,
+       "hammamet": 0.64,
+       "ksarsaid": 0.64,
+       "ksarsaid_lcv": 0.64,
+       "lac2": 0.64,
+       "mahdia": 0.64,
+       "mahdia_lcv": 0.64,
+       "manar_city": 0.64,
+       "manar_city_lcv": 0.64,
+       "manzah9": 0.64,
+       "marsa": 0.64,
+       "marsa_express": 0.64,
+       "midoun_lcv": 0.64,
+       "mof_lcv": 0.64,
+       "mos": 0.64,
+       "mourouj": 0.64,
+       "mrezgua_lcv": 0.64,
+       "sahloul": 0.64,
+       "sfax_express": 0.64,
+       "sfax_jadida": 0.64,
+       "sfax_lafrane": 0.64,
+       "sfax_mall": 0.64,
+       "sousse_express": 0.64,
+       "sousse_livraison": 0.64,
+       "tunis_livraison": 0.64
+      }
+     }
     }
    ]
   },
@@ -1126,12 +1431,56 @@
      "flavor": null,
      "img": "assets/img/melliti_15l.jpg",
      "prices": {
+      "Carrefour": 0.61,
       "Géant": 0.61,
       "Aziza": 0.68
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       36,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "aouina": 0.61,
+       "bizerte": 0.61,
+       "bizerte_lcv": 0.61,
+       "borj_cedria": 0.61,
+       "boumhal": 0.61,
+       "boumhal_lcv": 0.61,
+       "cun": 0.61,
+       "djerba": 0.61,
+       "ennasr_1": 0.61,
+       "gabes": 0.61,
+       "gabes_lcv": 0.61,
+       "gammarth": 0.61,
+       "hammamet": 0.62,
+       "ksarsaid": 0.61,
+       "ksarsaid_lcv": 0.61,
+       "lac2": 0.61,
+       "mahdia": 0.61,
+       "mahdia_lcv": 0.61,
+       "manar_city": 0.61,
+       "manar_city_lcv": 0.61,
+       "manzah9": 0.61,
+       "marsa": 0.61,
+       "marsa_express": 0.61,
+       "midoun_lcv": 0.61,
+       "mof_lcv": 0.61,
+       "mos": 0.61,
+       "mourouj": 0.61,
+       "mrezgua_lcv": 0.62,
+       "sahloul": 0.61,
+       "sfax_express": 0.61,
+       "sfax_jadida": 0.61,
+       "sfax_lafrane": 0.61,
+       "sfax_mall": 0.61,
+       "sousse_express": 0.61,
+       "sousse_livraison": 0.61,
+       "tunis_livraison": 0.61
+      }
+     }
     }
    ]
   },
@@ -1158,13 +1507,27 @@
      },
      "magasins": {
       "Carrefour": [
-       1,
+       15,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
-       "borj_cedria": 0.37
+       "aouina": 0.37,
+       "ariana": 0.37,
+       "borj_cedria": 0.37,
+       "boumhal": 0.37,
+       "boumhal_lcv": 0.37,
+       "cun": 0.37,
+       "ennasr_1": 0.37,
+       "gabes": 0.37,
+       "gabes_lcv": 0.37,
+       "lac2": 0.37,
+       "manar_city": 0.37,
+       "manar_city_lcv": 0.37,
+       "marsa": 0.37,
+       "marsa_express": 0.37,
+       "tunis_livraison": 0.37
       }
      },
      "non_dispo": [
@@ -1183,13 +1546,34 @@
      },
      "magasins": {
       "Carrefour": [
-       1,
+       22,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
-       "boumhal": 0.39
+       "aouina": 0.39,
+       "borj_cedria": 0.39,
+       "boumhal": 0.39,
+       "boumhal_lcv": 0.39,
+       "cun": 0.39,
+       "ennasr_1": 0.39,
+       "gabes": 0.39,
+       "gabes_lcv": 0.39,
+       "hammamet": 0.39,
+       "ksarsaid": 0.39,
+       "ksarsaid_lcv": 0.39,
+       "lac2": 0.39,
+       "manar_city": 0.39,
+       "manar_city_lcv": 0.39,
+       "mof_lcv": 0.39,
+       "mos": 0.39,
+       "mourouj": 0.39,
+       "mrezgua_lcv": 0.39,
+       "sfax_express": 0.39,
+       "sfax_mall": 0.39,
+       "sousse_express": 0.39,
+       "sousse_livraison": 0.39
       }
      }
     },
@@ -1213,11 +1597,49 @@
      "flavor": null,
      "img": "assets/img/mira_095l.jpg",
      "prices": {
+      "Carrefour": 0.61,
       "Géant": 0.61
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       30,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "aouina": 0.61,
+       "ariana": 0.61,
+       "bizerte": 0.61,
+       "bizerte_lcv": 0.61,
+       "borj_cedria": 0.61,
+       "boumhal": 0.61,
+       "boumhal_lcv": 0.61,
+       "cun": 0.61,
+       "djerba": 0.61,
+       "ennasr_1": 0.61,
+       "gabes": 0.61,
+       "gabes_lcv": 0.61,
+       "gammarth": 0.61,
+       "gazelle": 0.61,
+       "hammamet": 0.61,
+       "ksarsaid": 0.61,
+       "ksarsaid_lcv": 0.61,
+       "lac2": 0.61,
+       "manar_city": 0.61,
+       "manar_city_lcv": 0.61,
+       "manzah9": 0.61,
+       "marsa": 0.61,
+       "marsa_express": 0.61,
+       "midoun_lcv": 0.61,
+       "mos": 0.61,
+       "mrezgua_lcv": 0.61,
+       "sfax_jadida": 0.61,
+       "sousse_express": 0.61,
+       "sousse_livraison": 0.61,
+       "tunis_livraison": 0.61
+      }
+     }
     },
     {
      "liters": 2.0,
@@ -1231,16 +1653,43 @@
      },
      "magasins": {
       "Carrefour": [
-       4,
+       31,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
+       "aouina": 0.76,
+       "ariana": 0.76,
+       "bizerte": 0.74,
+       "bizerte_lcv": 0.74,
+       "borj_cedria": 0.76,
+       "boumhal": 0.76,
+       "boumhal_lcv": 0.76,
+       "cun": 0.76,
+       "ennasr_1": 0.76,
        "gabes": 0.76,
+       "gabes_lcv": 0.76,
+       "gammarth": 0.76,
+       "gazelle": 0.76,
+       "hammamet": 0.76,
+       "ksarsaid": 0.76,
+       "ksarsaid_lcv": 0.76,
+       "lac2": 0.76,
+       "manar_city": 0.76,
+       "manar_city_lcv": 0.76,
        "manzah9": 0.76,
+       "marsa": 0.76,
        "marsa_express": 0.76,
-       "mourouj": 0.76
+       "mof_lcv": 0.76,
+       "mos": 0.76,
+       "mourouj": 0.76,
+       "mrezgua_lcv": 0.76,
+       "sfax_express": 0.76,
+       "sfax_mall": 0.76,
+       "sousse_express": 0.76,
+       "sousse_livraison": 0.76,
+       "tunis_livraison": 0.76
       }
      }
     }
@@ -1269,7 +1718,7 @@
      },
      "magasins": {
       "Carrefour": [
-       11,
+       8,
        39
       ]
      },
@@ -1281,11 +1730,8 @@
        "mahdia": 0.76,
        "mahdia_lcv": 0.76,
        "manzah9": 0.76,
-       "marsa": 0.76,
-       "marsa_express": 0.76,
        "mourouj": 0.76,
-       "sfax_jadida": 0.76,
-       "tunis_livraison": 0.76
+       "sfax_jadida": 0.76
       }
      },
      "non_dispo": [
@@ -1303,14 +1749,23 @@
      },
      "magasins": {
       "Carrefour": [
-       2,
+       11,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
+       "aouina": 0.92,
+       "ennasr_1": 0.92,
+       "gazelle": 0.92,
        "mahdia": 0.92,
-       "sfax_jadida": 0.92
+       "mahdia_lcv": 0.92,
+       "manzah9": 0.92,
+       "marsa": 0.92,
+       "marsa_express": 0.92,
+       "mourouj": 0.92,
+       "sfax_jadida": 0.92,
+       "tunis_livraison": 0.92
       }
      },
      "non_dispo": [
@@ -1343,18 +1798,15 @@
      },
      "magasins": {
       "Carrefour": [
-       6,
+       3,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
-       "marsa": 2.34,
-       "marsa_express": 2.34,
        "mof_lcv": 2.34,
        "sfax_express": 2.34,
-       "sfax_mall": 2.34,
-       "tunis_livraison": 2.34
+       "sfax_mall": 2.34
       }
      }
     },
@@ -1365,21 +1817,11 @@
      "flavor": null,
      "img": "assets/img/primaqua_19l_avec_consigne.jpg",
      "prices": {
-      "Carrefour": 5.35
+      "Géant": 19.99
      },
-     "magasins": {
-      "Carrefour": [
-       3,
-       39
-      ]
-     },
-     "par_mag": {
-      "Carrefour": {
-       "marsa": 5.35,
-       "marsa_express": 5.35,
-       "tunis_livraison": 5.35
-      }
-     }
+     "non_dispo": [
+      "Carrefour"
+     ]
     }
    ]
   },
@@ -1456,23 +1898,58 @@
    "source": null,
    "depuis": null,
    "note": null,
-   "img": "assets/img/produits/ee2b51b88d1e.jpg",
+   "img": "assets/img/produits/ffd03e3f94f9.webp",
    "types": [
     "plate"
    ],
    "products": [
     {
+     "liters": 0.5,
+     "format": "500 ml",
+     "category": "plate",
+     "flavor": null,
+     "img": "assets/img/produits/27db4ab3d625.webp",
+     "prices": {
+      "Carrefour": 0.43
+     },
+     "magasins": {
+      "Carrefour": [
+       2,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "djerba": 0.43,
+       "midoun_lcv": 0.43
+      }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
+    },
+    {
      "liters": 1.5,
      "format": "1.5 L",
      "category": "plate",
      "flavor": null,
-     "img": "assets/img/produits/ee2b51b88d1e.jpg",
+     "img": "assets/img/produits/ffd03e3f94f9.webp",
      "prices": {
+      "Carrefour": 0.67,
       "Géant": 0.69
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       2,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "djerba": 0.67,
+       "midoun_lcv": 0.67
+      }
+     }
     }
    ]
   },
@@ -1547,23 +2024,23 @@
        "boumhal": 0.68,
        "boumhal_lcv": 0.68,
        "cun": 0.68,
+       "hammamet": 0.68,
        "lac2": 0.68,
        "mahdia": 0.68,
        "mahdia_lcv": 0.68,
        "manar_city": 0.68,
        "manar_city_lcv": 0.68,
-       "marsa": 0.68,
-       "marsa_express": 0.68,
        "mof_lcv": 0.68,
        "mos": 0.68,
        "mourouj": 0.68,
+       "mrezgua_lcv": 0.68,
        "sahloul": 0.68,
        "sfax_express": 0.68,
        "sfax_jadida": 0.68,
+       "sfax_lafrane": 0.68,
        "sfax_mall": 0.68,
        "sousse_express": 0.68,
-       "sousse_livraison": 0.68,
-       "tunis_livraison": 0.68
+       "sousse_livraison": 0.68
       }
      }
     }
@@ -1588,11 +2065,46 @@
      "flavor": null,
      "img": "assets/img/safia_15l.jpg",
      "prices": {
+      "Carrefour": 0.43,
       "Géant": 0.43
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       27,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "aouina": 0.43,
+       "ariana": 0.43,
+       "bizerte": 0.43,
+       "bizerte_lcv": 0.43,
+       "borj_cedria": 0.43,
+       "boumhal": 0.43,
+       "boumhal_lcv": 0.43,
+       "cun": 0.43,
+       "ennasr_1": 0.43,
+       "gammarth": 0.43,
+       "gazelle": 0.43,
+       "hammamet": 0.45,
+       "lac2": 0.43,
+       "mahdia": 0.43,
+       "mahdia_lcv": 0.43,
+       "manar_city": 0.43,
+       "manar_city_lcv": 0.43,
+       "manzah9": 0.43,
+       "marsa": 0.43,
+       "marsa_express": 0.43,
+       "mof_lcv": 0.43,
+       "mrezgua_lcv": 0.45,
+       "sahloul": 0.44,
+       "sfax_express": 0.43,
+       "sfax_lafrane": 0.43,
+       "sfax_mall": 0.43,
+       "tunis_livraison": 0.43
+      }
+     }
     },
     {
      "liters": 1.5,
@@ -1601,11 +2113,57 @@
      "flavor": null,
      "img": "assets/img/safia_15l.jpg",
      "prices": {
+      "Carrefour": 0.69,
       "Géant": 0.69
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       38,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "aouina": 0.69,
+       "ariana": 0.69,
+       "bizerte": 0.69,
+       "bizerte_lcv": 0.69,
+       "borj_cedria": 0.69,
+       "boumhal": 0.69,
+       "boumhal_lcv": 0.69,
+       "cun": 0.69,
+       "djerba": 0.69,
+       "ennasr_1": 0.69,
+       "gabes": 0.69,
+       "gabes_lcv": 0.69,
+       "gammarth": 0.69,
+       "gazelle": 0.69,
+       "hammamet": 0.69,
+       "ksarsaid": 0.69,
+       "ksarsaid_lcv": 0.69,
+       "lac2": 0.69,
+       "mahdia": 0.69,
+       "mahdia_lcv": 0.69,
+       "manar_city": 0.69,
+       "manar_city_lcv": 0.69,
+       "manzah9": 0.69,
+       "marsa": 0.69,
+       "marsa_express": 0.69,
+       "midoun_lcv": 0.69,
+       "mof_lcv": 0.69,
+       "mos": 0.72,
+       "mourouj": 0.69,
+       "mrezgua_lcv": 0.69,
+       "sahloul": 0.72,
+       "sfax_express": 0.69,
+       "sfax_jadida": 0.69,
+       "sfax_lafrane": 0.69,
+       "sfax_mall": 0.69,
+       "sousse_express": 0.72,
+       "sousse_livraison": 0.72,
+       "tunis_livraison": 0.69
+      }
+     }
     }
    ]
   },
@@ -1744,8 +2302,7 @@
        "gabes_lcv": 0.68,
        "gammarth": 0.68,
        "gazelle": 0.68,
-       "ksarsaid": 0.68,
-       "ksarsaid_lcv": 0.68,
+       "hammamet": 0.69,
        "lac2": 0.68,
        "mahdia": 0.68,
        "mahdia_lcv": 0.68,
@@ -1757,6 +2314,7 @@
        "mof_lcv": 0.68,
        "mos": 0.68,
        "mourouj": 0.68,
+       "mrezgua_lcv": 0.69,
        "sahloul": 0.68,
        "sfax_express": 0.68,
        "sfax_jadida": 0.68,
@@ -1814,16 +2372,16 @@
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-14",
-   "nb": 24,
+   "dernier_ok": "2026-12-15",
+   "nb": 37,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-14",
+   "dernier_ok": "2026-12-15",
    "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-14",
+   "dernier_ok": "2026-12-15",
    "nb": 7
   }
  },
