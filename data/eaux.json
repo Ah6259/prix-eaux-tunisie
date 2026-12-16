@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -49,7 +49,7 @@
      },
      "magasins": {
       "Carrefour": [
-       13,
+       11,
        39
       ]
      },
@@ -59,8 +59,6 @@
        "boumhal": 0.4,
        "boumhal_lcv": 0.4,
        "cun": 0.4,
-       "ksarsaid": 0.4,
-       "ksarsaid_lcv": 0.4,
        "mahdia": 0.4,
        "mahdia_lcv": 0.4,
        "manzah9": 0.4,
@@ -839,7 +837,7 @@
      },
      "magasins": {
       "Carrefour": [
-       37,
+       36,
        39
       ]
      },
@@ -849,7 +847,6 @@
        "ariana": 0.69,
        "bizerte": 0.73,
        "bizerte_lcv": 0.73,
-       "borj_cedria": 0.69,
        "boumhal": 0.69,
        "boumhal_lcv": 0.69,
        "cun": 0.69,
@@ -1049,7 +1046,7 @@
      },
      "magasins": {
       "Carrefour": [
-       33,
+       28,
        39
       ]
      },
@@ -1067,14 +1064,10 @@
        "gammarth": 0.83,
        "gazelle": 0.83,
        "hammamet": 0.83,
-       "ksarsaid": 0.83,
-       "ksarsaid_lcv": 0.83,
        "lac2": 0.83,
        "manar_city": 0.83,
        "manar_city_lcv": 0.83,
        "manzah9": 0.83,
-       "marsa": 0.83,
-       "marsa_express": 0.83,
        "midoun_lcv": 0.83,
        "mof_lcv": 0.83,
        "mos": 0.83,
@@ -1086,8 +1079,7 @@
        "sfax_lafrane": 0.83,
        "sfax_mall": 0.83,
        "sousse_express": 0.83,
-       "sousse_livraison": 0.83,
-       "tunis_livraison": 0.83
+       "sousse_livraison": 0.83
       }
      },
      "non_dispo": [
@@ -1243,7 +1235,7 @@
      },
      "magasins": {
       "Carrefour": [
-       37,
+       35,
        39
       ]
      },
@@ -1266,8 +1258,6 @@
        "ksarsaid": 0.64,
        "ksarsaid_lcv": 0.64,
        "lac2": 0.64,
-       "mahdia": 0.64,
-       "mahdia_lcv": 0.64,
        "manar_city": 0.64,
        "manar_city_lcv": 0.64,
        "manzah9": 0.64,
@@ -1602,7 +1592,7 @@
      },
      "magasins": {
       "Carrefour": [
-       30,
+       31,
        39
       ]
      },
@@ -1633,6 +1623,7 @@
        "marsa_express": 0.61,
        "midoun_lcv": 0.61,
        "mos": 0.61,
+       "mourouj": 0.61,
        "mrezgua_lcv": 0.61,
        "sfax_jadida": 0.61,
        "sousse_express": 0.61,
@@ -2012,7 +2003,7 @@
      },
      "magasins": {
       "Carrefour": [
-       23,
+       21,
        39
       ]
      },
@@ -2026,13 +2017,11 @@
        "cun": 0.68,
        "hammamet": 0.68,
        "lac2": 0.68,
-       "mahdia": 0.68,
-       "mahdia_lcv": 0.68,
        "manar_city": 0.68,
        "manar_city_lcv": 0.68,
+       "manzah9": 0.68,
        "mof_lcv": 0.68,
        "mos": 0.68,
-       "mourouj": 0.68,
        "mrezgua_lcv": 0.68,
        "sahloul": 0.68,
        "sfax_express": 0.68,
@@ -2070,7 +2059,7 @@
      },
      "magasins": {
       "Carrefour": [
-       27,
+       25,
        39
       ]
      },
@@ -2089,8 +2078,6 @@
        "gazelle": 0.43,
        "hammamet": 0.45,
        "lac2": 0.43,
-       "mahdia": 0.43,
-       "mahdia_lcv": 0.43,
        "manar_city": 0.43,
        "manar_city_lcv": 0.43,
        "manzah9": 0.43,
@@ -2239,7 +2226,7 @@
      },
      "magasins": {
       "Carrefour": [
-       26,
+       27,
        39
       ]
      },
@@ -2265,6 +2252,7 @@
        "manzah9": 0.44,
        "mof_lcv": 0.44,
        "mos": 0.44,
+       "mourouj": 0.44,
        "mrezgua_lcv": 0.44,
        "sahloul": 0.44,
        "sfax_express": 0.44,
@@ -2372,16 +2360,16 @@
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-15",
+   "dernier_ok": "2026-12-16",
    "nb": 37,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-15",
+   "dernier_ok": "2026-12-16",
    "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-15",
+   "dernier_ok": "2026-12-16",
    "nb": 7
   }
  },
