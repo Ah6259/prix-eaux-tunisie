@@ -81,8 +81,8 @@ def pied(racine, lang="fr"):
   <a href="{racine}quelle-eau/">{T("Quelle eau choisir ?", "أي ماء تختار؟")}</a>
   <a href="{racine}rapports/">{T("Rapports du mois (prix par marque)", "تقارير الشهر (الأسعار حسب العلامة)")}</a>
   <a href="{racine}a-propos/">{T("Comment fonctionne le site ?", "كيف يعمل الموقع؟")}</a>
-  <a href="https://eau.clicvia.com/" rel="noopener">{T("Où trouver de l'eau (sources, majels)", "أين تجد الماء (عيون، مواجل)")}</a>
-  <a href="https://clicvia.com/" rel="noopener">{T("Tous nos services", "كل خدماتنا")}</a>
+  <a href="https://eau.clicvia.com/{ar_}" rel="noopener">{T("Où trouver de l'eau (sources, majels)", "أين تجد الماء (عيون، مواجل)")}</a>
+  <a href="https://clicvia.com/{ar_}" rel="noopener">{T("Tous nos services", "كل خدماتنا")}</a>
   <a href="https://clicvia.com/{ar_}confidentialite/" rel="noopener">{T("Confidentialité", "الخصوصية")}</a>
   <a href="https://clicvia.com/{ar_}conditions/" rel="noopener">{T("Conditions d'utilisation", "شروط الاستعمال")}</a>
   {_liens_magasins(racine, lang)}
