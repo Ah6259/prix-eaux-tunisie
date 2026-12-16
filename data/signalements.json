@@ -1,6 +1,6 @@
 {
- "maj": "2026-11-22T15:09",
- "publies": 1,
+ "maj": "2026-12-16T02:52",
+ "publies": 0,
  "rejetes": [
   {
    "horodateur": "30/09/2026 10:58:17",
@@ -42,6 +42,12 @@
    "horodateur": "22/10/2026 15:59:25",
    "marque": "Tijen",
    "prix": "690",
+   "raison": "prix vu il y a plus de 30 jours"
+  },
+  {
+   "horodateur": "15/11/2026 19:19:18",
+   "marque": "Mira",
+   "prix": "3,6",
    "raison": "prix vu il y a plus de 30 jours"
   }
  ],
