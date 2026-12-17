@@ -1,5 +1,5 @@
 window.EAUX_DATA = {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -1592,7 +1592,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       31,
+       34,
        39
       ]
      },
@@ -1622,10 +1622,13 @@ window.EAUX_DATA = {
        "marsa": 0.61,
        "marsa_express": 0.61,
        "midoun_lcv": 0.61,
+       "mof_lcv": 0.61,
        "mos": 0.61,
        "mourouj": 0.61,
        "mrezgua_lcv": 0.61,
+       "sfax_express": 0.61,
        "sfax_jadida": 0.61,
+       "sfax_mall": 0.61,
        "sousse_express": 0.61,
        "sousse_livraison": 0.61,
        "tunis_livraison": 0.61
@@ -2360,16 +2363,16 @@ window.EAUX_DATA = {
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-16",
+   "dernier_ok": "2026-12-17",
    "nb": 37,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-16",
+   "dernier_ok": "2026-12-17",
    "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-16",
+   "dernier_ok": "2026-12-17",
    "nb": 7
   }
  },
