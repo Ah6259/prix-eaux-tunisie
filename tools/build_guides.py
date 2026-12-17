@@ -34,7 +34,7 @@ SOURCES_HTML = ('Prix indicatifs relevés sur les boutiques en ligne : '
                 'Les noms, marques et logos des enseignes appartiennent à leurs propriétaires.')
 
 # Version de la feuille de style (cache des téléphones) : la changer avec celle d'index.html
-CSS_V = "20261215a"
+CSS_V = "20261217a"
 
 # Logo (goutte en aplats dans un carré bleu, comme l'icône du téléphone) : même dessin que l'en-tête de l'accueil
 LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg-eau{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1797C4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg-eau{n})"/><path d="M256 84C256 84 142 236 142 318a114 114 0 0 0 228 0C370 236 256 84 256 84Z" fill="#fff"/><path d="M256 84C256 84 370 236 370 318a114 114 0 0 1-114 114Z" fill="#D5EEF7"/><path d="M150 336Q203 306 256 336T362 336Q356 410 256 432Q156 410 150 336Z" fill="#7FCBE6"/><path d="M256 336Q309 366 362 336Q356 410 256 432Z" fill="#5DB7D9"/></svg>')
@@ -73,6 +73,7 @@ def pied(racine, lang="fr"):
     T = lambda fr, ar: ar if lang == "ar" else fr
     ar_ = "ar/" if lang == "ar" else ""
     return f"""<footer><div class="wrap pied">
+  <a class="ds-signature" href="https://clicvia.com/{ar_}" rel="noopener">Clicvia</a>
   <p class="pied-logo">{LOGO_SVG.format(n="-pied")}{T("Prix des Eaux de Tunisie", "أسعار الماء في تونس")}</p>
   <p class="pied-desc">{T("Comparateur indépendant des prix de l'eau en bouteille en Tunisie.\n  Site non officiel, sans lien avec les enseignes ni avec les marques citées.",
                           "مقارن مستقل لأسعار الماء المعبّأ في تونس. موقع غير رسمي، لا علاقة له بالمغازات ولا بالعلامات المذكورة.")}</p>
@@ -144,14 +145,14 @@ def _gabarit(SITE, chemin, titre, description, h1, corps, jsonld=None, ar_titre=
     # LANGUES.LIENS (10/12/2026) : titre <= 60 (70 en arabe) et description <= 155, sans « … » (tools/langues.py)
     titre, description = LG.titre_court(titre, lang), LG.desc_courte(description)
     retour = "مقارن أسعار الماء في تونس" if lang == "ar" else "Comparateur des prix de l'eau en Tunisie"
-    html_tag = '<html lang="ar" dir="rtl" translate="no">' if lang == "ar" else '<html lang="fr" translate="no">'
+    html_tag = '<html lang="ar" dir="rtl" translate="no" class="ds">' if lang == "ar" else '<html lang="fr" translate="no" class="ds">'
     return f"""<!doctype html>
 {html_tag}
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://docs.google.com https://formspree.io https://prix-eaux-tunisie.goatcounter.com; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://docs.google.com https://formspree.io https://prix-eaux-tunisie.goatcounter.com; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="{'noindex, follow, ' if noindex else ''}noai, noimageai">
 <script src="{racine}protection.js?v={CSS_V}"></script>
@@ -172,7 +173,9 @@ def _gabarit(SITE, chemin, titre, description, h1, corps, jsonld=None, ar_titre=
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prix Eaux">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<!-- clicvia-ds (§ 91, 17/12/2026) : design system commun de tous les sites Clicvia, police hébergée dans le site (plus de Google Fonts) -->
+<link rel="preload" href="{racine}assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{racine}assets/clicvia-ds/clicvia-ds.css?v={CSS_V}">
 <link rel="stylesheet" href="{racine}style.css?v={CSS_V}">
 {f'<script type="application/ld+json">{jsonld}</script>' if jsonld else ""}
 <style>

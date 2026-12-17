@@ -231,7 +231,7 @@ def page_marque(b, lang="fr"):
                        "offerCount": sum(len(p["prices"]) for p in prods)}} if prods else {}),
     }, ensure_ascii=False)
 
-    html_tag = '<html lang="ar" dir="rtl" translate="no">' if lang == "ar" else '<html lang="fr" translate="no">'
+    html_tag = '<html lang="ar" dir="rtl" translate="no" class="ds">' if lang == "ar" else '<html lang="fr" translate="no" class="ds">'
     bas = T(f"""<p class="sub" style="margin-top:10px">Prix relevés le {maj_fr} sur les boutiques en ligne des
     grandes surfaces — indicatifs, ils peuvent varier selon le magasin.
     Stika = pack de 6 bouteilles (12 pour les 50 cl).</p>""", f"""<p class="sub" style="margin-top:10px">أسعار مقروءة يوم {maj_fr} من المتاجر
@@ -256,7 +256,7 @@ def page_marque(b, lang="fr"):
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://docs.google.com https://formspree.io https://prix-eaux-tunisie.goatcounter.com; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://docs.google.com https://formspree.io https://prix-eaux-tunisie.goatcounter.com; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="{'noindex, follow, ' if maigre(b) else ''}noai, noimageai">
 <script src="../../protection.js?v={CSS_V}"></script>
@@ -277,7 +277,9 @@ def page_marque(b, lang="fr"):
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prix Eaux">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<!-- clicvia-ds (§ 91, 17/12/2026) : design system commun de tous les sites Clicvia, police hébergée dans le site (plus de Google Fonts) -->
+<link rel="preload" href="../../assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/clicvia-ds/clicvia-ds.css?v={CSS_V}">
 <link rel="stylesheet" href="../../style.css?v={CSS_V}">
 <script type="application/ld+json">{jsonld}</script>
 </head>

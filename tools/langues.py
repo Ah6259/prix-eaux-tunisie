@@ -30,7 +30,6 @@ MIROIR = set()        # chemins des pages qui existent en arabe ("" = accueil, "
 _A_ECRIRE = []        # (chemin, page française, page arabe) : écrites ensemble par ecrire_tout(), une fois MIROIR complet
 
 BOUTON = re.compile(r'<a class="langue-btn"[^>]*>.*?</a>', re.S)
-POLICE_AR = "&family=Noto+Sans+Arabic:wght@400;600;700;800"
 
 
 def T(lang, fr, ar):
@@ -170,14 +169,14 @@ def finir(fr, ar, chemin):
     tete = tete_langues(chemin)
 
     fr = _sans_langues(fr)
-    fr = re.sub(r"<html\b[^>]*>", lambda m: f'<html lang="fr" translate="no" data-racine="{"../" * prof}" data-langue-fixe="fr" data-autre-langue="{vers_ar}">', fr, count=1)
+    fr = re.sub(r"<html\b[^>]*>", lambda m: f'<html lang="fr" translate="no" data-racine="{"../" * prof}" data-langue-fixe="fr" data-autre-langue="{vers_ar}" class="ds">', fr, count=1)
     fr = fr.replace('<link rel="canonical"', tete + '<link rel="canonical"', 1)
     fr = BOUTON.sub(lambda m: bouton_langue("fr", vers_ar), fr, count=1)
 
     url_ar = URL_SITE + "ar/" + chemin
     ar = _sans_langues(ar)
     ar = _reecrire_liens(ar, chemin)
-    ar = re.sub(r"<html\b[^>]*>", lambda m: f'<html lang="ar" dir="rtl" translate="no" data-racine="{"../" * (prof + 1)}" data-langue-fixe="ar" data-autre-langue="{vers_fr}">', ar, count=1)
+    ar = re.sub(r"<html\b[^>]*>", lambda m: f'<html lang="ar" dir="rtl" translate="no" data-racine="{"../" * (prof + 1)}" data-langue-fixe="ar" data-autre-langue="{vers_fr}" class="ds">', ar, count=1)
     ar = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: tete + f'<link rel="canonical" href="{url_ar}">', ar, count=1)
     ar = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url_ar}">', ar, count=1)
     if '<meta property="og:url"' not in ar:
@@ -196,10 +195,9 @@ def finir(fr, ar, chemin):
             ar = p
     ar = BOUTON.sub(lambda m: bouton_langue("ar", vers_fr), ar, count=1)
     fr, ar = _seo_langue(fr, "fr"), _seo_langue(ar, "ar")
-    # police arabe (Noto Sans Arabic, Google Fonts : déjà permis par la CSP) ajoutée au lien des polices de la page arabe
-    if POLICE_AR not in ar:
-        ar = re.sub(r'(<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?[^"]*?)(&amp;display=swap|&display=swap)"',
-                    lambda m: m.group(1) + POLICE_AR + m.group(2) + '"', ar, count=1)
+    # clicvia-ds (§ 91, 17/12/2026) : police arabe du module (Noto Kufi Arabic, hébergée dans le site) préchargée par la page arabe
+    # (avant : Noto Sans Arabic de Google Fonts)
+    ar = ar.replace('fonts/figtree-latin.woff2" as="font"', 'fonts/noto-kufi-arabic.woff2" as="font"', 1)
     ar = ar.replace('<meta name="apple-mobile-web-app-title" content="Prix Eaux">', '<meta name="apple-mobile-web-app-title" content="أسعار الماء">', 1)
     return fr, ar
 
@@ -257,7 +255,7 @@ def page_unique(fichier):
         return
     with open(fichier, encoding="utf-8") as f:
         h = f.read()
-    h2 = re.sub(r"<html\b[^>]*>", '<html lang="fr" translate="no">', h, count=1)
+    h2 = re.sub(r"<html\b[^>]*>", '<html lang="fr" translate="no" class="ds">', h, count=1)
     h2 = _sans_langues(h2)
     h2 = BOUTON.sub("", h2)
     h2 = re.sub(r'<meta property="og:locale:alternate" content="[^"]*">\n?', "", h2)
@@ -273,6 +271,9 @@ def page_unique(fichier):
 # seul le texte affiché change.
 # ------------------------------------------------------------------------------------------------------------------------------
 ACCUEIL = [
+    # pied signé Clicvia (clicvia-ds § 91, 17/12/2026) : la page arabe mène au portail arabe (§ 73.7)
+    ('<a class="ds-signature" href="https://clicvia.com/" rel="noopener" data-lien-site="eau-portail">Clicvia</a>',
+     '<a class="ds-signature" href="https://clicvia.com/ar/" rel="noopener" data-lien-site="eau-portail">Clicvia</a>'),
     # prix maximum officiels de la bouteille (idée 3 du carnet, 05/12/2026)
     ("""  <p class="prix-max">Prix maximum de la bouteille fixé par l'État depuis le 19/08/2026 : 0,5 L 0,600 · 1 L 0,800 · 1,5 L 0,850 · 2 L 0,950 DT.</p>""",
      """  <p class="prix-max">السعر الأقصى للقارورة الذي حدّدته الدولة منذ 19/08/2026: 0,5 لتر 0,600 · 1 لتر 0,800 · 1,5 لتر 0,850 · 2 لتر 0,950 د.ت.</p>"""),
@@ -367,7 +368,7 @@ ACCUEIL = [
      '<p class="intro identite"><strong>أسعار الماء في المغازات التونسية</strong>، نقارنها كل يوم. مجانًا ودون تسجيل.\n'
      '  <span class="identite-2">أسعار <b>تقريبية</b> نقرؤها في المتاجر الإلكترونية للمغازات الكبرى (Carrefour وGéant) وعلى Glovo (Aziza)، مع الأسعار التي تبلّغون عنها (<a href="#sources">المصادر مذكورة</a>).\n'
      '  بالنسبة للطلبية القادمة، <b>السعر النهائي</b> يحدّده المزوّد حسب المخزون المتوفر يوم التوصيل.</span></p>'),
-    ('<label for="mon-carrefour">🛒 Mon Carrefour :</label>', '<label for="mon-carrefour">🛒 مغازة Carrefour متاعي:</label>'),
+    ('<label for="mon-carrefour"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Mon Carrefour :</label>', '<label for="mon-carrefour"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> مغازة Carrefour متاعي:</label>'),
     ('<option value="">Tous les magasins</option>', '<option value="">كل المغازات</option>'),
     ('aria-label="Les moins chères aujourd\'hui"', 'aria-label="الأرخص اليوم"'),
     ('<h2>L\'eau préférée des clients</h2>\n      <span class="sum-cta">Voir</span>', '<h2>الماء المفضّل لدى الحرفاء</h2>\n      <span class="sum-cta">شاهد</span>'),
@@ -460,12 +461,12 @@ ACCUEIL = [
     ('<p class="copyright">© 2026 Prix des Eaux de Tunisie — tous droits réservés. Reproduction du site,\n    de son code ou de ses données interdite sans autorisation.</p>',
      '<p class="copyright">© 2026 أسعار الماء في تونس — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو برمجته أو بياناته دون إذن.</p>'),
     ('<button type="button" class="cartbar-btn" id="cart-open">Commander 🛒</button>', '<button type="button" class="cartbar-btn" id="cart-open">اطلب 🛒</button>'),
-    ('aria-label="Fermer">×</button>\n    <h2 id="match-titre">❤️ L\'eau préférée des clients</h2>', 'aria-label="إغلاق">×</button>\n    <h2 id="match-titre">❤️ الماء المفضّل لدى الحرفاء</h2>'),
+    ('aria-label="Fermer">×</button>\n    <h2 id="match-titre"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> L\'eau préférée des clients</h2>', 'aria-label="إغلاق">×</button>\n    <h2 id="match-titre"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> الماء المفضّل لدى الحرفاء</h2>'),
     ('<p class="sub">Votez pour votre eau préférée ! Un vote par personne ; classement mis à jour toutes les 2h.</p>',
      '<p class="sub">صوّت لمائك المفضّل! صوت واحد لكل شخص، والترتيب يُحدَّث كل ساعتين.</p>'),
-    ('<select id="vote-marque" aria-label="Mon eau préférée"></select>\n        <button type="button" class="sig-bouton" id="vote-btn">❤️ Voter</button>',
-     '<select id="vote-marque" aria-label="مائي المفضّل"></select>\n        <button type="button" class="sig-bouton" id="vote-btn">❤️ صوّت</button>'),
-    ('aria-label="Fermer">×</button>\n    <h2 id="livraison-titre">🚚 Commande et livraison — bientôt</h2>', 'aria-label="إغلاق">×</button>\n    <h2 id="livraison-titre">🚚 الطلب والتوصيل — قريبًا</h2>'),
+    ('<select id="vote-marque" aria-label="Mon eau préférée"></select>\n        <button type="button" class="sig-bouton" id="vote-btn"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Voter</button>',
+     '<select id="vote-marque" aria-label="مائي المفضّل"></select>\n        <button type="button" class="sig-bouton" id="vote-btn"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> صوّت</button>'),
+    ('aria-label="Fermer">×</button>\n    <h2 id="livraison-titre"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Commande et livraison — bientôt</h2>', 'aria-label="إغلاق">×</button>\n    <h2 id="livraison-titre"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> الطلب والتوصيل — قريبًا</h2>'),
     ('<p class="livraison-cle"><strong>Ce ne sont pas les grandes surfaces qui livrent</strong> : vous commanderez\n    directement auprès de <strong>grossistes et dépôts partenaires</strong> de votre région, à <strong>leurs propres\n    prix</strong>, livraison comprise.</p>',
      '<p class="livraison-cle"><strong>ليست المغازات الكبرى هي التي توصّل</strong>: ستطلب مباشرة من <strong>تجّار جملة ومخازن شريكة</strong> في جهتك، '
      '<strong>بأسعارهم الخاصة</strong>، مع التوصيل.</p>'),
@@ -478,7 +479,7 @@ ACCUEIL = [
      '<p class="help-src">الأسعار المعروضة في هذا الموقع هي أسعار <b>المغازات الكبرى</b>، للإرشاد فقط. <b>السعر النهائي للطلبية</b> هو سعر المزوّد: '
      'يتغيّر حسب <b>المخزون المتوفر يوم التوصيل</b> وقد يكون مختلفًا. تعرفه وتوافق عليه قبل أي توصيل.</p>'),
     ('<span class="cloche-vibre" aria-hidden="true">🔔</span> Être prévenu de l\'ouverture</a>', '<span class="cloche-vibre" aria-hidden="true">🔔</span> أعلِمني عند الافتتاح</a>'),
-    ('aria-label="Fermer">×</button>\n    <h2 id="sig-titre">📍 Signaler un prix</h2>', 'aria-label="إغلاق">×</button>\n    <h2 id="sig-titre">📍 بلّغ عن سعر</h2>'),
+    ('aria-label="Fermer">×</button>\n    <h2 id="sig-titre"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Signaler un prix</h2>', 'aria-label="إغلاق">×</button>\n    <h2 id="sig-titre"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> بلّغ عن سعر</h2>'),
     ('<h2>Signaler un prix</h2>\n        <span class="sum-cta"><span class="cta-closed">Remplir</span><span class="cta-open">Fermer</span>',
      '<h2>بلّغ عن سعر</h2>\n        <span class="sum-cta"><span class="cta-closed">املأ</span><span class="cta-open">أغلق</span>'),
     ('<p class="help-src">Vous avez vu un prix en magasin ? Partagez-le : après une vérification\n    automatique, il est publié sur la fiche de la marque (avec sa date) et sur notre canal Telegram.</p>',
@@ -517,8 +518,8 @@ ACCUEIL = [
     ('<p class="order-note">Votre commande ne vous engage à rien : vous confirmez (ou non) une fois\n      le prix reçu sur WhatsApp. Paiement à la livraison.</p>',
      '<p class="order-note">طلبيتك لا تُلزمك بشيء: تؤكّد (أو لا) بعد أن يصلك السعر على واتساب. الدفع عند التوصيل.</p>'),
     ('Envoyer la commande sur WhatsApp</button>', 'أرسل الطلبية على واتساب</button>'),
-    ('<span class="tampon-titre">🚧 En cours de développement</span>\n       <span class="tampon-sous">Commande en ligne disponible prochainement</span>\n       <a href="https://t.me/prixeautunisie" target="_blank" rel="noopener">Être prévenu sur Telegram</a>',
-     '<span class="tampon-titre">🚧 قيد الإنجاز</span>\n       <span class="tampon-sous">الطلب عبر الإنترنت متاح قريبًا</span>\n       <a href="https://t.me/prixeautunisie" target="_blank" rel="noopener">أعلِمني على تيليغرام</a>'),
+    ('<span class="tampon-titre"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="8" rx="1"/><path d="M17 14v7"/><path d="M7 14v7"/><path d="M17 3v3"/><path d="M7 3v3"/><path d="M10 14 2.3 6.3"/><path d="m14 6 7.7 7.7"/><path d="m8 6 8 8"/></svg> En cours de développement</span>\n       <span class="tampon-sous">Commande en ligne disponible prochainement</span>\n       <a href="https://t.me/prixeautunisie" target="_blank" rel="noopener">Être prévenu sur Telegram</a>',
+     '<span class="tampon-titre"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="8" rx="1"/><path d="M17 14v7"/><path d="M7 14v7"/><path d="M17 3v3"/><path d="M7 3v3"/><path d="M10 14 2.3 6.3"/><path d="m14 6 7.7 7.7"/><path d="m8 6 8 8"/></svg> قيد الإنجاز</span>\n       <span class="tampon-sous">الطلب عبر الإنترنت متاح قريبًا</span>\n       <a href="https://t.me/prixeautunisie" target="_blank" rel="noopener">أعلِمني على تيليغرام</a>'),
 ]
 MANQUES = []
 

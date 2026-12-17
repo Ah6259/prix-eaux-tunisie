@@ -296,7 +296,7 @@ const dir = n => (csp.match(new RegExp(`${n} ([^;]+)`)) || [, ""])[1];
 check("CSP : Google Forms (signaler, vote) autorisé", dir("connect-src").includes("https://docs.google.com") && dir("form-action").includes("https://docs.google.com"));
 check("CSP : Formspree (votre avis) autorisé", dir("connect-src").includes("https://formspree.io") && dir("form-action").includes("https://formspree.io"));
 check("CSP : GoatCounter autorisé", dir("script-src").includes("https://gc.zgo.at") && dir("connect-src").includes("goatcounter.com"));
-check("CSP : Google Fonts autorisées", dir("style-src").includes("https://fonts.googleapis.com") && dir("font-src").includes("https://fonts.gstatic.com"));
+check("CSP : polices hébergées dans le site, plus de Google Fonts (clicvia-ds § 91, 17/12/2026)", !dir("style-src").includes("fonts.googleapis.com") && dir("font-src").trim() === "'self'");
 check("CSP : carte Leaflet (cdnjs + tuiles OpenStreetMap) autorisée", dir("script-src").includes("https://cdnjs.cloudflare.com") && dir("img-src").includes("tile.openstreetmap.org"));
 const domainesAppJs = [...new Set([...lire("app.js").matchAll(/(?:url|src|href)\s*[:=]\s*["'`](https:\/\/[^/"'`$]+)/g)].map(m => m[1]))]
   .filter(d => !/wa\.me|t\.me|maps\.google|ah6259\.github\.io/.test(d));   // simples liens, rien n'est chargé
@@ -962,6 +962,31 @@ for (const [f, url, adresse] of [["index.html", "https://hygiene.clicvia.com/", 
     }
   })("");
   check(`§ 73 : liens vers nos autres sites dans la langue de la page (${mal73.length} : ${mal73.slice(0, 3).join(" ; ")})`, !mal73.length);
+}
+
+
+// clicvia-ds (§ 91, lot 4 du 17/12/2026) : design system commun chargé AVANT style.css (même ?v=), <html class="ds">, police hébergée dans le
+// site (aucun Google Fonts : pages, CSP, gabarits), préchargement de la police de l'écriture de chaque page, --p = couleur du site, pied signé Clicvia
+{ const pagesDs = []; const tour = d => { for (const n of readdirSync(join(root, d))) { const c = d ? d + "/" + n : n;
+      if (["node_modules", "tools", "assets", "data", ".git", "preuves conditions d'utilisation"].includes(n)) continue;
+      if (statSync(join(root, c)).isDirectory()) tour(c); else if (n === "index.html") pagesDs.push(c); } };
+  tour("");
+  const sansDs = pagesDs.filter(p => { const h = lire(p); const v = (h.match(/style\.css\?v=(\w+)/) || [])[1];
+    return !/<html [^>]*class="ds"/.test(h) || !new RegExp(`<link rel="stylesheet" href="[^"]*assets/clicvia-ds/clicvia-ds\\.css\\?v=${v}">\\n<link rel="stylesheet" href="[^"]*style\\.css\\?v=${v}">`).test(h)
+      || /fonts\.(googleapis|gstatic)\.com/.test(h); });
+  check(`clicvia-ds (§ 91) : ${pagesDs.length} pages avec <html class="ds">, module avant style.css (même ?v=), aucun Google Fonts, CSP font-src 'self' (${sansDs.length} : ${sansDs.slice(0, 3).join(" ; ")})`,
+    pagesDs.length > 50 && !sansDs.length);
+  const pre = p => (lire(p).match(/<link rel="preload" href="[^"]*fonts\/([\w-]+)\.woff2" as="font"/) || [])[1] || "aucune";
+  check("clicvia-ds (§ 91) : chaque page précharge la police de son écriture (fr Figtree, ar Noto Kufi Arabic)",
+    pre("index.html") === "figtree-latin" && pre("ar/index.html") === "noto-kufi-arabic");
+  check("clicvia-ds (§ 91) : fichiers du module copiés tels quels (clicvia-ds.css + 3 polices) ; aucun Google Fonts dans les gabarits ni le générateur",
+    ["clicvia-ds.css", "fonts/figtree-latin.woff2", "fonts/figtree-latin-ext.woff2", "fonts/noto-kufi-arabic.woff2"].every(f => existsSync(join(root, "assets/clicvia-ds", f)))
+    && !["tools/build_guides.py", "tools/build_pages.py", "tools/langues.py"].some(f => /fonts\.googleapis/.test(lire(f))));
+  const stDs = lire("style.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  check("clicvia-ds (§ 91) : style.css prend les polices et arrondis du module (aucun Figtree / Noto Kufi écrit, aucun arrondi ≥ 8 px inventé) et définit --p, --p-clair, --sur-p",
+    !/Figtree|Bricolage|Noto Sans Arabic|"Noto Kufi Arabic"/.test(stDs) && !/border-radius:(?:[89]|\d\d+)px\s*[;}!]/.test(stDs) && /--p:var\(--accent\); --p-clair:var\(--accent-soft\); --sur-p:var\(--on-accent\)/.test(stDs));
+  check("clicvia-ds (§ 91) : pied signé Clicvia (.ds-signature) sur l'accueil et dans le pied des pages fabriquées (tools/build_guides.py)",
+    /class="ds-signature" href="https:\/\/clicvia\.com\//.test(lire("index.html")) && /class="ds-signature" href="https:\/\/clicvia\.com\//.test(lire("tools/build_guides.py")));
 }
 
 console.log(erreurs ? `\n${erreurs} PROBLÈME(S)` : "\nTOUT PASSE");

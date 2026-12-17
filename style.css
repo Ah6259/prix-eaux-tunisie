@@ -2,12 +2,18 @@
   color-scheme:light;
   --bg:#F4F8FA; --surface:#FFFFFF; --ink:#0F2B3D; --muted:#506878;  /* 21/11/2026 : foncés d'un cran (contraste ≥ 4,5 en clair) */
   --accent:#0B6E93; --accent-soft:#E1F0F6; --best:#0F7A48; --best-soft:#E3F3EB;
-  --line:#D7E4EB; --chip:#EDF4F8; --shadow:0 1px 2px rgba(15,43,61,.05),0 6px 20px rgba(15,43,61,.06);
+  --line:#D7E4EB; --chip:#EDF4F8; --shadow:var(--ds-ombre-1);
   --gaz:#8A5A0E; --gaz-soft:#F6EDDC;
   --chartline:#0E7FA8;  /* validé (contraste, bande de luminosité) sur fond clair */
   --on-accent:#fff;  /* texte posé sur --accent (foncé en mode sombre : 21/11/2026) */
+  /* clicvia-ds (§ 91, 17/12/2026) : couleur d'identité du site pour les composants du module (suit --accent en clair et en sombre) */
+  --p:var(--accent); --p-clair:var(--accent-soft); --sur-p:var(--on-accent);
   --on-best:#fff;  /* texte posé sur --best (foncé en mode sombre : 10/12/2026, pastille « −x % » à 2,2 de contraste) */
 }
+/* clicvia-ds (§ 91, 17/12/2026) : verset et hadiths en Amiri Quran HÉBERGÉE dans le site (assets/fonts/, OFL ; plus de Google Fonts) ;
+   « .ds » devant : la règle commune .ds [lang="ar"] (police arabe du module) ne doit pas remplacer la police du Coran */
+@font-face{font-family:"Amiri Quran";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/amiri-quran-arabic.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0C1B24; --surface:#132530; --ink:#E6F1F6; --muted:#8FA9B6;
@@ -31,7 +37,7 @@
 *{box-sizing:border-box}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Figtree",system-ui,sans-serif; font-size:15px; line-height:1.5;
+  font-family:var(--ds-police); font-size:15px; line-height:1.5;
 }
 .wrap{max-width:1080px; margin:0 auto; padding-inline:16px}
 
@@ -41,32 +47,32 @@ header.site{
 }
 .site-inner{display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding-block:12px}
 h1{
-  font-family:"Bricolage Grotesque","Figtree",sans-serif; font-weight:800;
+  font-family:var(--ds-police); font-weight:800;
   font-size:clamp(20px,3.5vw,27px); margin:0; letter-spacing:-.01em; text-wrap:balance;
 }
 h1 .drop{color:var(--accent)}
 .search{flex:1 1 220px; min-width:180px; position:relative}
 .search input{
-  width:100%; padding:9px 12px 9px 36px; border:1px solid var(--line); border-radius:999px;
+  width:100%; padding:9px 12px 9px 36px; border:1px solid var(--line); border-radius:var(--ds-r-rond);
   background:var(--surface); color:var(--ink); font:inherit; outline:none;
 }
 .search input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
 .search svg{position:absolute; left:12px; top:50%; translate:0 -50%; width:16px; height:16px; stroke:var(--muted); fill:none; stroke-width:2}
 
 .stats{display:flex; gap:24px; flex-wrap:wrap; padding-block:20px 4px}
-.stat b{font-family:"Bricolage Grotesque",sans-serif; font-size:24px; font-weight:800; display:block; line-height:1.1}
+.stat b{font-family:var(--ds-police); font-size:24px; font-weight:800; display:block; line-height:1.1}
 .stat span{color:var(--muted); font-size:13px}
 
 /* baisses de prix du jour + lien canal Telegram */
 .baisses-list{
-  margin-top:14px; background:var(--best-soft); border:1px solid var(--best); border-radius:14px;
+  margin-top:14px; background:var(--best-soft); border:1px solid var(--best); border-radius:var(--ds-r);
   padding:12px 16px; margin-bottom:8px;
 }
 .baisses-list h2{font-size:16px; margin:0 0 6px; color:var(--best)}
 .baisses-list ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; font-size:13.5px}
 .baisses-list s{color:var(--muted)}
 .baisses-list .bx-p{color:var(--best); font-variant-numeric:tabular-nums}
-.baisses-list .bx-pct{font-size:11.5px; font-weight:700; color:var(--on-best); background:var(--best); border-radius:999px; padding:1px 7px; margin-left:4px}
+.baisses-list .bx-pct{font-size:11.5px; font-weight:700; color:var(--on-best); background:var(--best); border-radius:var(--ds-r-rond); padding:1px 7px; margin-left:4px}
 .baisses-list details{margin-top:6px}
 .baisses-list summary{cursor:pointer; color:var(--best); font-size:13px; font-weight:600}
 .baisses-list details ul{margin-top:6px}
@@ -84,7 +90,7 @@ h1 .drop{color:var(--accent)}
   .partager{position:absolute; top:14px; right:16px; width:32px; height:32px}
 }
 /* bouton Partager de l'en-tête (même icône que les autres sites) */
-.partager{flex:none; border:1px solid var(--line); background:var(--surface); border-radius:999px; width:36px; height:36px;
+.partager{flex:none; border:1px solid var(--line); background:var(--surface); border-radius:var(--ds-r-rond); width:36px; height:36px;
   display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; color:var(--accent)}
 .partager:hover{border-color:var(--accent)}
 .partager svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round}
@@ -92,7 +98,7 @@ h1 .drop{color:var(--accent)}
 .tg-btn{
   flex:none; display:inline-flex; align-items:center; gap:6px;
   background:#1877AB; color:#fff; text-decoration:none; font-size:13px; font-weight:700;
-  padding:6px 12px; border-radius:999px;
+  padding:6px 12px; border-radius:var(--ds-r-rond);
 }
 /* 5 secousses à l'ouverture, puis de nouveau toutes les 12 s — 3 séries au total, ensuite immobile */
 .tg-btn{animation:secoue 12s ease-in-out 1s 3}
@@ -108,18 +114,18 @@ h1 .drop{color:var(--accent)}
 /* « PROMO » en rouge sous « Alertes » (pastille rouge : lisible sur le bouton bleu) */
 .tg-promo{
   margin-top:2px; background:#C62828; color:#fff; font-size:9.5px; font-weight:800;
-  letter-spacing:.06em; padding:1px 6px; border-radius:999px;
+  letter-spacing:.06em; padding:1px 6px; border-radius:var(--ds-r-rond);
 }
 
 section{padding-block:20px}
 h2{
-  font-family:"Bricolage Grotesque","Figtree",sans-serif; font-weight:600;
+  font-family:var(--ds-police); font-weight:600;
   font-size:19px; margin:0 0 4px; letter-spacing:-.01em;
 }
 .sub{color:var(--muted); font-size:13px; margin:0 0 14px}
 
 /* comparateur 1.5L */
-.compare{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 18px 10px; box-shadow:var(--shadow)}
+.compare{background:var(--surface); border:1px solid var(--line); border-radius:var(--ds-r); padding:18px 18px 10px; box-shadow:var(--shadow)}
 #compare-rest{
   display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
   gap:2px 28px; padding-block:8px 4px;
@@ -140,12 +146,12 @@ h2{
 /* gagnant sur UNE ligne : coupe · nom · prix */
 .winner{
   display:flex; align-items:center; gap:10px; white-space:nowrap;
-  background:var(--best-soft); border:1px solid var(--best); border-radius:12px;
+  background:var(--best-soft); border:1px solid var(--best); border-radius:var(--ds-r);
   padding:8px 12px;
 }
 .winner .cup{width:22px; height:22px; fill:#D9A520; flex:none}
 .winner-price{margin-left:auto}
-.winner-name{font-family:"Bricolage Grotesque",sans-serif; font-weight:600; font-size:16px; overflow:hidden; text-overflow:ellipsis}
+.winner-name{font-family:var(--ds-police); font-weight:600; font-size:16px; overflow:hidden; text-overflow:ellipsis}
 .winner-price{color:var(--best); font-weight:700; font-variant-numeric:tabular-nums}
 .winner-price small{color:var(--muted); font-weight:500; font-size:11px}
 
@@ -160,7 +166,7 @@ h2{
 .dd-btn{
   width:100%; display:flex; align-items:center; justify-content:center; gap:6px;
   border:1px solid var(--line); background:var(--surface); color:var(--ink);
-  border-radius:999px; padding:7px 12px; font:inherit; font-size:14px; font-weight:600; cursor:pointer;
+  border-radius:var(--ds-r-rond); padding:7px 12px; font:inherit; font-size:14px; font-weight:600; cursor:pointer;
   white-space:nowrap; overflow:hidden;
 }
 .dd-btn span{overflow:hidden; text-overflow:ellipsis}
@@ -173,7 +179,7 @@ h2{
 /* panneau qui s'ouvre sous la barre */
 .dd-panel{
   position:absolute; left:16px; right:16px; top:calc(100% + 4px); z-index:1000;   /* au-dessus de toute carte Leaflet (règle commune) */
-  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--ds-r);
   max-width:560px; padding:10px 12px 12px; box-shadow:0 10px 30px rgba(0,0,0,.15);
 }
 .dd-panel[hidden]{display:none}
@@ -184,12 +190,12 @@ h2{
 .liste-tete h2{margin-right:auto}
 .liste-tete select{
   border:1px solid var(--line); background:var(--surface); color:var(--ink);
-  border-radius:999px; padding:6px 12px; font:inherit; font-size:13px;
+  border-radius:var(--ds-r-rond); padding:6px 12px; font:inherit; font-size:13px;
 }
 .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px}
 .chipbtn{
   border:1px solid var(--line); background:var(--surface); color:var(--ink);
-  border-radius:999px; padding:6px 14px; font:inherit; font-size:13px; font-weight:500; cursor:pointer;
+  border-radius:var(--ds-r-rond); padding:6px 14px; font:inherit; font-size:13px; font-weight:500; cursor:pointer;
 }
 .chipbtn[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
 /* bouton Stika mis en avant (vert, avec l'icône du pack de bouteilles) */
@@ -208,18 +214,18 @@ h2{
 .histo-fold[open] summary{margin-bottom:4px}
 .histo{
   position:relative; background:var(--surface); border:1px solid var(--line);
-  border-radius:14px; padding:10px 10px 4px; box-shadow:var(--shadow);
+  border-radius:var(--ds-r); padding:10px 10px 4px; box-shadow:var(--shadow);
 }
 .histo svg{width:100%; height:auto; display:block}
 .histo .gline{stroke:var(--line); stroke-width:1; stroke-dasharray:3 4}
 .histo .serie{fill:none; stroke:var(--chartline); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .histo .pt{fill:var(--surface); stroke:var(--chartline); stroke-width:2; cursor:pointer}
 .histo .pt:hover{fill:var(--chartline)}
-.histo .ax{fill:var(--muted); font-size:11px; font-family:"Figtree",system-ui,sans-serif}
-.histo .val{fill:var(--ink); font-size:12.5px; font-weight:700; font-family:"Figtree",system-ui,sans-serif}
+.histo .ax{fill:var(--muted); font-size:11px; font-family:var(--ds-police)}
+.histo .val{fill:var(--ink); font-size:12.5px; font-weight:700; font-family:var(--ds-police)}
 .histo-tip{
   position:absolute; z-index:5; pointer-events:none; transform:translate(-50%,-100%);
-  background:var(--ink); color:var(--bg); padding:6px 10px; border-radius:8px;
+  background:var(--ink); color:var(--bg); padding:6px 10px; border-radius:var(--ds-r-sm);
   font-size:12px; line-height:1.35; white-space:nowrap; text-align:center;
 }
 .histo-table summary{cursor:pointer; color:var(--accent); font-size:12.5px; padding:8px 6px}
@@ -228,32 +234,32 @@ h2{
 .histo-table td{padding:4px 8px; border-top:1px dashed var(--line); font-variant-numeric:tabular-nums}
 .controls select{
   border:1px solid var(--line); background:var(--surface); color:var(--ink);
-  border-radius:999px; padding:6px 12px; font:inherit; font-size:13px; margin-left:auto;
+  border-radius:var(--ds-r-rond); padding:6px 12px; font:inherit; font-size:13px; margin-left:auto;
 }
 
 /* cartes marques */
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px}
 .card{
-  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--ds-r);
   box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;
 }
 .card-head{display:flex; gap:14px; padding:14px 16px 10px; align-items:center}
 .card-head img{
   width:64px; height:80px; object-fit:contain; flex:none;
-  background:#fff; border-radius:10px; border:1px solid var(--line); padding:4px;
+  background:#fff; border-radius:var(--ds-r-sm); border:1px solid var(--line); padding:4px;
 }
 .photo-libre{margin:0; flex:none; width:64px; text-align:center}
 .credit-photo{font-size:9px; line-height:1.2; color:var(--muted); margin-top:2px}
 .credit-photo a{color:inherit}
-.card-head .id h3{margin:0; font-family:"Bricolage Grotesque",sans-serif; font-weight:600; font-size:18px}
+.card-head .id h3{margin:0; font-family:var(--ds-police); font-weight:600; font-size:18px}
 .badges{display:flex; gap:6px; margin-top:4px; flex-wrap:wrap}
-.badge{font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.badge{font-size:11px; font-weight:600; padding:2px 9px; border-radius:var(--ds-r-rond); background:var(--accent-soft); color:var(--accent)}
 .badge.gaz{background:var(--gaz-soft); color:var(--gaz)}
 .meta{padding:0 16px 8px; color:var(--muted); font-size:12.5px}
 .meta b{color:var(--ink); font-weight:600}
 
 /* composition minéralogique */
-.compo{margin:0 16px 8px; border:1px solid var(--line); border-radius:10px; background:var(--chip)}
+.compo{margin:0 16px 8px; border:1px solid var(--line); border-radius:var(--ds-r-sm); background:var(--chip)}
 .compo summary{
   cursor:pointer; padding:7px 12px; font-size:13px; font-weight:600; color:var(--accent);
   list-style-position:inside;
@@ -296,9 +302,9 @@ table.prices tr:first-child td{border-top:1px solid var(--line)}
 .intro{color:var(--muted); font-size:14px; max-width:68ch; margin:18px 0 0}
 .intro strong{color:var(--ink)}
 /* avertissement de fraîcheur des prix (source en panne, robots arrêtés…) */
-.alerte-maj{margin:10px 0 0; padding:9px 12px; border-radius:10px; font-size:13.5px;
+.alerte-maj{margin:10px 0 0; padding:9px 12px; border-radius:var(--ds-r-sm); font-size:13.5px;
   background:var(--gaz-soft); color:var(--gaz); border:1px solid var(--gaz)}
-.faq h3{font-family:"Bricolage Grotesque",sans-serif; font-weight:600; font-size:15.5px; margin:18px 0 4px}
+.faq h3{font-family:var(--ds-police); font-weight:600; font-size:15.5px; margin:18px 0 4px}
 .faq p{color:var(--muted); font-size:14px; max-width:68ch; margin:0}
 .faq p strong, .faq p span{color:var(--ink)}
 .marque-lien{color:inherit; text-decoration:none}
@@ -335,7 +341,7 @@ td.addc{width:34px; text-align:center; padding-right:0}
 }
 .noprice .addbtn{font-style:normal}
 .oi-unit{
-  display:block; margin-top:2px; border:1px solid var(--line); border-radius:8px;
+  display:block; margin-top:2px; border:1px solid var(--line); border-radius:var(--ds-r-sm);
   background:var(--surface); color:var(--muted); font:inherit; font-size:12px; padding:2px 6px;
 }
 
@@ -350,12 +356,12 @@ td.addc{width:34px; text-align:center; padding-right:0}
 .cartbar-info{flex:1; font-size:14px}
 .cartbar-info b{font-variant-numeric:tabular-nums}
 .cartbar-btn{
-  border:none; border-radius:999px; padding:10px 20px; cursor:pointer;
+  border:none; border-radius:var(--ds-r-rond); padding:10px 20px; cursor:pointer;
   background:var(--accent); color:var(--on-accent); font:inherit; font-weight:700; font-size:14px;
   display:flex; align-items:center; gap:7px;
 }
 .cart-count{
-  background:var(--on-accent); color:var(--accent); border-radius:999px; min-width:22px; height:22px;
+  background:var(--on-accent); color:var(--accent); border-radius:var(--ds-r-rond); min-width:22px; height:22px;
   display:inline-flex; align-items:center; justify-content:center;
   font-weight:800; font-size:13px; padding:0 6px;
 }
@@ -373,7 +379,7 @@ body.has-cart{padding-bottom:70px}
 }
 @media (min-width:600px){
   .overlay{align-items:center}
-  .order-panel{border-radius:16px}
+  .order-panel{border-radius:var(--ds-r-lg)}
 }
 .order-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
 .order-head h2{margin:0}
@@ -384,7 +390,7 @@ body.has-cart{padding-bottom:70px}
 .order-items{display:flex; flex-direction:column; gap:8px}
 .order-item{
   display:flex; align-items:center; gap:10px; background:var(--surface);
-  border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:14px;
+  border:1px solid var(--line); border-radius:var(--ds-r-sm); padding:8px 12px; font-size:14px;
 }
 .order-item .oi-name{flex:1}
 .order-item .oi-name small{color:var(--muted); display:block}
@@ -398,7 +404,7 @@ body.has-cart{padding-bottom:70px}
 .order-empty{color:var(--muted); text-align:center; padding:18px 0}
 .order-total{
   margin:10px 0 4px; padding:9px 12px; font-size:13px; color:var(--ink);
-  background:var(--accent-soft); border-radius:10px;
+  background:var(--accent-soft); border-radius:var(--ds-r-sm);
 }
 .order-total:empty{display:none}
 #order-form{display:flex; flex-direction:column; gap:10px}
@@ -412,12 +418,12 @@ body.has-cart{padding-bottom:70px}
   position:absolute; top:34%; left:50%; z-index:2; width:max-content; max-width:88%;
   transform:translate(-50%,-50%) rotate(-9deg);
   display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center;
-  padding:12px 20px; border:4px double #C62828; border-radius:12px;
+  padding:12px 20px; border:4px double #C62828; border-radius:var(--ds-r);
   background:rgba(255,255,255,.92); color:#C62828;
   box-shadow:0 4px 18px rgba(198,40,40,.18);
   animation:coup-de-tampon .35s ease-out both, tampon-secoue 12s ease-in-out .9s 3;
 }
-.tampon-titre{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:19px;
+.tampon-titre{font-family:var(--ds-police); font-weight:800; font-size:19px;
   text-transform:uppercase; letter-spacing:.04em; line-height:1.15}
 .tampon-sous{font-weight:600; font-size:13px}
 .tampon a{font-size:12.5px; font-weight:700; color:var(--accent)}
@@ -433,7 +439,7 @@ body.has-cart{padding-bottom:70px}
 @media (prefers-reduced-motion:reduce){.tampon{animation:none}}
 #order-form label{font-size:13px; font-weight:600; display:flex; flex-direction:column; gap:4px}
 #order-form input, #order-form textarea{
-  border:1px solid var(--line); border-radius:10px; padding:9px 12px;
+  border:1px solid var(--line); border-radius:var(--ds-r-sm); padding:9px 12px;
   background:var(--surface); color:var(--ink); font:inherit; font-weight:400; outline:none;
 }
 #order-form input:focus, #order-form textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
@@ -444,7 +450,7 @@ body.has-cart{padding-bottom:70px}
 .geo-box[hidden]{display:none}
 .geo-hint{margin:0; font-size:12.5px; color:var(--muted)}
 .geo-map{
-  height:260px; border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  height:260px; border:1px solid var(--line); border-radius:var(--ds-r-sm); overflow:hidden;
   background:var(--chip);
 }
 /* carte Leaflet isolée (règle commune, 18/10/2026) : ses couches (z-index 400+) ne passent jamais devant les menus, fenêtres et barres */
@@ -456,7 +462,7 @@ body.has-cart{padding-bottom:70px}
 .order-note{color:var(--muted); font-size:12.5px; margin:0}
 .wa-btn{
   display:flex; align-items:center; justify-content:center; gap:8px;
-  border:none; border-radius:999px; padding:13px 18px; cursor:pointer;
+  border:none; border-radius:var(--ds-r-rond); padding:13px 18px; cursor:pointer;
   background:#1FAF38; color:#fff; font:inherit; font-weight:700; font-size:15px;
 }
 .wa-btn svg{width:20px; height:20px; fill:currentColor}
@@ -475,7 +481,7 @@ body.has-cart{padding-bottom:70px}
 section:has(> #match-open){padding-bottom:6px}
 .hadith{
   margin:0; text-align:center; background:var(--surface);
-  border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+  border:1px solid var(--line); border-radius:var(--ds-r); box-shadow:var(--shadow);
   padding:20px 26px 16px; position:relative; overflow:hidden;
 }
 .hadith::before{
@@ -484,12 +490,12 @@ section:has(> #match-open){padding-bottom:6px}
 }
 .hadith-ornament{color:var(--accent); font-size:13px; letter-spacing:10px; padding-left:10px; margin-bottom:4px}
 .hadith-text{
-  font-family:"Amiri Quran","Scheherazade New",serif;
+  font-family:"Amiri Quran",var(--ds-police-ar);
   font-size:clamp(20px, 3.2vw, 28px); line-height:2.2; text-wrap:balance;
   margin:0 auto; max-width:36em; color:var(--ink);
 }
 .hadith-source{
-  font-family:"Amiri Quran",serif; color:var(--muted);
+  font-family:"Amiri Quran",var(--ds-police-ar); color:var(--muted);
   font-size:15px; margin-top:8px;
 }
 
@@ -497,7 +503,7 @@ section:has(> #match-open){padding-bottom:6px}
 .collapse{border:0}
 .collapse summary{
   display:flex; align-items:center; gap:10px; cursor:pointer;
-  list-style:none; padding:10px 14px; border-radius:12px;
+  list-style:none; padding:10px 14px; border-radius:var(--ds-r);
   background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
   user-select:none;
 }
@@ -506,16 +512,16 @@ section:has(> #match-open){padding-bottom:6px}
 .collapse summary:hover{border-color:var(--accent)}
 .sum-icon.cup-icon{width:26px; height:26px; fill:#D9A520; flex:none}
 .sum-icon.saw{
-  font-family:"Amiri Quran",serif; color:var(--accent);
+  font-family:"Amiri Quran",var(--ds-police-ar); color:var(--accent);
   font-size:30px; line-height:1; flex:none;
 }
 /* titre calligraphique en gras : Amiri (même style qu'Amiri Quran, qui n'existe pas en gras) */
 /* symbole ﷺ + titre centrés ensemble : marges automatiques de part et d'autre du groupe */
 #hadith-open .sum-icon.saw{margin-inline-start:auto}
-.hadith-title{font-family:"Amiri","Amiri Quran",serif; font-weight:700; min-width:0; font-size:21px !important; -webkit-text-stroke:.35px currentColor}
+.hadith-title{font-family:"Amiri Quran",var(--ds-police-ar); font-weight:700; min-width:0; font-size:21px !important; -webkit-text-stroke:.35px currentColor}
 .sum-cta{
   margin-inline-start:auto; flex:none; display:inline-flex; align-items:center; gap:6px;
-  background:var(--accent); color:var(--on-accent); border-radius:999px;
+  background:var(--accent); color:var(--on-accent); border-radius:var(--ds-r-rond);
   padding:7px 16px; font-size:13.5px; font-weight:600; white-space:nowrap;
 }
 .collapse summary:hover .sum-cta{filter:brightness(1.1)}
@@ -524,7 +530,7 @@ section:has(> #match-open){padding-bottom:6px}
 .cta-open{display:none}
 .collapse[open] .cta-closed{display:none}
 .collapse[open] .cta-open{display:inline}
-#hadith-open .sum-cta{font-family:"Amiri Quran",serif; font-size:15px; padding:5px 16px 8px}
+#hadith-open .sum-cta{font-family:"Amiri Quran",var(--ds-police-ar); font-size:15px; padding:5px 16px 8px}
 @media (max-width:560px){
   .sum-cta{padding:5px 11px; font-size:13px; gap:4px}
   #hadith-open .sum-cta{font-size:14px; padding:3px 11px 6px}
@@ -543,19 +549,19 @@ section:has(> #match-open){padding-bottom:6px}
 .sig-bouton{
   display:inline-flex; align-items:center; gap:6px; border:0; cursor:pointer;
   background:var(--accent); color:var(--on-accent); font:inherit; font-weight:700; font-size:14px;
-  padding:9px 18px; border-radius:999px;
+  padding:9px 18px; border-radius:var(--ds-r-rond);
 }
 .sig-bouton:hover{filter:brightness(1.1)}
 .sig-derniers{margin-top:12px; font-size:13.5px}
 .sig-derniers ul{list-style:none; margin:4px 0 0; padding:0; display:flex; flex-direction:column; gap:6px}
-.sig-derniers li{padding:7px 10px; border-radius:10px; background:var(--gaz-soft)}
+.sig-derniers li{padding:7px 10px; border-radius:var(--ds-r-sm); background:var(--gaz-soft)}
 .sig-derniers small{color:var(--muted)}
 .sig-derniers .sig-prix{color:var(--gaz)}
 .sig-vide{color:var(--muted); margin:0}
 /* barre de la page qui ouvre la fenêtre */
 .sig-bar{
   width:100%; display:flex; align-items:center; gap:10px; cursor:pointer; text-align:start;
-  padding:10px 14px; border-radius:12px; font:inherit; color:var(--ink);
+  padding:10px 14px; border-radius:var(--ds-r); font:inherit; color:var(--ink);
   background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
 }
 .sig-bar h2{margin:0; font-size:18px; min-width:0}
@@ -582,7 +588,7 @@ section:has(> #match-open){padding-bottom:6px}
 .avis-row{display:flex; gap:10px; flex-wrap:wrap}
 .avis-row input{flex:1 1 220px}
 .avis input, .avis textarea{
-  border:1px solid var(--line); border-radius:10px; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--ds-r-sm); background:var(--surface);
   color:var(--ink); font:inherit; padding:10px 12px;
 }
 .avis input:focus, .avis textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
@@ -590,7 +596,7 @@ section:has(> #match-open){padding-bottom:6px}
 .avis .hp{position:absolute; left:-9999px; height:0; border:0; padding:0}
 .avis-actions{display:flex; align-items:center; gap:12px}
 .avis-send{
-  background:var(--accent); color:var(--on-accent); border:0; border-radius:999px;
+  background:var(--accent); color:var(--on-accent); border:0; border-radius:var(--ds-r-rond);
   padding:9px 26px; font:inherit; font-weight:600; cursor:pointer;
 }
 .avis-send:hover{filter:brightness(1.1)}
@@ -612,7 +618,7 @@ section:has(> #match-open){padding-bottom:6px}
 #sig-form label{display:flex; flex-direction:column; gap:3px; font-size:12.5px; font-weight:600}
 #sig-form .sig-row label{flex:1 1 120px; min-width:0}
 #sig-form input, #sig-form select{
-  border:1px solid var(--line); border-radius:10px; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--ds-r-sm); background:var(--surface);
   color:var(--ink); font:inherit; font-weight:400; font-size:14px; padding:8px 10px;
 }
 #sig-form input:focus, #sig-form select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
@@ -633,7 +639,7 @@ section:has(> #match-open){padding-bottom:6px}
 .help-pop[hidden]{display:none}
 .help-box{
   position:relative; background:var(--surface); color:var(--ink);
-  border:1px solid var(--line); border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.25);
+  border:1px solid var(--line); border-radius:var(--ds-r-lg); box-shadow:0 10px 40px rgba(0,0,0,.25);
   max-width:520px; max-height:85vh; overflow:auto; padding:22px 24px;
 }
 .help-box h2{margin:0 0 12px; font-size:18px}
@@ -660,7 +666,7 @@ section:has(> #match-open){padding-bottom:6px}
 /* illustration des formats de bouteille */
 .fmt-ill{display:flex; gap:14px; align-items:flex-end; justify-content:center; flex-wrap:wrap; padding-block:8px 4px}
 .fmt-ill figure{margin:0; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px}
-.fmt-ill img{width:auto; object-fit:contain; background:#fff; border:1px solid var(--line); border-radius:8px; padding:3px}
+.fmt-ill img{width:auto; object-fit:contain; background:#fff; border:1px solid var(--line); border-radius:var(--ds-r-sm); padding:3px}
 .fmt-ill figcaption{font-size:12.5px; font-weight:600; line-height:1.25}
 .fmt-ill figcaption small{color:var(--muted); font-weight:500; font-size:11px}
 
@@ -675,13 +681,13 @@ section:has(> #match-open){padding-bottom:6px}
 .match-h3:first-of-type{margin-top:2px}
 .vote-sec{margin-top:18px; border-top:1px solid var(--line); padding-top:4px}
 .vote-liste{list-style:none; margin:6px 0 4px; padding:0; display:flex; flex-direction:column; gap:6px}
-.vote-liste li{display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:10px; background:var(--chip); font-size:14px}
+.vote-liste li{display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:var(--ds-r-sm); background:var(--chip); font-size:14px}
 .vote-liste li.vote-gagnant{background:var(--best-soft); border:1px solid var(--best)}
 .vote-rang{min-width:22px; text-align:center; font-weight:800; color:var(--muted)}
 .vote-nb{margin-left:auto; color:var(--muted); font-size:12.5px; white-space:nowrap}
 .vote-total, .vote-vide{color:var(--muted); font-size:12.5px; margin:4px 0 0}
 .vote-form{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
-.vote-form select{flex:1 1 180px; border:1px solid var(--line); border-radius:999px; padding:8px 12px;
+.vote-form select{flex:1 1 180px; border:1px solid var(--line); border-radius:var(--ds-r-rond); padding:8px 12px;
   background:var(--surface); color:var(--ink); font:inherit; font-size:14px}
 .vote-status{font-size:13px; color:var(--best); margin:8px 0 0; min-height:1em}
 
@@ -715,17 +721,17 @@ section:has(> #match-open){padding-bottom:6px}
 .top-reponse[hidden]{display:none}
 .top-gagnant{
   display:flex; flex-direction:column; gap:2px; text-decoration:none; color:var(--ink);
-  background:var(--best-soft); border:1.5px solid var(--best); border-radius:14px; padding:12px 16px;
+  background:var(--best-soft); border:1.5px solid var(--best); border-radius:var(--ds-r); padding:12px 16px;
 }
 .top-label{font-size:13px; font-weight:700; color:var(--best)}
 .top-ligne{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
-.top-nom{font-family:"Bricolage Grotesque",sans-serif; font-size:24px; font-weight:800}
-.top-prix{margin-left:auto; font-family:"Bricolage Grotesque",sans-serif; font-size:24px; font-weight:800; color:var(--best); font-variant-numeric:tabular-nums}
+.top-nom{font-family:var(--ds-police); font-size:24px; font-weight:800}
+.top-prix{margin-left:auto; font-family:var(--ds-police); font-size:24px; font-weight:800; color:var(--best); font-variant-numeric:tabular-nums}
 .top-detail{font-size:12.5px; color:var(--muted)}
 .top-liste{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:4px; counter-reset:top 1}
 .top-liste li{counter-increment:top}
 .top-liste a{display:grid; grid-template-columns:14px minmax(0,1fr) 84px 92px; align-items:center; gap:8px; text-decoration:none; color:var(--ink);
-  padding:7px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--line); font-size:14px}
+  padding:7px 12px; border-radius:var(--ds-r-sm); background:var(--surface); border:1px solid var(--line); font-size:14px}
 .top-liste a::before{content:counter(top); color:var(--muted); font-weight:700; min-width:14px}
 .top-n{font-weight:600}
 .top-p{font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
@@ -741,12 +747,12 @@ section:has(> #match-open){padding-bottom:6px}
 .identite{margin-top:14px}
 .identite-2{display:block; font-size:12.5px; margin-top:2px}
 .etiquettes{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
-.etiq{display:inline-flex; align-items:center; gap:4px; padding:6px 11px; border-radius:999px;
+.etiq{display:inline-flex; align-items:center; gap:4px; padding:6px 11px; border-radius:var(--ds-r-rond);
   border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:13px;
   font-weight:600; text-decoration:none; cursor:pointer}
 .etiq:hover{border-color:var(--accent)}
 .etiq-bientot{border-style:dashed}
-.bientot{background:#C62828; color:#fff; font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; text-transform:uppercase; letter-spacing:.04em}
+.bientot{background:#C62828; color:#fff; font-size:10px; font-weight:800; padding:1px 6px; border-radius:var(--ds-r-rond); text-transform:uppercase; letter-spacing:.04em}
 .etapes-cmd{margin:6px 0 10px; padding-left:20px; font-size:14px; line-height:1.55}
 .etapes-cmd li{margin-bottom:4px}
 .livraison-alerte{text-decoration:none; margin-top:4px}
@@ -754,10 +760,10 @@ section:has(> #match-open){padding-bottom:6px}
 
 /* classement complet (par prix) sous la carte « La moins chère » */
 .top-classement .compare-toggle{padding-block:20px 0}   /* bouton à égale distance de la carte du dessus et de la barre du dessous (§ 29) */
-.top-classement #compare-rest{margin-top:8px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px 12px}
+.top-classement #compare-rest{margin-top:8px; background:var(--surface); border:1px solid var(--line); border-radius:var(--ds-r); padding:6px 12px}
 .vote-sec{margin-top:6px; border-top:0; padding-top:0}
 #match-titre{white-space:nowrap; font-size:min(18px, 4.4vw)}   /* titre de la fenêtre du vote sur une ligne */
-.livraison-cle{background:var(--gaz-soft); border-left:4px solid var(--gaz); padding:8px 12px; border-radius:8px}
+.livraison-cle{background:var(--gaz-soft); border-left:4px solid var(--gaz); padding:8px 12px; border-radius:var(--ds-r-sm)}
 #livraison-titre{white-space:nowrap; font-size:min(18px, 4.4vw); margin-right:28px}
 
 /* visibilité : partage WhatsApp, ligne en arabe, liens guides */
@@ -766,7 +772,7 @@ section:has(> #match-open){padding-bottom:6px}
 .top-carte .top-detail{padding-right:104px}
 .top-partage{position:absolute; right:16px; bottom:10px;
   display:inline-flex; align-items:center; gap:4px; background:#1A7F45; color:#fff;
-  font-weight:700; font-size:12px; text-decoration:none; padding:4px 10px 4px 8px; border-radius:999px}
+  font-weight:700; font-size:12px; text-decoration:none; padding:4px 10px 4px 8px; border-radius:var(--ds-r-rond)}
 .top-partage svg{width:14px; height:14px; fill:currentColor}
 .top-partage:hover{filter:brightness(1.05)}
 .identite-ar{margin:4px 0 0; font-size:14px; color:var(--muted)}
@@ -780,11 +786,11 @@ section:has(> #match-open){padding-bottom:6px}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .logo-mot{background:#fff; border-radius:4px; padding:1px 3px} }
 
 /* fenêtre Coran + hadith : deux parties (versets, puis paroles du Prophète ﷺ) */
-.coran-h3{font-family:"Amiri","Amiri Quran",serif; font-weight:700; color:var(--accent); font-size:19px; text-align:center; margin:16px 0 8px}
+.coran-h3{font-family:"Amiri Quran",var(--ds-police-ar); font-weight:700; color:var(--accent); font-size:19px; text-align:center; margin:16px 0 8px}
 #hadith-pop .hadith + .hadith{margin-top:10px}
 #hadith-pop .hadith{padding:14px 18px 12px}
 #hadith-pop .hadith-text{font-size:clamp(18px, 3vw, 24px); line-height:2}
-.hadith.ayat .hadith-text{font-family:"Amiri Quran","Scheherazade New",serif}
+.hadith.ayat .hadith-text{font-family:"Amiri Quran",var(--ds-police-ar)}
 
 /* ========================================================================= */
 /* Habillage « professionnel » (05/10/2026) : en-tête blanc avec logo, bandeau */
@@ -834,7 +840,7 @@ header.site{background:var(--surface); box-shadow:0 1px 0 var(--line),0 4px 14px
 .credit-photo a{color:inherit; text-decoration:underline}
 @media (min-width:700px){
   .hero-photo{padding-top:16px}
-  .hero-bande{width:calc(100% - 32px); max-width:1048px; margin:0 auto 16px; border-radius:14px; overflow:hidden}
+  .hero-bande{width:calc(100% - 32px); max-width:1048px; margin:0 auto 16px; border-radius:var(--ds-r); overflow:hidden}
   .hero-bande img{max-height:160px}
 }
 /* téléphone : texte un peu plus serré pour que la photo n'abaisse pas la carte « La moins chère » */
@@ -848,9 +854,9 @@ header.site{background:var(--surface); box-shadow:0 1px 0 var(--line),0 4px 14px
 .credit-pied{margin:10px 0 0; font-size:12px; color:var(--muted)}
 
 /* la réponse : carte blanche qui chevauche le bandeau */
-.top-reponse{margin-top:0; background:var(--surface); border:1px solid var(--line); border-radius:18px;
+.top-reponse{margin-top:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--ds-r-lg);
   box-shadow:var(--shadow); padding:10px}
-.top-gagnant{border-radius:13px; padding:12px 14px}
+.top-gagnant{border-radius:var(--ds-r); padding:12px 14px}
 .top-label{display:inline-flex; align-items:center; gap:5px; text-transform:uppercase; letter-spacing:.04em; font-size:11.5px}
 .ic-goutte{width:14px; height:14px; fill:var(--best); flex:none}
 .top-liste a{background:var(--bg); border-color:transparent}
@@ -858,10 +864,10 @@ header.site{background:var(--surface); box-shadow:0 1px 0 var(--line),0 4px 14px
 .top-partage{bottom:11px; right:14px}
 
 /* barres-fenêtres : icône dans une pastille, carte blanche */
-.sig-bar{border-radius:14px; padding:10px 12px; transition:border-color .15s, transform .15s}
+.sig-bar{border-radius:var(--ds-r); padding:10px 12px; transition:border-color .15s, transform .15s}
 .sig-bar:hover{transform:translateY(-1px)}
 .sig-bar .sig-ico{
-  width:34px; height:34px; border-radius:10px; flex:none; display:grid; place-items:center;
+  width:34px; height:34px; border-radius:var(--ds-r-sm); flex:none; display:grid; place-items:center;
   background:var(--accent-soft); color:var(--accent)}
 .sig-bar .sig-ico svg{width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .sig-bar .ic-coeur{background:#FCE8EE; color:#D6336C}
@@ -869,15 +875,15 @@ header.site{background:var(--surface); box-shadow:0 1px 0 var(--line),0 4px 14px
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sig-bar .ic-coeur{background:#3A1624; color:#F06595} }
 :root[data-theme="dark"] .sig-bar .ic-coeur{background:#3A1624; color:#F06595}
 @media (max-width:560px){
-  .sig-bar .sig-ico{width:30px; height:30px; border-radius:9px}
+  .sig-bar .sig-ico{width:30px; height:30px; border-radius:var(--ds-r-sm)}
   .sig-bar .sig-ico svg{width:17px; height:17px}
 }
 
 /* cartes : rayon et ombre douce partout */
 .card, .compare, .histo, .hadith{border-radius:var(--rayon)}
-.card-head img{border-radius:12px}
+.card-head img{border-radius:var(--ds-r)}
 .card-head .id h3{font-size:19px; letter-spacing:-.01em}
-.top-classement #compare-rest{border-radius:14px; box-shadow:var(--shadow)}
+.top-classement #compare-rest{border-radius:var(--ds-r); box-shadow:var(--shadow)}
 #compare-more{background:var(--surface); box-shadow:var(--shadow)}
 
 /* titres de section */
@@ -904,7 +910,7 @@ section > h2, .liste-tete h2{font-size:20px; font-weight:800}
 
 /* pied de page complet */
 footer{background:var(--surface); border-top:1px solid var(--line); margin-top:28px; padding-block:24px 34px}
-.pied-logo{display:flex; align-items:center; gap:8px; margin:0 0 6px; font-family:"Bricolage Grotesque","Figtree",sans-serif;
+.pied-logo{display:flex; align-items:center; gap:8px; margin:0 0 6px; font-family:var(--ds-police);
   font-weight:800; font-size:16px; color:var(--ink)}
 .pied-logo .logo-mark{width:26px; height:26px}
 .pied-desc{margin:0 0 10px; max-width:68ch}
@@ -912,7 +918,7 @@ footer{background:var(--surface); border-top:1px solid var(--line); margin-top:2
 .pied-nav a{color:var(--ink); font-weight:600}
 .pied-nav a:hover{color:var(--accent)}
 .pied-titre{font-size:12px !important; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);
-  font-family:"Figtree",system-ui,sans-serif !important; font-weight:700 !important; margin:0 0 4px}
+  font-family:var(--ds-police) !important; font-weight:700 !important; margin:0 0 4px}
 .pied-sources{max-width:80ch}
 .pied-sources p{margin:0 0 6px}
 footer .copyright{margin:14px 0 0}
@@ -925,13 +931,13 @@ footer .copyright{margin:14px 0 0}
 .page-hero .fil a:hover{opacity:1; text-decoration:underline}
 .page-hero .ar{color:rgba(255,255,255,.88) !important; margin:8px 0 0 !important; font-size:15px}
 .page-hero .maj{display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:12.5px; font-weight:600;
-  background:rgba(255,255,255,.14); border-radius:999px; padding:4px 12px}
+  background:rgba(255,255,255,.14); border-radius:var(--ds-r-rond); padding:4px 12px}
 .page-hero .maj::before{content:""; width:7px; height:7px; border-radius:50%; background:#7CF0BE}
 .bouton-wa{display:inline-flex; align-items:center; gap:8px; margin-top:12px; background:#1A7F45; color:#fff; font-weight:700;
-  text-decoration:none; padding:9px 18px; border-radius:999px; font-size:14px; box-shadow:0 1px 2px rgba(15,43,61,.15)}
+  text-decoration:none; padding:9px 18px; border-radius:var(--ds-r-rond); font-size:14px; box-shadow:0 1px 2px rgba(15,43,61,.15)}
 .bouton-wa svg{width:18px; height:18px; fill:#fff}
 .bouton-wa:hover{filter:brightness(1.05)}
-.h-site{font-family:"Bricolage Grotesque","Figtree",sans-serif; font-weight:800; font-size:clamp(18px,3.2vw,22px);
+.h-site{font-family:var(--ds-police); font-weight:800; font-size:clamp(18px,3.2vw,22px);
   line-height:1.15; margin:0; letter-spacing:-.01em; white-space:nowrap}
 .page-hero + .wrap > section:first-child, .page-hero + .wrap > :first-child{margin-top:4px}
 .page-hero h1{font-size:min(30px,5vw); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-wrap:nowrap}
@@ -955,18 +961,18 @@ input, select, textarea, form, form *, a, button{user-select:text; -webkit-user-
 .video-main{padding-bottom:10px}
 .video-page{max-width:560px;margin:0 auto;padding:22px 0 30px;text-align:center}
 .video-tete{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
-.video-tete img{width:52px;height:52px;border-radius:12px}
+.video-tete img{width:52px;height:52px;border-radius:var(--ds-r)}
 .video-nom{font-weight:800;font-size:1.05rem;margin:0}
 .video-page h1{font-size:1.4rem;font-weight:800;line-height:1.25;margin:6px 0 14px}
-.video-lecteur{display:block;height:min(58vh,640px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;margin:0 auto 18px;border-radius:18px;background:#111;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.btn-video-site{display:block;max-width:360px;margin:0 auto 12px;padding:16px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.15rem;text-decoration:none}
-.btn-video-partager{display:block;width:100%;max-width:360px;margin:0 auto;padding:13px;border-radius:14px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
+.video-lecteur{display:block;height:min(58vh,640px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;margin:0 auto 18px;border-radius:var(--ds-r-lg);background:#111;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.btn-video-site{display:block;max-width:360px;margin:0 auto 12px;padding:16px;border-radius:var(--ds-r);background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.15rem;text-decoration:none}
+.btn-video-partager{display:block;width:100%;max-width:360px;margin:0 auto;padding:13px;border-radius:var(--ds-r);border:2px solid var(--accent);background:var(--surface);color:var(--accent);font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
 .lien-video{text-align:center;font-size:.9rem;margin:18px 0 6px}.lien-video a{color:inherit;text-decoration:underline}
 
 /* un seul verset sur une ligne (09/10/2026 : la fenêtre Coran + hadith est partie sur Points d'eau Tunisie) */
-.verset-ligne{margin:2px 0 6px;text-align:center;font-family:"Amiri Quran","Scheherazade New",serif;color:var(--ink);
+.verset-ligne{margin:2px 0 6px;text-align:center;font-family:"Amiri Quran",var(--ds-police-ar);color:var(--ink);
   font-size:min(22px, 4.6vw);line-height:1.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.verset-ref{font-family:"Amiri",serif;font-size:.62em;color:var(--muted)}
+.verset-ref{font-family:"Amiri Quran",var(--ds-police-ar);font-size:.62em;color:var(--muted)}
 /* verset posé sur la photo du bandeau (09/10/2026) : blanc, voile sombre pour la lisibilité, crédit photo en bas à droite */
 .hero-bande::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,40,56,.15),rgba(4,40,56,.55) 50%,rgba(4,40,56,.15));pointer-events:none}
 .verset-photo{position:absolute;inset:0;z-index:1;margin:0;display:flex;align-items:center;justify-content:center;gap:.4em;
@@ -976,10 +982,10 @@ input, select, textarea, form, form *, a, button{user-select:text; -webkit-user-
 @media (max-width:699px){.hero-bande img{aspect-ratio:auto;height:66px}.verset-photo{padding-bottom:12px;font-size:min(24px,5.6vw)}}
 
 /* « Votre avis » : e-mail obligatoire et confirmation bien visible dans la carte après l'envoi (15/10/2026) */
-.avis-merci{background:#E7F4EC;border:2px solid #1F7A47;border-radius:14px;padding:16px 18px;color:#14301F}
+.avis-merci{background:#E7F4EC;border:2px solid #1F7A47;border-radius:var(--ds-r);padding:16px 18px;color:#14301F}
 .avis-merci p{margin:6px 0}
 .avis-merci-titre{font-size:19px;font-weight:800;color:#1F7A47}
-.btn-avis-autre{font:inherit;font-weight:700;margin-top:6px;padding:9px 14px;border-radius:10px;border:1.5px solid #1F7A47;background:#fff;color:#1F7A47;cursor:pointer}
+.btn-avis-autre{font:inherit;font-weight:700;margin-top:6px;padding:9px 14px;border-radius:var(--ds-r-sm);border:1.5px solid #1F7A47;background:#fff;color:#1F7A47;cursor:pointer}
 .avis-merci:focus{outline:none}
 
 /* 16/10/2026 — RÈGLE COMMUNE d'Ahmed : toute cloche d'alerte VIBRE (modèle du bouton Telegram « Alertes prix » de Prix des
@@ -998,22 +1004,22 @@ input, select, textarea, form, form *, a, button{user-select:text; -webkit-user-
 @media (max-width:560px){.lien-cercle .lc-long{display:none}.lien-cercle .lc-court{display:inline}}
 /* Mon Carrefour (07/11/2026) */
 .mon-carrefour{margin:8px 0 4px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mon-carrefour select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #b9cbe0;max-width:100%}
-.mon-carrefour label{background:var(--surface);color:var(--ink);padding:3px 10px;border-radius:999px}  /* lisible même posé sur le bandeau bleu (21/11/2026) */
+.mon-carrefour select{font:inherit;padding:6px 8px;border-radius:var(--ds-r-sm);border:1px solid #b9cbe0;max-width:100%}
+.mon-carrefour label{background:var(--surface);color:var(--ink);padding:3px 10px;border-radius:var(--ds-r-rond)}  /* lisible même posé sur le bandeau bleu (21/11/2026) */
 
 /* UNE ADRESSE PAR LANGUE (21/11/2026) : bouton de langue de l'en-tête (vrai lien vers l'autre adresse : « العربية » sur les pages
    françaises, « Français » sur les pages arabes dans ar/) et mise en page de droite à gauche des pages arabes (html[dir=rtl]) */
-.langue-btn{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:4px 12px; border-radius:999px;
+.langue-btn{flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:4px 12px; border-radius:var(--ds-r-rond);
   border:1px solid var(--line); background:var(--surface); color:var(--accent); font-weight:700; font-size:14px; text-decoration:none; line-height:1.2}
 .langue-btn:hover{border-color:var(--accent)}
-.langue-btn[lang="ar"]{font-family:"Noto Sans Arabic","Figtree",system-ui,sans-serif; font-size:15px}
+.langue-btn[lang="ar"]{font-family:var(--ds-police-ar); font-size:15px}
 @media (max-width:560px){
   .titre{padding-inline-end:150px}
   .langue-btn{position:absolute; top:14px; right:56px; min-height:32px; padding:3px 10px; font-size:13px}
   .langue-btn[lang="ar"]{font-size:14px}
 }
-html[lang="ar"] body{font-family:"Figtree","Noto Sans Arabic",system-ui,sans-serif}
-html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .h-site, html[lang="ar"] .pied-logo{font-family:"Bricolage Grotesque","Noto Sans Arabic",sans-serif; letter-spacing:0}
+html[lang="ar"] body{font-family:var(--ds-police-ar)}
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .h-site, html[lang="ar"] .pied-logo{font-family:var(--ds-police-ar); letter-spacing:0}
 html[dir="rtl"] .search svg{left:auto; right:12px}
 html[dir="rtl"] .search input{padding:9px 36px 9px 12px}
 html[dir="rtl"] .baisses-list .bx-pct{margin-left:0; margin-right:4px}
@@ -1068,7 +1074,7 @@ html[dir="rtl"] .page-hero h1{line-height:1.35}
 @media (max-width:560px){
   .titre, html[dir="rtl"] .titre{padding-inline-end:0; margin-inline-end:88px; flex-basis:calc(100% - 88px)}
 }
-.top-carte{display:flex; flex-direction:column; background:var(--best-soft); border:1.5px solid var(--best); border-radius:13px}
+.top-carte{display:flex; flex-direction:column; background:var(--best-soft); border:1.5px solid var(--best); border-radius:var(--ds-r)}
 .top-carte .top-gagnant{background:none; border:0; padding-bottom:4px}
 .top-carte .top-detail, html[dir="rtl"] .top-carte .top-detail{padding-right:0; padding-left:0}
 .top-carte .top-partage{position:static; align-self:flex-end; margin:0 14px 10px}
@@ -1077,3 +1083,23 @@ html[dir="rtl"] .page-hero h1{line-height:1.35}
 .marque-lien{padding-block:2px}
 .sig-btn{padding-block:3px; margin-block:-3px}
 p.pied-sources{margin:0 0 6px}
+
+/* clicvia-ds (§ 91, 17/12/2026) : textes du Coran et des hadiths en Amiri Quran même quand ils portent lang="ar"
+   (la règle commune .ds [lang="ar"] du module donne sinon la police arabe ordinaire) */
+.ds .verset-ligne,.ds .verset-ref,.ds .hadith-text,.ds .hadith-source,.ds .hadith-title,.ds .coran-h3{font-family:"Amiri Quran",var(--ds-police-ar)}
+/* clicvia-ds (§ 91, 17/12/2026) : pied signé Clicvia, identique sur tous les sites */
+footer .ds-signature{display:inline-flex;min-height:44px;margin-bottom:4px}
+/* clicvia-ds (§ 91, 17/12/2026) : en-tête collant plus bas au téléphone (186 px avant) : ligne « Mis à jour… » sur une seule ligne,
+   marges resserrées */
+@media (max-width:560px){
+  .site-inner{padding-block:8px; row-gap:8px}
+  .stats-line{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .stats-line:not(:empty)::before{display:inline-block; margin-inline-end:6px; vertical-align:1px}
+  .toolbar{padding-block:6px}
+}
+/* clicvia-ds (§ 91, 17/12/2026) : icônes Lucide (SVG) à la place des émojis ; le cœur garde sa couleur */
+#match-titre .ds-ic,#vote-btn .ds-ic{color:#D6336C}
+.tampon-titre .ds-ic,h2 .ds-ic{vertical-align:-.2em}
+/* clicvia-ds (§ 91, 17/12/2026) : bouton « العربية / ع » en police du téléphone sur les pages françaises (sinon 120 Ko de police arabe
+   téléchargés pour un mot) ; la page arabe garde Noto Kufi Arabic */
+html:not([lang="ar"]) .langue-btn[lang="ar"]{font-family:system-ui,sans-serif}

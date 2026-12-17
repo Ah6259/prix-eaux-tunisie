@@ -801,3 +801,16 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
   `desc_courte()` ≤ 155 ; le bouton de langue porte `rel="alternate"`), `build_guides.py` (mêmes fonctions), `build_pages.py` (descriptions des marques
   plus courtes ; plan avec `xmlns:xhtml` et xhtml:link fr / ar / x-default = adresses du `<head>`), `index.html` + `ACCUEIL` (titre et description courts).
 - Test qui bloque (vérifié par sabotage) : 2 contrôles « LANGUES.LIENS » de `tools/test_site.mjs` ; contrôle en ligne : `outils visibilite/liens_langues.py prix-eau`.
+
+## 17/12/2026 — design system commun clicvia-ds (règle § 91, lot 4, accord d'Ahmed « continue avec les lots 2 à 5 »)
+- Module copié dans `assets/clicvia-ds/` par `python "outils communs/design-system/synchroniser.py" --site eaux` (projets-ahmed ; jamais modifié ici).
+  `<html class="ds">` (index.html, gabarits de build_guides.py / build_pages.py, `finir()` et `page_unique()` de tools/langues.py), `<link>` du module
+  AVANT style.css (même ?v= = `CSS_V`, 20261217a), Google Fonts retiré partout (pages + CSP `font-src 'self'`) : plus de Bricolage Grotesque
+  (titres en Figtree 800), plus de Noto Sans Arabic : la page arabe précharge Noto Kufi Arabic du module (`finir()`, avant `POLICE_AR`).
+- style.css : polices = `var(--ds-police)` / `var(--ds-police-ar)`, arrondis et ombre = jetons, `--p` = `--accent` (couleur inchangée) ; verset et
+  hadiths en Amiri Quran HÉBERGÉE (`assets/fonts/amiri-quran-arabic.woff2`, OFL ; règle `.ds .verset-ligne…` car `.ds [lang="ar"]` du module
+  donnerait sinon la police arabe ordinaire). Pied signé Clicvia (`.ds-signature`, index.html + `pied()` ; version arabe dans `ACCUEIL`).
+- En-tête du téléphone moins haut (186 -> ~155 px : ligne « Mis à jour… » sur une ligne, marges) ; 7 émojis de l'accueil -> icônes Lucide en SVG
+  (`.ds-ic`, mêmes remplacements dans `ACCUEIL` de tools/langues.py) ; photos des bouteilles trop grandes (PNG 728 px) réduites à 360 px
+  (1,6 Mo -> 113 Ko ; elles restent nommées .jpg, format WebP/PNG reconnu par les navigateurs).
+- Test « clicvia-ds (§ 91) » de tools/test_site.mjs ; l'ancien test « CSP : Google Fonts autorisées » est inversé.
