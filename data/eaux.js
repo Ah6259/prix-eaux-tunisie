@@ -1,5 +1,5 @@
 window.EAUX_DATA = {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -377,7 +377,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       36,
+       35,
        39
       ]
      },
@@ -403,7 +403,6 @@ window.EAUX_DATA = {
        "mahdia_lcv": 0.9,
        "manar_city": 0.9,
        "manar_city_lcv": 0.9,
-       "manzah9": 0.9,
        "marsa": 0.9,
        "marsa_express": 0.9,
        "midoun_lcv": 0.9,
@@ -461,7 +460,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       17,
+       16,
        39
       ]
      },
@@ -473,7 +472,6 @@ window.EAUX_DATA = {
        "boumhal": 0.4,
        "boumhal_lcv": 0.4,
        "cun": 0.4,
-       "gammarth": 0.4,
        "ksarsaid": 0.4,
        "ksarsaid_lcv": 0.4,
        "manar_city": 0.4,
@@ -983,7 +981,7 @@ window.EAUX_DATA = {
        "gabes_lcv": 0.64,
        "gammarth": 0.62,
        "gazelle": 0.63,
-       "hammamet": 0.64,
+       "hammamet": 0.65,
        "ksarsaid": 0.62,
        "ksarsaid_lcv": 0.62,
        "lac2": 0.63,
@@ -997,7 +995,7 @@ window.EAUX_DATA = {
        "mof_lcv": 0.66,
        "mos": 0.62,
        "mourouj": 0.63,
-       "mrezgua_lcv": 0.64,
+       "mrezgua_lcv": 0.65,
        "sahloul": 0.62,
        "sfax_express": 0.66,
        "sfax_lafrane": 0.66,
@@ -1046,7 +1044,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       28,
+       30,
        39
       ]
      },
@@ -1064,6 +1062,8 @@ window.EAUX_DATA = {
        "gammarth": 0.83,
        "gazelle": 0.83,
        "hammamet": 0.83,
+       "ksarsaid": 0.83,
+       "ksarsaid_lcv": 0.83,
        "lac2": 0.83,
        "manar_city": 0.83,
        "manar_city_lcv": 0.83,
@@ -1109,7 +1109,7 @@ window.EAUX_DATA = {
      "img": "assets/img/jektiss_x.jpg",
      "prices": {
       "Géant": 0.43,
-      "Carrefour": 0.47
+      "Carrefour": 0.44
      },
      "magasins": {
       "Carrefour": [
@@ -1119,8 +1119,8 @@ window.EAUX_DATA = {
      },
      "par_mag": {
       "Carrefour": {
-       "djerba": 0.47,
-       "midoun_lcv": 0.47
+       "djerba": 0.44,
+       "midoun_lcv": 0.44
       }
      }
     },
@@ -1177,7 +1177,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       10,
+       7,
        39
       ]
      },
@@ -1186,13 +1186,10 @@ window.EAUX_DATA = {
        "djerba": 0.59,
        "gabes": 0.59,
        "gabes_lcv": 0.59,
-       "marsa": 0.59,
-       "marsa_express": 0.59,
        "midoun_lcv": 0.59,
        "mos": 0.59,
        "sousse_express": 0.59,
-       "sousse_livraison": 0.59,
-       "tunis_livraison": 0.59
+       "sousse_livraison": 0.59
       }
      }
     }
@@ -1642,7 +1639,7 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/mira_2l.jpg",
      "prices": {
-      "Carrefour": 0.76,
+      "Carrefour": 0.74,
       "Géant": 0.77
      },
      "magasins": {
@@ -1653,37 +1650,37 @@ window.EAUX_DATA = {
      },
      "par_mag": {
       "Carrefour": {
-       "aouina": 0.76,
-       "ariana": 0.76,
+       "aouina": 0.74,
+       "ariana": 0.74,
        "bizerte": 0.74,
        "bizerte_lcv": 0.74,
-       "borj_cedria": 0.76,
-       "boumhal": 0.76,
-       "boumhal_lcv": 0.76,
-       "cun": 0.76,
-       "ennasr_1": 0.76,
-       "gabes": 0.76,
-       "gabes_lcv": 0.76,
-       "gammarth": 0.76,
-       "gazelle": 0.76,
-       "hammamet": 0.76,
-       "ksarsaid": 0.76,
-       "ksarsaid_lcv": 0.76,
-       "lac2": 0.76,
-       "manar_city": 0.76,
-       "manar_city_lcv": 0.76,
-       "manzah9": 0.76,
-       "marsa": 0.76,
-       "marsa_express": 0.76,
-       "mof_lcv": 0.76,
-       "mos": 0.76,
-       "mourouj": 0.76,
-       "mrezgua_lcv": 0.76,
-       "sfax_express": 0.76,
-       "sfax_mall": 0.76,
-       "sousse_express": 0.76,
-       "sousse_livraison": 0.76,
-       "tunis_livraison": 0.76
+       "borj_cedria": 0.74,
+       "boumhal": 0.74,
+       "boumhal_lcv": 0.74,
+       "cun": 0.74,
+       "ennasr_1": 0.74,
+       "gabes": 0.74,
+       "gabes_lcv": 0.74,
+       "gammarth": 0.74,
+       "gazelle": 0.74,
+       "hammamet": 0.74,
+       "ksarsaid": 0.74,
+       "ksarsaid_lcv": 0.74,
+       "lac2": 0.74,
+       "manar_city": 0.74,
+       "manar_city_lcv": 0.74,
+       "manzah9": 0.74,
+       "marsa": 0.74,
+       "marsa_express": 0.74,
+       "mof_lcv": 0.74,
+       "mos": 0.74,
+       "mourouj": 0.74,
+       "mrezgua_lcv": 0.74,
+       "sfax_express": 0.74,
+       "sfax_mall": 0.74,
+       "sousse_express": 0.74,
+       "sousse_livraison": 0.74,
+       "tunis_livraison": 0.74
       }
      }
     }
@@ -1792,15 +1789,18 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       3,
+       6,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
+       "marsa": 2.34,
+       "marsa_express": 2.34,
        "mof_lcv": 2.34,
        "sfax_express": 2.34,
-       "sfax_mall": 2.34
+       "sfax_mall": 2.34,
+       "tunis_livraison": 2.34
       }
      }
     },
@@ -1811,11 +1811,21 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/primaqua_19l_avec_consigne.jpg",
      "prices": {
-      "Géant": 19.99
+      "Carrefour": 5.35
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       3,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "marsa": 5.35,
+       "marsa_express": 5.35,
+       "tunis_livraison": 5.35
+      }
+     }
     }
    ]
   },
@@ -2062,7 +2072,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       25,
+       26,
        39
       ]
      },
@@ -2087,6 +2097,7 @@ window.EAUX_DATA = {
        "marsa": 0.43,
        "marsa_express": 0.43,
        "mof_lcv": 0.43,
+       "mourouj": 0.43,
        "mrezgua_lcv": 0.45,
        "sahloul": 0.44,
        "sfax_express": 0.43,
@@ -2363,16 +2374,16 @@ window.EAUX_DATA = {
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-17",
-   "nb": 37,
+   "dernier_ok": "2026-12-18",
+   "nb": 38,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-17",
+   "dernier_ok": "2026-12-18",
    "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-17",
+   "dernier_ok": "2026-12-18",
    "nb": 7
   }
  },
