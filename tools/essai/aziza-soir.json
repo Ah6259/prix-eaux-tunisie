@@ -1,12 +1,6 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "tuiles": [
-  {
-   "nom": "Eau De Source Delice 1.5L - 026",
-   "prix": 0.73,
-   "image": "https://glovo.dhmedia.io/image/pim-glovo/689f1f4e0acdc9a57dc329dd.jpg",
-   "rupture": false
-  },
   {
    "nom": "Eau De Source Naturelle Vivian 2L - 032",
    "prix": 0.8,
