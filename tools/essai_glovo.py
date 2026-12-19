@@ -40,6 +40,10 @@ MAGASINS = [
      "url": "https://glovoapp.com/fr/tn/sousse/stores/monoprix-sou?content=eaux-plates-c.37014852"},
     {"id": "aziza-tunis", "nom": "Aziza Tunis", "enseigne": "Aziza",
      "url": "https://glovoapp.com/fr/tn/tunis/stores/magasins-aziza-tis?content=eaux-c.50809234"},
+    # 19/12/2026 (idée 44 du carnet, « fais » d'Ahmed) : MG Maxi Tunis, nouveau sur Glovo, rayon « Eaux Plates » (3 eaux en stock
+    # le 19/12), adresse publique notée dans tools/sources_a_explorer.md, lisible par GitHub (robot tester-source), rien contourné.
+    {"id": "mg-maxi-tunis", "nom": "MG Maxi Tunis", "enseigne": "MG",
+     "url": "https://glovoapp.com/fr/tn/tunis/stores/mg-maxi-tis?content=eaux-plates-c.59582631"},
 ]
 
 TUILE = re.compile(r'ItemTile_title__\w+">([^<]+)</h3><div class="ItemTile_priceContainer__\w+">(.*?)</div>', re.S)

@@ -71,6 +71,7 @@ Dépôt PUBLIC : ne rien écrire ici de personnel ni de secret.
   llms.txt, textes de l'accueil (+ `ACCUEIL` de langues.py), a-propos (FONCTIONS : 38). Minimum 3 offres ; panne > 2 jours = robot rouge
   comme les autres. Tests : test_site.mjs (bloc Aziza, vérifié par sabotage), test_pannes.py (17 à 17e, 28 scénarios ; Glovo jamais
   appelé pendant les tests), test_disponibilite.py. Bilan de l'essai (22-27/11) : Carrefour Glovo = carrefour.tn au millime.
+  **MG Maxi Tunis ajouté à l'essai silencieux le 19/12/2026** (idée 44, « fais » d'Ahmed : nouveau sur Glovo, 3 eaux en stock ; rien sur le site).
   **Monoprix reste en ESSAI SILENCIEUX** (3-5 eaux, liste qui change chaque jour) : nouveau bilan vers le 12/12/2026 avant d'en parler à Ahmed.
   Versions 20261128a (style.css, app.js, protection.js, CSS_V).
 - **DÉCISION D'AHMED (23/10/2026) : le site doit être AUTONOME (rien sur le PC, rien à la main) → Otrity et Monoprix RETIRÉS
