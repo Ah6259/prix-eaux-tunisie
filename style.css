@@ -1110,3 +1110,6 @@ html:not([lang="ar"]) .langue-btn[lang="ar"]{font-family:system-ui,sans-serif}
 @media (max-width:560px){.mon-carrefour select{flex:1 1 100%}}  /* toujours sous l étiquette au téléphone : même hauteur avant et après app.js */
 #top-reponse:empty{min-height:320px}   /* carte « La moins chère » + top 5, remplie par app.js (même raison : pas de saut) */
 #compare:empty{min-height:53px}
+
+/* § 97 (Ahmed, 20/12/2026) : haut de page léger — explication des prix indicatifs déjà plus bas (aide, sources) */
+.hero .identite-2{display:none}
