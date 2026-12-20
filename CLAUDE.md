@@ -177,7 +177,9 @@ Dépôt PUBLIC : ne rien écrire ici de personnel ni de secret.
   Rouvrir : retirer `disabled` + le tampon, remettre « prix et livraison confirmés sur WhatsApp » dans app.js.
   À la réouverture : ajouter aussi la carte publique des gouvernorats desservis (nombre de fournisseurs PARTENAIRES
   par gouvernorat, jamais de noms ni d'adresses) — décision d'Ahmed, pas avant.
-- « Votre avis » : Formspree (mwlpakqj). Statistiques : GoatCounter (sans cookies) sur l'accueil, les pages marques et
+- « Votre avis » : depuis le 20/12/2026 (§ 86, « commence par Prix des Eaux » d'Ahmed) envoyé d'abord au service d'e-mails Clicvia
+  (`https://api-email.clicvia.com/message`, site `prix-eau`) -> e-mail à **eau@clicvia.com** (libellé Gmail « eau »), réponse directe au visiteur ;
+  Formspree (mwlpakqj, adresse du formulaire) seulement en SECOURS si le service ne répond pas. CSP connect-src : api-email.clicvia.com. Tests dans test_site.mjs. Statistiques : GoatCounter (sans cookies) sur l'accueil, les pages marques et
   les guides (balise dans `pied()` de build_guides.py). Le même compteur `prix-eaux-tunisie.goatcounter.com` sert aussi
   aux autres sites d'Ahmed (outils pratiques, appels d'offres, code de la route, documents, portail), séparés par chemin. **06/11/2026 : Mon agent immobilier** (https://monagent.clicvia.com/, préfixe `/mon-agent-immobilier`) n'y était pas (aucune balise + CSP qui bloquait `gc.zgo.at`) : corrigé, voir plus bas. Depuis le 11/10/2026, réglage GoatCounter « Votre site » = `clicvia.com` ; chaque site garde son ancien préfixe (`/prix-eaux-tunisie/…`) : les liens du tableau de bord redirigent vers le bon sous-domaine (les lignes `partage/…` sont des clics, pas des pages).
 - Grossistes : 494 grossistes actifs trouvés au Registre National des Entreprises (API publique `rne-api`, recherche par activité),

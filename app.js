@@ -923,9 +923,16 @@ renderCartBar();
     btn.disabled = true;
     status.className = ""; status.textContent = T("Envoi…", "جارٍ الإرسال…");
     try {
-      const r = await fetch(form.action, {
+      // § 86 (20/12/2026) : d'abord notre service d'e-mails -> eau@clicvia.com (libellé Gmail « eau ») ;
+      // Formspree (adresse du formulaire) seulement en secours si le service ne répond pas
+      const f = new FormData(form);
+      let r = await fetch("https://api-email.clicvia.com/message", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ site: "prix-eau", nom: f.get("nom") || "", email: mail, message: texte, page: location.href.split("#")[0], _gotcha: f.get("_gotcha") || "" }),
+      }).catch(() => null);
+      if (!r || !r.ok) r = await fetch(form.action, {
         method: "POST",
-        body: new FormData(form),
+        body: f,
         headers: { "Accept": "application/json" },
       });
       if (r.ok) {

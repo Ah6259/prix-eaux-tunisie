@@ -295,6 +295,7 @@ const csp = lire("index.html").match(/Content-Security-Policy" content="([^"]+)"
 const dir = n => (csp.match(new RegExp(`${n} ([^;]+)`)) || [, ""])[1];
 check("CSP : Google Forms (signaler, vote) autorisé", dir("connect-src").includes("https://docs.google.com") && dir("form-action").includes("https://docs.google.com"));
 check("CSP : Formspree (votre avis) autorisé", dir("connect-src").includes("https://formspree.io") && dir("form-action").includes("https://formspree.io"));
+check("CSP : service d'e-mails Clicvia (votre avis -> eau@clicvia.com, § 86) autorisé", dir("connect-src").includes("https://api-email.clicvia.com"));
 check("CSP : GoatCounter autorisé", dir("script-src").includes("https://gc.zgo.at") && dir("connect-src").includes("goatcounter.com"));
 check("CSP : polices hébergées dans le site, plus de Google Fonts (clicvia-ds § 91, 17/12/2026)", !dir("style-src").includes("fonts.googleapis.com") && dir("font-src").trim() === "'self'");
 check("CSP : carte Leaflet (cdnjs + tuiles OpenStreetMap) autorisée", dir("script-src").includes("https://cdnjs.cloudflare.com") && dir("img-src").includes("tile.openstreetmap.org"));
@@ -357,6 +358,16 @@ check("Votre avis (Formspree) : formulaire présent", !!doc.getElementById("avis
     appels.length === 1 && !!mb && !mb.hidden && doc.getElementById("avis").contains(mb) && /Merci ! Votre avis a bien été envoyé/.test(mb.textContent)
     && /client@example\.com/.test(mb.textContent) && fa.hidden);
   mb.querySelector("button").click(); check("Votre avis : « Envoyer un autre message » rouvre le formulaire", !fa.hidden && mb.hidden);
+  // § 86 (20/12/2026) : d'abord notre service d'e-mails (-> eau@clicvia.com), Formspree seulement en secours
+  const [u1, o1] = appels[0], c1 = JSON.parse(o1.body || "{}");
+  check("Votre avis : envoyé d'abord à notre service d'e-mails (site prix-eau, e-mail, message)",
+    u1 === "https://api-email.clicvia.com/message" && c1.site === "prix-eau" && c1.email === "client@example.com" && /Un prix à corriger/.test(c1.message));
+  appels.length = 0;
+  window.fetch = (u, o) => { appels.push([u, o]); return Promise.resolve(u.includes("api-email") ? { ok: false, status: 502 } : { ok: true, status: 200 }); };
+  fa.querySelector("[name=message]").value = "Deuxième message"; fa.querySelector("[name=email]").value = "client@example.com";
+  fa.dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30));
+  check("Votre avis : service d'e-mails en panne -> Formspree en secours, merci affiché",
+    appels.length === 2 && appels[1][0].startsWith("https://formspree.io/") && !doc.getElementById("avis-merci").hidden);
   window.fetch = fetchAvant; }
 tape("safia");
 check("recherche toujours utilisable", !!carte("Safia"));
