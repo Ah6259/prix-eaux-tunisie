@@ -10,6 +10,8 @@ Règles :
 - Ne jamais reproposer une idée déjà dans ce carnet (sauf si quelque chose a changé : le dire).
 - Respecter les décisions d'Ahmed de CLAUDE.md (ex. pas de nouveau travail en arabe, pas de Monoprix sans source automatique,
   Mazraa Market laissé de côté, commande fermée).
+- **CONSIGNE D'AHMED (21/12/2026) : TOUTE idée proposée dans un message (matin ou autre) est ajoutée à CE carnet dans le même envoi,
+  avec son numéro et « en attente ». Ahmed y pioche quand il a du temps : une idée absente du carnet est une idée perdue.**
 - RIEN n'est fait sans son accord : Ahmed répond « fais 2 » (ou « non 2 ») ; la réponse est notée ici.
 - Une idée pour un site du dépôt privé projets-ahmed : la proposer, mais elle se fait dans une session sur ce dépôt.
 
