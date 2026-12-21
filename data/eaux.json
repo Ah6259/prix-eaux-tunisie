@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -120,7 +120,7 @@
      },
      "magasins": {
       "Carrefour": [
-       22,
+       18,
        39
       ]
      },
@@ -128,16 +128,12 @@
       "Carrefour": {
        "aouina": 0.82,
        "ariana": 0.82,
-       "boumhal": 0.82,
-       "boumhal_lcv": 0.82,
        "cun": 0.82,
        "ennasr_1": 0.82,
        "gazelle": 0.82,
        "hammamet": 0.82,
        "ksarsaid": 0.82,
        "ksarsaid_lcv": 0.82,
-       "mahdia": 0.82,
-       "mahdia_lcv": 0.82,
        "manzah9": 0.82,
        "marsa": 0.82,
        "marsa_express": 0.82,
@@ -269,9 +265,9 @@
        "boumhal_lcv": 0.47,
        "cun": 0.47,
        "djerba": 0.47,
+       "ennasr_1": 0.47,
        "gabes": 0.47,
        "gabes_lcv": 0.47,
-       "gammarth": 0.47,
        "gazelle": 0.47,
        "hammamet": 0.47,
        "ksarsaid": 0.47,
@@ -749,7 +745,7 @@
      },
      "magasins": {
       "Carrefour": [
-       25,
+       24,
        39
       ]
      },
@@ -773,7 +769,6 @@
        "marsa_express": 0.69,
        "mof_lcv": 0.68,
        "mos": 0.69,
-       "sahloul": 0.69,
        "sfax_express": 0.68,
        "sfax_lafrane": 0.68,
        "sfax_mall": 0.68,
@@ -795,7 +790,7 @@
      },
      "magasins": {
       "Carrefour": [
-       37,
+       36,
        39
       ]
      },
@@ -813,7 +808,6 @@
        "ennasr_1": 0.69,
        "gabes": 0.69,
        "gabes_lcv": 0.69,
-       "gammarth": 0.69,
        "gazelle": 0.69,
        "hammamet": 0.69,
        "ksarsaid": 0.69,
@@ -867,7 +861,7 @@
      },
      "magasins": {
       "Carrefour": [
-       8,
+       7,
        39
       ]
      },
@@ -878,7 +872,6 @@
        "boumhal": 0.88,
        "boumhal_lcv": 0.88,
        "gammarth": 0.88,
-       "sahloul": 0.88,
        "sfax_jadida": 0.88,
        "sfax_lafrane": 0.88
       }
@@ -924,7 +917,7 @@
      },
      "magasins": {
       "Carrefour": [
-       31,
+       33,
        39
       ]
      },
@@ -942,6 +935,8 @@
        "gammarth": 0.62,
        "gazelle": 0.63,
        "hammamet": 0.65,
+       "ksarsaid": 0.62,
+       "ksarsaid_lcv": 0.62,
        "lac2": 0.63,
        "mahdia": 0.62,
        "mahdia_lcv": 0.62,
@@ -1009,6 +1004,7 @@
      "par_mag": {
       "Carrefour": {
        "aouina": 0.83,
+       "ariana": 0.83,
        "borj_cedria": 0.83,
        "boumhal": 0.83,
        "boumhal_lcv": 0.83,
@@ -1032,7 +1028,6 @@
        "mos": 0.83,
        "mourouj": 0.83,
        "mrezgua_lcv": 0.83,
-       "sahloul": 0.83,
        "sfax_express": 0.83,
        "sfax_jadida": 0.83,
        "sfax_lafrane": 0.83,
@@ -1387,7 +1382,7 @@
      },
      "magasins": {
       "Carrefour": [
-       36,
+       34,
        39
       ]
      },
@@ -1410,8 +1405,6 @@
        "ksarsaid": 0.61,
        "ksarsaid_lcv": 0.61,
        "lac2": 0.61,
-       "mahdia": 0.61,
-       "mahdia_lcv": 0.61,
        "manar_city": 0.61,
        "manar_city_lcv": 0.61,
        "manzah9": 0.61,
@@ -1707,7 +1700,7 @@
      },
      "magasins": {
       "Carrefour": [
-       11,
+       9,
        39
       ]
      },
@@ -1716,8 +1709,6 @@
        "aouina": 0.92,
        "ennasr_1": 0.92,
        "gazelle": 0.92,
-       "mahdia": 0.92,
-       "mahdia_lcv": 0.92,
        "manzah9": 0.92,
        "marsa": 0.92,
        "marsa_express": 0.92,
@@ -1983,7 +1974,7 @@
      },
      "magasins": {
       "Carrefour": [
-       24,
+       23,
        39
       ]
      },
@@ -2005,7 +1996,6 @@
        "mof_lcv": 0.68,
        "mos": 0.68,
        "mrezgua_lcv": 0.68,
-       "sahloul": 0.68,
        "sfax_express": 0.68,
        "sfax_jadida": 0.68,
        "sfax_lafrane": 0.68,
@@ -2042,7 +2032,7 @@
      },
      "magasins": {
       "Carrefour": [
-       26,
+       28,
        39
       ]
      },
@@ -2060,6 +2050,8 @@
        "gammarth": 0.43,
        "gazelle": 0.43,
        "hammamet": 0.45,
+       "ksarsaid": 0.43,
+       "ksarsaid_lcv": 0.43,
        "lac2": 0.43,
        "manar_city": 0.43,
        "manar_city_lcv": 0.43,
@@ -2346,16 +2338,16 @@
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-20",
+   "dernier_ok": "2026-12-21",
    "nb": 37,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-20",
+   "dernier_ok": "2026-12-21",
    "nb": 46
   },
   "aziza": {
-   "dernier_ok": "2026-12-20",
+   "dernier_ok": "2026-12-21",
    "nb": 6
   }
  },
