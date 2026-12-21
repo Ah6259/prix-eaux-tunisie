@@ -176,7 +176,7 @@ def _gabarit(SITE, chemin, titre, description, h1, corps, jsonld=None, ar_titre=
 <!-- clicvia-ds (§ 91, 17/12/2026) : design system commun de tous les sites Clicvia, police hébergée dans le site (plus de Google Fonts) -->
 <link rel="preload" href="{racine}assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{racine}assets/clicvia-ds/clicvia-ds.css?v={CSS_V}">
-<link rel="stylesheet" href="{racine}style.css?v={CSS_V}">
+<link rel="stylesheet" href="{racine}style.css?v={CSS_V}"><script defer src="{racine}assets/clicvia-ds/theme.js?v={CSS_V}"></script>
 {f'<script type="application/ld+json">{jsonld}</script>' if jsonld else ""}
 <style>
   .guide-table{{width:100%; border-collapse:collapse; font-size:14px; background:var(--surface); border:1px solid var(--line); border-radius:12px}}

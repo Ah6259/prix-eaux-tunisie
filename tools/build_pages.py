@@ -280,7 +280,7 @@ def page_marque(b, lang="fr"):
 <!-- clicvia-ds (§ 91, 17/12/2026) : design system commun de tous les sites Clicvia, police hébergée dans le site (plus de Google Fonts) -->
 <link rel="preload" href="../../assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/clicvia-ds/clicvia-ds.css?v={CSS_V}">
-<link rel="stylesheet" href="../../style.css?v={CSS_V}">
+<link rel="stylesheet" href="../../style.css?v={CSS_V}"><script defer src="../../assets/clicvia-ds/theme.js?v={CSS_V}"></script>
 <script type="application/ld+json">{jsonld}</script>
 </head>
 <body>
