@@ -11,7 +11,9 @@ Sources :
   - Aziza (28/11/2026, « fais B » d'Ahmed, accord de Glovo obtenu par Ahmed) : rayon « Eaux » du magasin Aziza de
     GABÈS sur glovoapp.com (page publique lue une fois par nuit) — prix « vus sur Glovo », un seul magasin ;
     produit « isOutOfStock » = écarté (règle § 43). Essai silencieux du 22 au 27/11 : prix Carrefour Glovo = carrefour.tn.
-  (Otrity et Monoprix RETIRÉS le 23/10/2026, décision d'Ahmed : le site doit être AUTONOME, rien sur le PC,
+  - Monoprix (22/12/2026, idée 53, « fais » d'Ahmed) : même chose, magasin de SFAX (en direct, sinon relevé du soir),
+    sinon magasin de TUNIS ; « via » de data/eaux.json dit lequel a été lu.
+  (Otrity et l'ancien relevé Monoprix RETIRÉS le 23/10/2026, décision d'Ahmed : le site doit être AUTONOME, rien sur le PC,
    rien à la main. Otrity : Cloudflare bloque GitHub, API wp-json comprise (il n'était lu que depuis le PC d'Ahmed).
    Monoprix : relevé à la main par captures ; courses.monoprix.tn bloqué par Cloudflare même depuis le PC.
    Pas de contournement. Leur code reste dans l'historique git.)
@@ -48,7 +50,7 @@ RAW_DIR = ROOT / "tools" / "raw"
 # Une enseigne qui donne moins que ce nombre d'offres = lecteur cassé, même au premier relevé (règle commune § 17,
 # incident Tunisie-annonce du 15/10/2026 : 1 annonce gardée, robot vert). Relevés du 14/10/2026 : Carrefour 62, Géant 35.
 # Carrefour lu magasin par magasin depuis le 23/10/2026 : 17 eaux vendues dans au moins un magasin.
-MINIMUM_OFFRES = {"carrefour": 8, "geant": 10, "aziza": 3}
+MINIMUM_OFFRES = {"carrefour": 8, "geant": 10, "aziza": 3, "monoprix": 3}
 MAX_JOURS_REPRISE = 7   # une source en panne garde ses anciens prix 7 jours au plus
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36"
@@ -133,8 +135,8 @@ META = {
     "RIM":       {"name": "Rim", "company": None, "source": None, "depuis": None, "note": None},
 }
 
-# Enseignes suivies = celles que GitHub lit seul chaque nuit (Otrity et Monoprix retirés le 23/10/2026)
-ENSEIGNES = {"carrefour": "Carrefour", "geant": "Géant", "aziza": "Aziza"}
+# Enseignes suivies = celles que GitHub lit seul chaque nuit (Otrity retiré le 23/10/2026 ; Monoprix revenu le 22/12/2026, lu sur Glovo)
+ENSEIGNES = {"carrefour": "Carrefour", "geant": "Géant", "aziza": "Aziza", "monoprix": "Monoprix"}
 SUIVIES = tuple(ENSEIGNES)
 
 # id de marque -> préfixe des photos choisies à la main dans assets/img
@@ -356,7 +358,11 @@ def geant():
 AZIZA_GLOVO = "https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs?content=eaux-c.50827073"
 # enseignes lues sur Glovo (un seul magasin) : mention affichée sur le site, jamais « non disponible »
 # (un produit absent de CE magasin ne dit rien des autres magasins de l'enseigne)
-VIA_GLOVO = {"Aziza": {"site": "Glovo", "lieu": "Gabès", "url": "https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs"}}
+VIA_GLOVO = {"Aziza": {"site": "Glovo", "lieu": "Gabès", "url": "https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs"},
+             "Monoprix": {"site": "Glovo", "lieu": "Sfax", "url": "https://glovoapp.com/fr/tn/sfax/stores/monoprix-sfx"}}
+# Monoprix (22/12/2026, idée 53, « fais » d'Ahmed) : magasin de SFAX (7-8 eaux chaque jour pendant l'essai), sinon TUNIS
+MONOPRIX_GLOVO = (("Sfax", "https://glovoapp.com/fr/tn/sfax/stores/monoprix-sfx", "eaux-plates-c.37013312"),
+                  ("Tunis", "https://glovoapp.com/fr/tn/tunis/stores/monoprix-tis", "eaux-plates-c.37011387"))
 
 
 def tuiles_glovo(page):
@@ -380,15 +386,16 @@ def tuiles_glovo(page):
 
 
 AZIZA_SOIR = ROOT / "tools" / "essai" / "aziza-soir.json"
+MONOPRIX_SOIR = ROOT / "tools" / "essai" / "monoprix-sfax-soir.json"
 
 
-def tuiles_aziza_du_soir(aujourdhui=None):
+def tuiles_du_soir(fichier, aujourdhui=None):
     """07/12/2026 : le magasin Aziza de Gabès est FERMÉ sur Glovo le matin (page sans aucun produit), à l'heure où
     passe ce robot ; le robot du soir (essai_glovo.py, magasin ouvert) garde ses tuiles dans tools/essai/aziza-soir.json.
     Reprises seulement si elles datent d'aujourd'hui ou d'hier ; sinon [] (l'enseigne passe en échec, comme avant)."""
     aujourdhui = aujourdhui or date.today()
     try:
-        d = json.loads(AZIZA_SOIR.read_text(encoding="utf-8"))
+        d = json.loads(fichier.read_text(encoding="utf-8"))
         if 0 <= (aujourdhui - date.fromisoformat(d["date"])).days <= 1:
             return d.get("tuiles") or []
     except Exception:
@@ -401,21 +408,49 @@ def aziza():
     (RAW_DIR / "aziza-glovo.html").write_text(page, encoding="utf-8", newline="\n")
     tuiles = tuiles_glovo(page)
     if not tuiles:
-        tuiles = tuiles_aziza_du_soir()
+        tuiles = tuiles_du_soir(AZIZA_SOIR)
         print(f"  Aziza : magasin sans produit sur Glovo à cette heure (fermé) -> relevé du soir : {len(tuiles)} produits")
+    return offres_glovo("aziza", tuiles)
+
+
+def offres_glovo(cle, tuiles):
+    """Offres d'une enseigne lue sur Glovo : eaux EN STOCK seulement."""
     out = []
     for t in tuiles:
         if t["rupture"] or not est_eau(t["nom"]):
             continue
         vol, nb = parse_volume(t["nom"])
         out.append({
-            "enseigne": "aziza", "marque": trouver_marque("", t["nom"]), "nom": t["nom"],
+            "enseigne": cle, "marque": trouver_marque("", t["nom"]), "nom": t["nom"],
             "volume_l": vol, "nb_unites": nb, "type": type_eau(t["nom"]),
             # photos Glovo NON reprises : ce sont souvent des lots de 12 à 18 bouteilles alors que le prix est celui
             # d'UNE bouteille (Royal, Vivian, 28/11/2026) -> photo trompeuse ; la marque garde sa photo de magasin ou libre
             "prix": t["prix"], "image_src": None,
         })
     return out
+
+
+def monoprix():
+    """Monoprix sur Glovo : Sfax en direct, sinon relevé du soir de Sfax (hier au plus), sinon Tunis en direct.
+    Le magasin vraiment lu est noté dans VIA_GLOVO (« lieu ») : la mention sous le prix dit toujours vrai."""
+    def direct(lieu, url, rayon):
+        try:
+            page = http_get(f"{url}?content={rayon}", headers={"Accept-Language": "fr"}).decode("utf-8", errors="replace")
+        except Exception as e:
+            print(f"  Monoprix {lieu} : page illisible ({e})")
+            return []
+        (RAW_DIR / f"monoprix-glovo-{lieu.lower()}.html").write_text(page, encoding="utf-8", newline="\n")
+        return tuiles_glovo(page)
+    sfax, tunis = MONOPRIX_GLOVO
+    for (lieu, url, _), comment, lire in ((sfax, "en direct", lambda: direct(*sfax)),
+                                          (sfax, "relevé du soir", lambda: tuiles_du_soir(MONOPRIX_SOIR)),
+                                          (tunis, "en direct", lambda: direct(*tunis))):
+        out = offres_glovo("monoprix", lire())
+        print(f"  Monoprix {lieu} ({comment}) : {len(out)} eaux en stock")
+        if len(out) >= 3:
+            VIA_GLOVO["Monoprix"] = {"site": "Glovo", "lieu": lieu, "url": url}
+            return out
+    return []
 
 
 # ---------------------------------------------------------------- images choisies à la main
@@ -500,13 +535,14 @@ def main():
     aujourdhui = date.today()
     # État de chaque source : date du dernier relevé réussi + nombre d'offres trouvées.
     # (au premier passage, on suppose que le relevé précédent était réussi)
-    # seulement les enseignes suivies : une enseigne retirée (Otrity, Monoprix, 23/10/2026) disparaît du statut
+    # seulement les enseignes suivies : une enseigne retirée (Otrity, 23/10/2026) disparaît du statut
     statut = {k: v for k, v in ((ancien or {}).get("statut_sources") or {}).items() if k in SUIVIES}
     if ancien and not statut:
         statut = {k: {"dernier_ok": ancien.get("updated"), "nb": 0} for k in SUIVIES}
     offres = []
     lues = set()  # enseignes lues EN DIRECT ce jour (pas les reprises) : un produit absent chez elles = « non disponible »
-    sources = (("Carrefour", carrefour, "carrefour"), ("Géant", geant, "geant"), ("Aziza", aziza, "aziza"))
+    sources = (("Carrefour", carrefour, "carrefour"), ("Géant", geant, "geant"), ("Aziza", aziza, "aziza"),
+               ("Monoprix", monoprix, "monoprix"))
     for nom, f, cle_src in sources:
         prec = statut.get(cle_src) or {}
         try:
@@ -545,6 +581,11 @@ def main():
                 print(f"  -> dernier relevé réussi : {dernier or 'jamais'} — prix {nom} retirés du site")
     # Même si TOUTES les sources échouent, on écrit le fichier : les prix trop vieux
     # disparaissent et le site affiche un avertissement (voir statut_sources dans app.js)
+
+    # Monoprix en panne : ses anciens prix gardent la mention du magasin où ils ont été lus
+    via = dict(VIA_GLOVO)
+    if "monoprix" not in lues:
+        via["Monoprix"] = ((ancien or {}).get("via") or {}).get("Monoprix") or via["Monoprix"]
 
     # Regroupe les offres bouteille (les packs sont écartés) par marque + type + volume
     produits = {}
@@ -656,11 +697,12 @@ def main():
             {"name": "Carrefour Tunisie", "url": "https://www.carrefour.tn"},
             {"name": "Géant Drive Tunisie", "url": "https://www.geantdrive.tn"},
             {"name": "Aziza (prix vus sur Glovo, magasin de Gabès)", "url": VIA_GLOVO["Aziza"]["url"]},
+            {"name": f"Monoprix (prix vus sur Glovo, magasin de {via['Monoprix']['lieu']})", "url": via["Monoprix"]["url"]},
             {"name": "Wikipédia — Eaux minérales en Tunisie", "url": "https://fr.wikipedia.org/wiki/Eaux_min%C3%A9rales_en_Tunisie"},
         ],
         "brands": out_brands,
         "statut_sources": statut,
-        "via": VIA_GLOVO,
+        "via": via,
     }
     # noms des magasins Carrefour lus aujourd'hui (sinon ceux du dernier relevé) : liste « Mon Carrefour » du site
     noms = dict(CARREFOUR_NOMS) or dict((ancien or {}).get("magasins_carrefour") or {})

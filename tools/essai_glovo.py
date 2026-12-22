@@ -56,6 +56,9 @@ MAGASINS = [
      "url": "https://glovoapp.com/fr/tn/tunis/stores/mg-maxi-tis?content=eaux-plates-c.59582631"},
 ]
 
+# magasins affichés sur le site : relevé du soir gardé pour le robot des prix (Monoprix ajouté le 22/12/2026)
+SOIR = {"aziza-gabes": "aziza-soir.json", "monoprix-sfax": "monoprix-sfax-soir.json"}
+
 TUILE = re.compile(r'ItemTile_title__\w+">([^<]+)</h3><div class="ItemTile_priceContainer__\w+">(.*?)</div>', re.S)
 PRIX = re.compile(r"(\d+),(\d{3})\s*DT")
 
@@ -154,12 +157,12 @@ def main():
         if m["enseigne"] == "Carrefour":
             entree["comparaison_carrefour_tn"] = comparer_carrefour(prods)
         releve["magasins"][m["id"]] = entree
-        if m["id"] == "aziza-gabes" and page:
+        if m["id"] in SOIR and page:
             # 07/12/2026 : tuiles (avec rupture de stock) gardées pour le robot des prix du matin (magasin fermé le matin)
             import collect_prices as CP
             tuiles = CP.tuiles_glovo(page)
             if tuiles:
-                (FICHIER.parent / "aziza-soir.json").write_text(
+                (FICHIER.parent / SOIR[m["id"]]).write_text(
                     json.dumps({"date": jour, "tuiles": tuiles}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"{m['nom']} : {len(prods)} produits" + (f" — ÉCHEC {erreur}" if erreur else "")
               + (" — magasin sans catalogue ce jour (pas une panne)" if etat == "sans_catalogue" else ""))

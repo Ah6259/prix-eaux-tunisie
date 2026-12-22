@@ -539,3 +539,4 @@ ouveau site - procedure.md` (toutes les leçons du site de l'eau y sont).
   4. un seul magasin lu = jamais « non disponible » pour cette enseigne, et une mention écrite sous chaque prix (« prix vu sur …, magasin de … ») ;
   5. logo officiel dans ses couleurs, page magasin, textes (accueil + traduction arabe, llms.txt, pied de page), page « Comment fonctionne le site ? » ;
   6. tests : scénarios de panne de la nouvelle source (le vrai site jamais appelé pendant les tests), lecture d'une page inventée, sabotage.
+  7. (22/12/2026, Monoprix) prévoir un magasin de secours, et écrire sous le prix le nom du magasin VRAIMENT lu, jamais un nom fixe.

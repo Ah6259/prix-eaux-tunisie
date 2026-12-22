@@ -4,7 +4,8 @@
  "stores": [
   "Carrefour",
   "Géant",
-  "Aziza"
+  "Aziza",
+  "Monoprix"
  ],
  "sources": [
   {
@@ -18,6 +19,10 @@
   {
    "name": "Aziza (prix vus sur Glovo, magasin de Gabès)",
    "url": "https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs"
+  },
+  {
+   "name": "Monoprix (prix vus sur Glovo, magasin de Sfax)",
+   "url": "https://glovoapp.com/fr/tn/sfax/stores/monoprix-sfx"
   },
   {
    "name": "Wikipédia — Eaux minérales en Tunisie",
@@ -308,7 +313,7 @@
      },
      "magasins": {
       "Carrefour": [
-       38,
+       37,
        39
       ]
      },
@@ -346,7 +351,6 @@
        "mrezgua_lcv": 0.66,
        "sahloul": 0.65,
        "sfax_express": 0.65,
-       "sfax_jadida": 0.65,
        "sfax_lafrane": 0.65,
        "sfax_mall": 0.65,
        "sousse_express": 0.65,
@@ -575,7 +579,7 @@
      },
      "magasins": {
       "Carrefour": [
-       30,
+       28,
        39
       ]
      },
@@ -595,8 +599,6 @@
        "ksarsaid": 0.8,
        "ksarsaid_lcv": 0.8,
        "lac2": 0.8,
-       "mahdia": 0.8,
-       "mahdia_lcv": 0.8,
        "manar_city": 0.8,
        "manar_city_lcv": 0.8,
        "manzah9": 0.8,
@@ -689,7 +691,8 @@
      "img": "assets/img/delice_delio_250ml_pomme.jpg",
      "prices": {
       "Carrefour": 0.48,
-      "Géant": 0.5
+      "Géant": 0.5,
+      "Monoprix": 0.5
      },
      "magasins": {
       "Carrefour": [
@@ -790,11 +793,12 @@
      "img": "assets/img/delice_15l.jpg",
      "prices": {
       "Carrefour": 0.69,
-      "Géant": 0.69
+      "Géant": 0.69,
+      "Monoprix": 0.69
      },
      "magasins": {
       "Carrefour": [
-       35,
+       34,
        39
       ]
      },
@@ -829,7 +833,6 @@
        "mourouj": 0.69,
        "mrezgua_lcv": 0.69,
        "sfax_express": 0.69,
-       "sfax_jadida": 0.69,
        "sfax_lafrane": 0.69,
        "sfax_mall": 0.69,
        "sousse_express": 0.69,
@@ -864,7 +867,7 @@
      },
      "magasins": {
       "Carrefour": [
-       7,
+       6,
        39
       ]
      },
@@ -875,7 +878,6 @@
        "boumhal": 0.88,
        "boumhal_lcv": 0.88,
        "gammarth": 0.88,
-       "sfax_jadida": 0.88,
        "sfax_lafrane": 0.88
       }
      }
@@ -1188,11 +1190,12 @@
      "img": "assets/img/marwa_15l.jpg",
      "prices": {
       "Carrefour": 0.64,
-      "Géant": 0.64
+      "Géant": 0.64,
+      "Monoprix": 0.64
      },
      "magasins": {
       "Carrefour": [
-       35,
+       36,
        39
       ]
      },
@@ -1211,6 +1214,7 @@
        "gabes": 0.64,
        "gabes_lcv": 0.64,
        "gammarth": 0.64,
+       "gazelle": 0.64,
        "hammamet": 0.64,
        "ksarsaid": 0.64,
        "ksarsaid_lcv": 0.64,
@@ -1271,7 +1275,8 @@
      "img": "assets/img/may_tunisia_15l.jpg",
      "prices": {
       "Géant": 0.9,
-      "Aziza": 0.9
+      "Aziza": 0.9,
+      "Monoprix": 0.9
      },
      "non_dispo": [
       "Carrefour"
@@ -1380,6 +1385,7 @@
      "prices": {
       "Carrefour": 0.61,
       "Géant": 0.61,
+      "Monoprix": 0.61,
       "Aziza": 0.68
      },
      "magasins": {
@@ -1543,11 +1549,12 @@
      "img": "assets/img/mira_095l.jpg",
      "prices": {
       "Carrefour": 0.61,
-      "Géant": 0.61
+      "Géant": 0.61,
+      "Monoprix": 0.61
      },
      "magasins": {
       "Carrefour": [
-       34,
+       33,
        39
       ]
      },
@@ -1582,7 +1589,6 @@
        "mourouj": 0.61,
        "mrezgua_lcv": 0.61,
        "sfax_express": 0.61,
-       "sfax_jadida": 0.61,
        "sfax_mall": 0.61,
        "sousse_express": 0.61,
        "sousse_livraison": 0.61,
@@ -1598,7 +1604,8 @@
      "img": "assets/img/mira_2l.jpg",
      "prices": {
       "Carrefour": 0.76,
-      "Géant": 0.77
+      "Géant": 0.77,
+      "Monoprix": 0.77
      },
      "magasins": {
       "Carrefour": [
@@ -1975,7 +1982,7 @@
      },
      "magasins": {
       "Carrefour": [
-       23,
+       24,
        39
       ]
      },
@@ -1986,6 +1993,7 @@
        "borj_cedria": 0.68,
        "boumhal": 0.68,
        "boumhal_lcv": 0.68,
+       "gazelle": 0.68,
        "hammamet": 0.68,
        "ksarsaid": 0.68,
        "ksarsaid_lcv": 0.68,
@@ -2029,11 +2037,12 @@
      "img": "assets/img/safia_15l.jpg",
      "prices": {
       "Carrefour": 0.43,
-      "Géant": 0.43
+      "Géant": 0.43,
+      "Monoprix": 0.43
      },
      "magasins": {
       "Carrefour": [
-       28,
+       30,
        39
       ]
      },
@@ -2048,6 +2057,8 @@
        "boumhal_lcv": 0.43,
        "cun": 0.43,
        "ennasr_1": 0.43,
+       "gabes": 0.43,
+       "gabes_lcv": 0.43,
        "gammarth": 0.43,
        "gazelle": 0.43,
        "hammamet": 0.45,
@@ -2082,7 +2093,7 @@
      },
      "magasins": {
       "Carrefour": [
-       38,
+       37,
        39
       ]
      },
@@ -2120,7 +2131,6 @@
        "mrezgua_lcv": 0.69,
        "sahloul": 0.72,
        "sfax_express": 0.69,
-       "sfax_jadida": 0.69,
        "sfax_lafrane": 0.69,
        "sfax_mall": 0.69,
        "sousse_express": 0.72,
@@ -2203,7 +2213,7 @@
      },
      "magasins": {
       "Carrefour": [
-       26,
+       25,
        39
       ]
      },
@@ -2230,7 +2240,6 @@
        "mos": 0.44,
        "mourouj": 0.44,
        "mrezgua_lcv": 0.44,
-       "sahloul": 0.44,
        "sfax_express": 0.44,
        "sfax_mall": 0.44,
        "sousse_express": 0.44,
@@ -2350,6 +2359,10 @@
   "aziza": {
    "dernier_ok": "2026-12-22",
    "nb": 7
+  },
+  "monoprix": {
+   "dernier_ok": "2026-12-22",
+   "nb": 8
   }
  },
  "via": {
@@ -2357,6 +2370,11 @@
    "site": "Glovo",
    "lieu": "Gabès",
    "url": "https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs"
+  },
+  "Monoprix": {
+   "site": "Glovo",
+   "lieu": "Sfax",
+   "url": "https://glovoapp.com/fr/tn/sfax/stores/monoprix-sfx"
   }
  },
  "magasins_carrefour": {

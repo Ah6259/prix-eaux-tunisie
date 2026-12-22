@@ -110,13 +110,14 @@ function compoBlock(b){
 // fraîcheur des prix : date du dernier relevé RÉUSSI de chaque enseigne (statut_sources,
 // écrit par collect_prices.py). Comparée à la date du jour du visiteur : même si tous les
 // robots s'arrêtaient, le site préviendrait que les prix sont anciens.
-// Enseignes suivies : seulement celles que GitHub lit seul chaque nuit (Monoprix et Otrity retirés le 23/10/2026,
+// Enseignes suivies : seulement celles que GitHub lit seul chaque nuit (Otrity retiré le 23/10/2026 ; Monoprix revenu le 22/12/2026, lu sur Glovo,
 // décision d'Ahmed : le site doit être autonome, sans relevé à la main ni depuis le PC).
-const NOMS_SRC = { carrefour: "Carrefour", geant: "Géant", aziza: "Aziza" };
+const NOMS_SRC = { carrefour: "Carrefour", geant: "Géant", aziza: "Aziza", monoprix: "Monoprix" };
 // enseignes dont les prix sont VUS SUR GLOVO, dans un seul magasin (Aziza de Gabès, 28/11/2026, « fais B » d'Ahmed) :
 // mention écrite sous leur prix, pour ne pas les confondre avec les prix lus sur le site du magasin lui-même
-const VIA = DATA.via || {};
-const viaTxt = s => VIA[s] ? `<small class="offer-mag offer-via">${T(`prix vu sur ${VIA[s].site}, magasin de ${VIA[s].lieu}`, `سعر على ${isoAr(VIA[s].site)}، مغازة ${VIA[s].lieu === "Gabès" ? "قابس" : isoAr(VIA[s].lieu)}`)}</small>` : "";
+const VIA = DATA.via || {};   // Monoprix (22/12/2026) : magasin de Sfax, sinon Tunis -> « lieu » = celui vraiment lu
+const LIEUX_AR = { "Gabès": "قابس", "Sfax": "صفاقس", "Tunis": "تونس" };
+const viaTxt = s => VIA[s] ? `<small class="offer-mag offer-via">${T(`prix vu sur ${VIA[s].site}, magasin de ${VIA[s].lieu}`, `سعر على ${isoAr(VIA[s].site)}، مغازة ${LIEUX_AR[VIA[s].lieu] || isoAr(VIA[s].lieu)}`)}</small>` : "";
 // (statut_sources.<x>.manuel = source relevée à la main : jamais d'alerte de retard ; aucune aujourd'hui)
 // logos officiels des enseignes (assets/logos/), affichés devant le nom du magasin.
 // Géant : le logo est le mot « Géant » lui-même, il remplace le texte.
@@ -124,6 +125,8 @@ const LOGOS = {
   "Carrefour": { src: RACINE + "assets/logos/carrefour.png" },
   "Géant":     { src: RACINE + "assets/logos/geant.png", mot: true },
   "Aziza":     { src: RACINE + "assets/logos/aziza.png" },   // panier-cœur jaune du logo officiel (aziza.tn)
+  // logo officiel (envoyé par Ahmed le 06/10/2026), le mot « MONOPRIX » blanc sur rouge
+  "Monoprix":  { src: RACINE + "assets/logos/monoprix.png", mot: true },
 };
 function enseigne(nom){
   const l = LOGOS[nom];
@@ -632,7 +635,7 @@ render();
 })();
 
 /* footer ----------------------------------------------------------------- */
-const NOMS_SOURCES_AR = { "Carrefour Tunisie": "Carrefour", "Géant Drive Tunisie": "Géant Drive", "Aziza (prix vus sur Glovo, magasin de Gabès)": "Aziza (Glovo، قابس)", "Wikipédia — Eaux minérales en Tunisie": "ويكيبيديا (بالفرنسية)" };
+const NOMS_SOURCES_AR = { "Carrefour Tunisie": "Carrefour", "Géant Drive Tunisie": "Géant Drive", "Aziza (prix vus sur Glovo, magasin de Gabès)": "Aziza (Glovo، قابس)", "Monoprix (prix vus sur Glovo, magasin de Sfax)": "Monoprix (Glovo، صفاقس)", "Monoprix (prix vus sur Glovo, magasin de Tunis)": "Monoprix (Glovo، تونس)", "Wikipédia — Eaux minérales en Tunisie": "ويكيبيديا (بالفرنسية)" };
 const dateLongue = new Date(DATA.updated + "T12:00:00").toLocaleDateString(LOC, {day:"numeric",month:"long",year:"numeric"});
 const liensSources = DATA.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${AR ? (NOMS_SOURCES_AR[s.name] || s.name.split(" ")[0]) : s.name}</a>`).join(" · ");
 document.getElementById("foot").innerHTML = T(

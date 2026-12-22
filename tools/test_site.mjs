@@ -201,8 +201,8 @@ check("panier vide après 3 × −", doc.getElementById("cartbar").hidden === tr
 
 // ---- bas de page -------------------------------------------------------------
 const pied = doc.getElementById("foot").textContent;
-check("pied de page : sources Carrefour et Géant, et seulement elles (Otrity, Monoprix retirés le 23/10/2026)",
-  ["Carrefour", "Géant"].every(s => pied.includes(s)) && !/otrity|monoprix/i.test(pied));
+check("pied de page : sources Carrefour, Géant, Aziza et Monoprix (Glovo), jamais Otrity",
+  ["Carrefour", "Géant", "Aziza", "Monoprix"].every(s => pied.includes(s)) && !/otrity/i.test(pied));
 check("pied de page : marques et logos à leurs propriétaires", pied.includes("appartiennent à leurs propriétaires"));
 check("FAQ : nombre de marques", doc.getElementById("faq-nb-marques").textContent === String(DATA.brands.length));
 check("courbe d'évolution des prix", !!doc.querySelector("#histo svg"));
@@ -505,12 +505,12 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
   check("pied de page des pages générées : lien « Rapports du mois »", lire("prix-stika/index.html").includes('href="../rapports/"') && lire("tools/build_guides.py").includes("Rapports du mois"));
 }
 
-// ---- 23/10/2026 (décision d'Ahmed : le site doit être AUTONOME) : Otrity et Monoprix RETIRÉS du comparateur, partout -----------
+// ---- 23/10/2026 (décision d'Ahmed : le site doit être AUTONOME) : Otrity RETIRÉ du comparateur, partout (Monoprix aussi, puis REVENU le 22/12/2026 via Glovo)
 //      (règle commune § 21 : un test sur TOUTES les pages construites). Seule exception : la liste « Magasin » du formulaire
 //      « Signaler un prix » (un visiteur peut signaler un prix vu dans n'importe quel magasin, hors classement).
 {
-  const RETIREES = /otrity|monoprix/i;
-  const PAGES_RETIREES = ["prix-eau-otrity", "prix-eau-monoprix"];
+  const RETIREES = /otrity/i;
+  const PAGES_RETIREES = ["prix-eau-otrity"];
   const pagesSite = [];
   (function parcourir(d) {
     for (const n of readdirSync(join(root, d))) {
@@ -521,14 +521,14 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
   })("");
   const sansFormulaire = s => s.replace(/<select name="magasin"[\s\S]*?<\/select>/, "");
   const avecRetirees = pagesSite.filter(f => !PAGES_RETIREES.some(c => f.startsWith(c + "/")) && RETIREES.test(sansFormulaire(lire(f))));
-  check(`aucune enseigne retirée (Otrity, Monoprix) dans les pages (${pagesSite.length} pages)${avecRetirees.length ? " — encore dans : " + avecRetirees.slice(0, 5).join(", ") : ""}`,
+  check(`aucune enseigne retirée (Otrity) dans les pages (${pagesSite.length} pages)${avecRetirees.length ? " — encore dans : " + avecRetirees.slice(0, 5).join(", ") : ""}`,
     pagesSite.length > 40 && !avecRetirees.length);
   const fichiers = ["data/eaux.json", "data/eaux.js", "sitemap.xml", "llms.txt", "manifest.webmanifest", "robots.txt"].filter(f => existsSync(join(root, f)));
   check(`aucune enseigne retirée dans ${fichiers.join(", ")}`, fichiers.length === 6 && fichiers.every(f => !RETIREES.test(lire(f))));
   const J = JSON.parse(lire("data/eaux.json"));
-  check("data/eaux.json : enseignes suivies = Carrefour, Géant et Aziza (via Glovo) seulement (stores, statut_sources, prix, non disponible)",
-    JSON.stringify(J.stores) === '["Carrefour","Géant","Aziza"]' && Object.keys(J.statut_sources || {}).every(k => ["carrefour", "geant", "aziza"].includes(k))
-    && J.brands.every(b => b.products.every(p => [...Object.keys(p.prices), ...(p.non_dispo || [])].every(s => ["Carrefour", "Géant", "Aziza"].includes(s)))));
+  check("data/eaux.json : enseignes suivies = Carrefour, Géant, Aziza et Monoprix (via Glovo) seulement (stores, statut_sources, prix, non disponible)",
+    JSON.stringify(J.stores) === '["Carrefour","Géant","Aziza","Monoprix"]' && Object.keys(J.statut_sources || {}).every(k => ["carrefour", "geant", "aziza", "monoprix"].includes(k))
+    && J.brands.every(b => b.products.every(p => [...Object.keys(p.prices), ...(p.non_dispo || [])].every(s => ["Carrefour", "Géant", "Aziza", "Monoprix"].includes(s)))));
   // ---- 28/11/2026 (« fais B » d'Ahmed, accord de Glovo) : Aziza, prix VUS SUR GLOVO au magasin de Gabès ----------------------
   check("Aziza (Glovo) : jamais « non disponible » (un seul magasin lu : son absence ne dit rien des autres magasins Aziza)",
     J.brands.every(b => b.products.every(p => !(p.non_dispo || []).includes("Aziza"))));
@@ -539,14 +539,35 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
   {
     const avecAziza = cartes().filter(c => [...c.querySelectorAll(".offer .store")].some(e => /Aziza/.test(e.textContent)));
     check(`accueil : chaque prix Aziza porte la mention « prix vu sur Glovo, magasin de Gabès » (${avecAziza.length} fiches)`,
-      !J.brands.some(b => b.products.some(p => p.prices.Aziza)) || (avecAziza.length > 0 && avecAziza.every(c => c.querySelector(".offer-via")?.textContent.includes("prix vu sur Glovo, magasin de Gabès"))));
+      !J.brands.some(b => b.products.some(p => p.prices.Aziza)) || (avecAziza.length > 0 && avecAziza.every(c => [...c.querySelectorAll(".offer-via")].some(e => e.textContent.includes("prix vu sur Glovo, magasin de Gabès")))));
     const pa = existsSync(join(root, "prix-eau-aziza/index.html")) ? lire("prix-eau-aziza/index.html") : "";
     check("page prix-eau-aziza/ : prix d'Aziza avec la phrase « magasin de Gabès, vus sur Glovo » (FR et AR)",
       pa.includes("vus sur <b>Glovo</b>") && /Gabès/.test(pa) && existsSync(join(root, "ar/prix-eau-aziza/index.html")) && lire("ar/prix-eau-aziza/index.html").includes("قابس"));
     check("robot des prix : produit Glovo en rupture (isOutOfStock) écarté, photos Glovo (lots de bouteilles) jamais reprises",
       /if t\["rupture"\] or not est_eau/.test(lire("tools/collect_prices.py")) && /"image_src": None/.test(lire("tools/collect_prices.py")));
   }
-  check("app.js : plus de nom ni de logo d'enseigne retirée", !/["']?(otrity|monoprix)["']?\s*:/i.test(lire("app.js")) && !/logos\/(otrity|monoprix)/.test(lire("app.js")));
+  // ---- 22/12/2026 (idée 53, « fais » d'Ahmed) : Monoprix, prix VUS SUR GLOVO, magasin de Sfax, sinon Tunis --------------------
+  {
+    const lieu = J.via?.Monoprix?.lieu;
+    check(`Monoprix (Glovo) : magasin lu connu (${lieu}), cité dans les sources, jamais « non disponible »`,
+      ["Sfax", "Tunis"].includes(lieu) && J.via.Monoprix.url.includes(`/${lieu.toLowerCase()}/stores/monoprix-`)
+      && J.sources.some(x => x.name === `Monoprix (prix vus sur Glovo, magasin de ${lieu})`)
+      && J.brands.every(b => b.products.every(p => !(p.non_dispo || []).includes("Monoprix"))));
+    check("Monoprix : logo officiel présent et déclaré dans LOGOS d'app.js",
+      existsSync(join(root, "assets/logos/monoprix.png")) && /"Monoprix":\s*\{ src: RACINE \+ "assets\/logos\/monoprix\.png"/.test(lire("app.js")));
+    const offres = [...doc.querySelectorAll(".offer:not(.na)")].filter(o => o.querySelector('.store img[alt="Monoprix"]'));
+    // la mention suit directement le prix (avant l'offre suivante)
+    const dit = o => { let e = o.nextElementSibling; while (e && !e.classList.contains("offer")) { if (e.textContent.includes(`prix vu sur Glovo, magasin de ${lieu}`)) return true; e = e.nextElementSibling; } return false; };
+    check(`accueil : chaque prix Monoprix porte la mention « prix vu sur Glovo, magasin de ${lieu} » (${offres.length} prix)`,
+      !J.brands.some(b => b.products.some(p => p.prices.Monoprix)) || (offres.length > 0 && offres.every(dit)));
+    if (J.brands.flatMap(b => b.products).filter(p => p.prices.Monoprix && !p.flavor).length >= 3) {
+      const pm = lire("prix-eau-monoprix/index.html"), pa = lire("ar/prix-eau-monoprix/index.html");
+      check("page prix-eau-monoprix/ : revenue (plus de noindex), magasin lu écrit, FR et AR",
+        !/noindex, follow/.test(pm) && !pm.includes("n'est plus suivi") && pm.includes(`magasin de <b>${lieu}</b>, vus sur <b>Glovo</b>`)
+        && pa.includes({ Sfax: "صفاقس", Tunis: "تونس" }[lieu]) && !/\{lieu/.test(pm + pa));
+    }
+  }
+  check("app.js : plus de nom ni de logo d'enseigne retirée", !/["']?otrity["']?\s*:/i.test(lire("app.js")) && !/logos\/otrity/.test(lire("app.js")));
   check("accueil affiché : aucune enseigne retirée (hors liste du formulaire « Signaler un prix »)",
     !RETIREES.test([...doc.body.querySelectorAll("*")].filter(e => !e.closest('select[name="magasin"]') && !e.children.length).map(e => e.textContent).join(" ")));
   check("robot des prix : ne lit plus data/otrity.json ni data/monoprix.json, fichiers retirés du dépôt",
@@ -634,6 +655,7 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
     ["composition de l'eau", /Composition/.test(js), /Composition/],
     ["« dans N magasins sur M » (Carrefour)", /offer-mag/.test(js), /dans N magasins sur M/],
     ["« non disponible »", /non disponible/.test(js), /non disponible/],
+    ["prix de Monoprix vus sur Glovo (Sfax, sinon Tunis)", /monoprix: "Monoprix"/.test(js), /Prix de Monoprix vus sur Glovo[\s\S]{0,60}magasin de Sfax/],
     ["prix d'Aziza vus sur Glovo (magasin de Gabès)", /viaTxt/.test(js), /Prix d.Aziza vus sur Glovo[\s\S]{0,120}magasin de Gabès/],
     ["« Mon Carrefour » (prix et stock du magasin choisi)", /id="mon-carrefour"/.test(acc), /Mon Carrefour[\s\S]{0,120}CE magasin/],
     ["avertissement des prix anciens", /id="alerte-maj"/.test(acc), /un message vous prévient/],
@@ -763,10 +785,10 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
   check("données Google (JSON-LD) : lisibles sur les pages arabes, sans arabe sur les pages françaises", !jsonKo.length && !jsonFrAr.length);
   const sm = lire("sitemap.xml");
   check("plan du site : chaque page française ET sa page arabe (ar/…), pas les pages retirées",
-    frPages.filter(f => !/<meta name="robots" content="[^"]*noindex/.test(lire(f))).every(f => sm.includes(`<loc>${SITE}${chemin(f)}</loc>`) && sm.includes(`<loc>${SITE}ar/${chemin(f)}</loc>`)) && !/ar\/prix-eau-(monoprix|otrity)/.test(sm)
-    && !existsSync(join(root, "ar/prix-eau-monoprix")) && !existsSync(join(root, "ar/video")));
-  check("pages retirées (Monoprix, Otrity) et vidéo : une seule adresse, sans bouton de langue ni hreflang",
-    ["prix-eau-monoprix/index.html", "prix-eau-otrity/index.html", "video/index.html"].every(f => !/langue-btn|hreflang|data-langue-fixe/.test(lire(f))));
+    frPages.filter(f => !/<meta name="robots" content="[^"]*noindex/.test(lire(f))).every(f => sm.includes(`<loc>${SITE}${chemin(f)}</loc>`) && sm.includes(`<loc>${SITE}ar/${chemin(f)}</loc>`)) && !/ar\/prix-eau-otrity/.test(sm)
+    && !existsSync(join(root, "ar/prix-eau-otrity")) && !existsSync(join(root, "ar/video")));
+  check("page retirée (Otrity) et vidéo : une seule adresse, sans bouton de langue ni hreflang",
+    ["prix-eau-otrity/index.html", "video/index.html"].every(f => !/langue-btn|hreflang|data-langue-fixe/.test(lire(f))));
   // LANGUES.LIENS (10/12/2026) : Bing montrait la page d'une langue aux recherches de l'autre (vu sur Documents). Sur CHAQUE page des deux
   //   langues : content-language = <html lang>, lien <a hreflang rel="alternate"> lisible sans script vers l'autre version, titre <= 60
   //   (70 en arabe) sans « … », description 40-155 ; plan du site : xhtml:link fr / ar / x-default = les adresses du <head>.

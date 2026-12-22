@@ -60,7 +60,7 @@ Dépôt PUBLIC : ne rien écrire ici de personnel ni de secret.
 
 ## Sources de prix
 - **Carrefour** (API GraphQL) et **Géant Drive** (HTML) : lus en direct chaque nuit par GitHub. Géant : `curl -k` en cas d'erreur de certificat (code 60).
-  **Ce sont les DEUX seules enseignes lues sur leur propre site depuis le 23/10/2026 ; + Aziza via Glovo depuis le 28/11/2026 (ci-dessous).**
+  **Ce sont les DEUX seules enseignes lues sur leur propre site depuis le 23/10/2026 ; + Aziza (28/11/2026) et Monoprix (22/12/2026) via Glovo.**
 - **AZIZA AJOUTÉE LE 28/11/2026 (« fais B » d'Ahmed ; Ahmed dit avoir l'ACCORD de Glovo : garder sa trace écrite)** : 3e enseigne,
   prix **vus sur Glovo** au magasin Aziza de **Gabès** (`aziza()` de collect_prices.py, page publique glovoapp.com lue une fois par nuit ;
   conditions d'utilisation de Glovo illisibles depuis le cloud : page derrière Cloudflare, jamais contournée). Données JSON de la page :
@@ -72,7 +72,7 @@ Dépôt PUBLIC : ne rien écrire ici de personnel ni de secret.
   comme les autres. Tests : test_site.mjs (bloc Aziza, vérifié par sabotage), test_pannes.py (17 à 17e, 28 scénarios ; Glovo jamais
   appelé pendant les tests), test_disponibilite.py. Bilan de l'essai (22-27/11) : Carrefour Glovo = carrefour.tn au millime.
   **MG Maxi Tunis ajouté à l'essai silencieux le 19/12/2026** (idée 44, « fais » d'Ahmed : nouveau sur Glovo, 3 eaux en stock ; rien sur le site).
-  **Monoprix reste en ESSAI SILENCIEUX** (3-5 eaux, liste qui change chaque jour) : nouveau bilan vers le 12/12/2026 avant d'en parler à Ahmed.
+  **Monoprix : AJOUTÉ le 22/12/2026** (voir la rubrique « 22/12/2026 » en fin de fichier).
   Versions 20261128a (style.css, app.js, protection.js, CSS_V).
 - **DÉCISION D'AHMED (23/10/2026) : le site doit être AUTONOME (rien sur le PC, rien à la main) → Otrity et Monoprix RETIRÉS
   du comparateur.** Otrity : Cloudflare bloque GitHub, y compris l'API wp-json (il n'était lu que depuis le PC d'Ahmed par la
@@ -819,3 +819,15 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
   (`.ds-ic`, mêmes remplacements dans `ACCUEIL` de tools/langues.py) ; photos des bouteilles trop grandes (PNG 728 px) réduites à 360 px
   (1,6 Mo -> 113 Ko ; elles restent nommées .jpg, format WebP/PNG reconnu par les navigateurs).
 - Test « clicvia-ds (§ 91) » de tools/test_site.mjs ; l'ancien test « CSP : Google Fonts autorisées » est inversé.
+
+## 22/12/2026 — MONOPRIX REVENU, 4e enseigne, via Glovo (idée 53, « fais » d'Ahmed)
+- `monoprix()` de collect_prices.py : magasin de **Sfax** en direct, sinon relevé du soir de Sfax (`tools/essai/monoprix-sfax-soir.json`, écrit par
+  essai_glovo.py, `SOIR`, 1 jour au plus), sinon **Tunis** en direct ; il faut au moins 3 eaux en stock. Le magasin vraiment lu est dans `via.Monoprix.lieu`
+  de data/eaux.json : la mention sous le prix (app.js) et la phrase de `prix-eau-monoprix/` (`phrase_glovo()` de build_guides.py) le suivent ; Monoprix en
+  panne = anciens prix gardés avec LEUR mention. Jamais « non disponible » (un seul magasin). Sousse non utilisé (3 eaux depuis le 16/12).
+- La décision du 23/10 (site autonome) est respectée : GitHub lit seul Glovo ; courses.monoprix.tn reste bloqué, jamais contourné. Otrity reste RETIRÉ.
+- Logo officiel (envoyé par Ahmed le 06/10, repris de l'historique git) `assets/logos/monoprix.png`, `mot: true`. Page `prix-eau-monoprix/` (+ ar/) dans
+  `MAGASINS` (plus dans `RETIRES`, plus de noindex, de retour dans le plan du site). Versions 20261222a (style.css, app.js, protection.js, CSS_V).
+- Tests : bloc Monoprix + FONCTIONS de test_site.mjs, scénarios 18 à 18c de test_pannes.py, test_disponibilite.py.
+- **PIÈGE** : `tools/build_history.py` a besoin de TOUT l'historique git : dans une session en ligne (copie partielle), faire `git fetch --unshallow` AVANT,
+  sinon `data/historique.json` perd les anciens mois.

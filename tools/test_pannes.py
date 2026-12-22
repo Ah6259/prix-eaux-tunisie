@@ -21,13 +21,14 @@ for _f in (sys.stdout, sys.stderr):
         _f.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(ROOT / "tools"))
 import collect_prices as c  # noqa: E402
+MONOPRIX_VRAI = c.monoprix
 AZIZA_VRAI = c.aziza   # le vrai lecteur de Glovo (les scénarios le remplacent par des offres simulées)
 
 J0 = date(2026, 10, 1)
 REEL = json.loads((ROOT / "data" / "eaux.json").read_text(encoding="utf-8"))
-NOMS = {"carrefour": "Carrefour", "geant": "Géant", "aziza": "Aziza"}   # Aziza : prix vus sur Glovo (28/11/2026)
+NOMS = {"carrefour": "Carrefour", "geant": "Géant", "aziza": "Aziza", "monoprix": "Monoprix"}   # Aziza : prix vus sur Glovo (28/11/2026)
 # Enseignes RETIRÉES le 23/10/2026 (décision d'Ahmed : site autonome) : ne doivent plus jamais revenir
-RETIREES = {"otrity": "Otrity", "monoprix": "Monoprix"}
+RETIREES = {"otrity": "Otrity"}   # Monoprix revenu le 22/12/2026, lu par GitHub sur Glovo (l'ancien relevé à la main ne revient pas)
 
 
 # ------------------------------------------------------------------ sources simulées
@@ -58,7 +59,7 @@ class Bac:
         c.telecharger_image = lambda url: None
         self.jour = J0
         if avec_historique:
-            self.passe({s: ok(s) for s in ("carrefour", "geant", "aziza")}, avancer=False)
+            self.passe({s: ok(s) for s in ("carrefour", "geant", "aziza", "monoprix")}, avancer=False)
 
     def passe(self, comportements, avancer=True):
         """Un passage du robot (une nuit)."""
@@ -72,6 +73,7 @@ class Bac:
         c.carrefour = comportements.get("carrefour", ok("carrefour"))
         c.geant = comportements.get("geant", ok("geant"))
         c.aziza = comportements.get("aziza", ok("aziza"))   # jamais Glovo pour de vrai pendant les tests
+        c.monoprix = comportements.get("monoprix", ok("monoprix"))
         sortie = sys.stdout
         sys.stdout = sys.stderr = open(self.tmp / "journal.txt", "a", encoding="utf-8")
         try:
@@ -128,8 +130,8 @@ def scenario(titre, attendu, verifie):
     return deco
 
 
-@scenario("1. Tout fonctionne", "3 enseignes (Carrefour, Géant, Aziza via Glovo), aucun avertissement",
-          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant"] and m == "(aucun avertissement)")
+@scenario("1. Tout fonctionne", "4 enseignes (Carrefour, Géant, Aziza et Monoprix via Glovo), aucun avertissement",
+          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant", "Monoprix"] and m == "(aucun avertissement)")
 def _():
     b = Bac(); d = b.passe({}); return b, d, b.jour
 
@@ -193,21 +195,21 @@ def _():
           lambda e, d, m: "Carrefour" in e and "Géant" in e and m.startswith(("ℹ️", "⚠️")))
 def _():
     b = Bac()
-    for _ in range(2): d = b.passe({"carrefour": panne(), "geant": panne(), "aziza": panne()})
+    for _ in range(2): d = b.passe({"carrefour": panne(), "geant": panne(), "aziza": panne(), "monoprix": panne()})
     return b, d, b.jour
 
 @scenario("11. Toutes les sources en panne 3 nuits", "⚠️ « non mis à jour depuis le … »",
           lambda e, d, m: m.startswith("⚠️ prix non mis à jour"))
 def _():
     b = Bac()
-    for _ in range(3): d = b.passe({"carrefour": panne(), "geant": panne(), "aziza": panne()})
+    for _ in range(3): d = b.passe({"carrefour": panne(), "geant": panne(), "aziza": panne(), "monoprix": panne()})
     return b, d, b.jour
 
 @scenario("12. Toutes les sources en panne 10 nuits", "aucun prix + ⚠️ « indisponibles »",
           lambda e, d, m: e == [] and m.startswith("⚠️ prix momentanément"))
 def _():
     b = Bac()
-    for _ in range(10): d = b.passe({"carrefour": panne(), "geant": panne(), "aziza": panne()})
+    for _ in range(10): d = b.passe({"carrefour": panne(), "geant": panne(), "aziza": panne(), "monoprix": panne()})
     return b, d, b.jour
 
 @scenario("13. Robots arrêtés (GitHub en pause), visite 20 jours après", "⚠️ « non mis à jour depuis le … »",
@@ -229,30 +231,30 @@ def avec_retirees(base):
     return d
 
 def sans_retirees(d):
-    """Aucune trace d'Otrity ni de Monoprix : prix, « non disponible », magasins, statut, liste des enseignes, sources."""
+    """Aucune trace d'Otrity : prix, « non disponible », magasins, statut, liste des enseignes, sources."""
     texte = json.dumps({k: d[k] for k in ("brands", "stores", "sources", "statut_sources")}, ensure_ascii=False).lower()
-    return (set(d["statut_sources"]) <= set(NOMS) and d["stores"] == ["Carrefour", "Géant", "Aziza"]
+    return (set(d["statut_sources"]) <= set(NOMS) and d["stores"] == ["Carrefour", "Géant", "Aziza", "Monoprix"]
             and not any(n.lower() in texte or k in texte for k, n in RETIREES.items()))
 
 @scenario("14. Ancien relevé avec Otrity et Monoprix (avant le 23/10/2026)",
-          "après une nuit : seulement Carrefour et Géant, aucune trace des enseignes retirées (prix, statut, non disponible)",
-          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant"] and sans_retirees(d) and m == "(aucun avertissement)")
+          "après une nuit : enseignes suivies seulement, aucune trace des enseignes retirées (prix, statut, non disponible)",
+          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant", "Monoprix"] and sans_retirees(d) and m == "(aucun avertissement)")
 def _():
     b = Bac()
     c.OUT_JSON.write_text(json.dumps(avec_retirees(json.loads(c.OUT_JSON.read_text(encoding="utf-8")))), encoding="utf-8")
     d = b.passe({}); return b, d, b.jour
 
 @scenario("14b. Même ancien relevé, Carrefour en panne (reprise des anciens prix)",
-          "la reprise ne ramène JAMAIS Otrity ni Monoprix",
-          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant"] and sans_retirees(d))
+          "la reprise ne ramène JAMAIS Otrity",
+          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant", "Monoprix"] and sans_retirees(d))
 def _():
     b = Bac()
     c.OUT_JSON.write_text(json.dumps(avec_retirees(json.loads(c.OUT_JSON.read_text(encoding="utf-8")))), encoding="utf-8")
     d = b.passe({"carrefour": panne()}); return b, d, b.jour
 
-@scenario("14c. Vieux fichiers data/otrity.json et data/monoprix.json restés sur le disque",
-          "ignorés : le robot ne lit plus que Carrefour, Géant et Aziza (Glovo)",
-          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant"] and sans_retirees(d))
+@scenario("14c. Vieux fichier data/otrity.json resté sur le disque",
+          "ignorés : le robot ne lit que Carrefour, Géant, Aziza et Monoprix (Glovo)",
+          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant", "Monoprix"] and sans_retirees(d))
 def _():
     b = Bac()
     offre = {"marque": "AQUALINE", "nom": "Eau minérale AQUALINE 1.5L", "volume_l": 1.5, "nb_unites": 1,
@@ -275,13 +277,13 @@ def _():
 
 # ---- Aziza, prix vus sur Glovo au magasin de Gabès (28/11/2026)
 @scenario("17. Glovo (Aziza) en panne 1 nuit", "prix Aziza de la veille gardés, Carrefour et Géant du jour, aucun avertissement",
-          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant"] and m == "(aucun avertissement)"
+          lambda e, d, m: e == ["Aziza", "Carrefour", "Géant", "Monoprix"] and m == "(aucun avertissement)"
           and d["statut_sources"]["aziza"]["dernier_ok"] == "2026-10-01")
 def _():
     b = Bac(); d = b.passe({"aziza": panne("curl: (22) HTTP 503")}); return b, d, b.jour
 
 @scenario("17b. Glovo (Aziza) en panne 8 nuits", "prix Aziza RETIRÉS, Carrefour et Géant restent",
-          lambda e, d, m: e == ["Carrefour", "Géant"])
+          lambda e, d, m: e == ["Carrefour", "Géant", "Monoprix"])
 def _():
     b = Bac()
     for _ in range(8): d = b.passe({"aziza": panne()})
@@ -297,6 +299,20 @@ def _():
           lambda e, d, m: all("Aziza" not in (p.get("non_dispo") or []) for b in d["brands"] for p in b["products"]))
 def _():
     b = Bac(); d = b.passe({}); return b, d, b.jour
+
+@scenario("18. Monoprix en panne 1 nuit, relevé la veille au magasin de Tunis", "anciens prix gardés AVEC leur mention (Tunis), pas Sfax",
+          lambda e, d, m: "Monoprix" in e and d["via"]["Monoprix"]["lieu"] == "Tunis" and any("magasin de Tunis" in s["name"] for s in d["sources"]))
+def _():
+    b = Bac()
+    x = json.loads(c.OUT_JSON.read_text(encoding="utf-8")); x["via"]["Monoprix"]["lieu"] = "Tunis"
+    c.OUT_JSON.write_text(json.dumps(x), encoding="utf-8")
+    d = b.passe({"monoprix": panne()}); return b, d, b.jour
+
+@scenario("18b. Monoprix en panne 8 nuits", "prix Monoprix RETIRÉS, les autres restent", lambda e, d, m: e == ["Aziza", "Carrefour", "Géant"])
+def _():
+    b = Bac()
+    for _ in range(8): d = b.passe({"monoprix": panne()})
+    return b, d, b.jour
 
 # lecture d'une page Glovo inventée : produit en rupture écarté, prix promo retenu, page sans produit = panne
 _FAUSSE = ('x"type":"PRODUCT_TILE","data":{"name":"Eau De Source 1,5l Tiba","price":0.69,"imageUrl":"https://i/t.jpg","promotions":[],'
@@ -365,7 +381,7 @@ _code = "\n".join(l for l in _src.splitlines() if not l.lstrip().startswith("#")
 _code = _code.split('"""', 2)[-1]   # sans le texte d'explication du haut du fichier
 _lit = [k for k in RETIREES if f"def {k}(" in _code or f"{k}.json" in _code or f'"{k}"' in _code]
 resultats.append((not _lit and set(c.ENSEIGNES) == set(NOMS) and set(c.MINIMUM_OFFRES) <= set(NOMS),
-                  "Le robot ne lit plus Otrity ni Monoprix (retirés le 23/10/2026)",
+                  "Le robot ne lit plus Otrity (retiré le 23/10/2026)",
                   "aucune fonction, aucun fichier, aucune clé d'enseigne retirée dans collect_prices.py", str(_lit or "rien"), "—"))
 # Essai silencieux Glovo (05/12/2026, idée 7) : magasin SANS catalogue ce jour = noté à part, jamais une panne
 import essai_glovo as EG  # noqa: E402
@@ -404,6 +420,27 @@ resultats.append(([(o["marque"], o["prix"]) for o in _ferme] == [("TIBA", 0.69)]
                   "17f. Aziza fermé sur Glovo le matin : relevé du soir repris (rupture écartée), jamais s'il a plus d'un jour",
                   "Tiba 0,690 repris (veille) ; rien avec un relevé de 3 jours ; fichier écrit par essai_glovo et enregistré par son robot",
                   str([(o["marque"], o["prix"]) for o in _ferme]) + " / " + str(_vieux), "—"))
+# 22/12/2026 : Monoprix = Sfax en direct, sinon relevé du soir de Sfax (1 jour au plus), sinon Tunis ; « lieu » = magasin vraiment lu
+_tuile = lambda nom, prix: 'x"type":"PRODUCT_TILE","data":{"name":"%s","price":%s,"promotions":[],"isOutOfStock":"false"}' % (nom, prix)
+_page = lambda p: "".join(_tuile(n, p) for n in ("Eau minérale SAFIA 1.5L", "Eau minérale MARWA 1.5L", "Eau minérale MELLITI 1.5L")).encode()
+_vrai_soir, _vrai_via = c.MONOPRIX_SOIR, dict(c.VIA_GLOVO["Monoprix"])
+c.MONOPRIX_SOIR, c.RAW_DIR = Path(tempfile.mkdtemp()) / "soir.json", Path(tempfile.mkdtemp())
+def _mono(sfax, age_soir):
+    c.MONOPRIX_SOIR.write_text(json.dumps({"date": (c.date.today() - _dt.timedelta(days=age_soir)).isoformat(), "tuiles": [
+        {"nom": n, "prix": 0.65, "image": None, "rupture": False} for n in ("Eau SAFIA 1.5L", "Eau MARWA 1.5L", "Eau MELLITI 1.5L")]}), encoding="utf-8")
+    def get(url, **k):
+        if "/tunis/" in url: return _page(0.66)
+        if sfax is None: raise RuntimeError("curl: (22) HTTP 503")
+        return sfax
+    c.http_get = get
+    r = MONOPRIX_VRAI()
+    return len(r), r[0]["prix"], c.VIA_GLOVO["Monoprix"]["lieu"]
+_m = [_mono(_page(0.64), 1), _mono(b"<html></html>", 1), _mono(b"<html></html>", 3), _mono(None, 3)]
+c.http_get, c.MONOPRIX_SOIR, c.VIA_GLOVO["Monoprix"] = _get, _vrai_soir, _vrai_via
+resultats.append((_m == [(3, 0.64, "Sfax"), (3, 0.65, "Sfax"), (3, 0.66, "Tunis"), (3, 0.66, "Tunis")]
+                  and EG.SOIR.get("monoprix-sfax") == _vrai_soir.name and f"git add tools/essai/{_vrai_soir.name}" in _wf,
+                  "18c. Monoprix : Sfax en direct, sinon relevé du soir, sinon Tunis ; le magasin écrit est le magasin lu",
+                  "Sfax 0,640 / Sfax du soir 0,650 / Tunis 0,660 / Tunis 0,660 (Sfax injoignable)", str(_m), "—"))
 # 06/12/2026 (Ahmed) : tout message du canal Telegram part MUET (disable_notification), jamais de sonnerie chez les abonnés
 _envois = [f for f in ("price_drops.py", "image_semaine.py")]
 _muets = [f for f in _envois if "disable_notification" in (Path(__file__).parent / f).read_text(encoding="utf-8")]

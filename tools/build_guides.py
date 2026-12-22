@@ -6,7 +6,7 @@
                    d'après la composition officielle (data/composition.js)
   - prix-eau-<magasin>/ : prix de l'eau chez Carrefour et Géant (08/10/2026, plan Google :
                    « une page par recherche » — les gens tapent « prix eau carrefour »)
-  - prix-eau-monoprix/, prix-eau-otrity/ : enseignes RETIRÉES le 23/10/2026 (décision d'Ahmed : site autonome,
+  - prix-eau-otrity/ : enseigne RETIRÉE le 23/10/2026 (Monoprix est REVENU le 22/12/2026, via Glovo) (décision d'Ahmed : site autonome,
                    ces prix ne se lisaient pas depuis GitHub) -> courte page « n'est plus suivi » en noindex,
                    hors du plan du site et sans lien (pas de 404 pour Google) : page_retiree() / RETIRES
 """
@@ -30,11 +30,11 @@ def _esc(s):
 SOURCES_HTML = ('Prix indicatifs relevés sur les boutiques en ligne : '
                 '<a href="https://www.carrefour.tn" rel="noopener">Carrefour Tunisie</a> · '
                 '<a href="https://www.geantdrive.tn" rel="noopener">Géant Drive</a> · '
-                '<a href="https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs" rel="noopener">Glovo</a> (Aziza, magasin de Gabès). '
+                '<a href="https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs" rel="noopener">Glovo</a> (Aziza, magasin de Gabès ; Monoprix, magasin de Sfax ou de Tunis). '
                 'Les noms, marques et logos des enseignes appartiennent à leurs propriétaires.')
 
 # Version de la feuille de style (cache des téléphones) : la changer avec celle d'index.html
-CSS_V = "20261221a"
+CSS_V = "20261222a"
 
 # Logo (goutte en aplats dans un carré bleu, comme l'icône du téléphone) : même dessin que l'en-tête de l'accueil
 LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg-eau{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1797C4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg-eau{n})"/><path d="M256 84C256 84 142 236 142 318a114 114 0 0 0 228 0C370 236 256 84 256 84Z" fill="#fff"/><path d="M256 84C256 84 370 236 370 318a114 114 0 0 1-114 114Z" fill="#D5EEF7"/><path d="M150 336Q203 306 256 336T362 336Q356 410 256 432Q156 410 150 336Z" fill="#7FCBE6"/><path d="M256 336Q309 366 362 336Q356 410 256 432Z" fill="#5DB7D9"/></svg>')
@@ -103,20 +103,35 @@ def sources_html(lang="fr"):
     return ('أسعار تقريبية مقروءة من المتاجر الإلكترونية: '
             '<a href="https://www.carrefour.tn" rel="noopener">Carrefour</a> · '
             '<a href="https://www.geantdrive.tn" rel="noopener">Géant Drive</a> · '
-            '<a href="https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs" rel="noopener">Glovo</a> (<bdi>Aziza</bdi>، مغازة قابس). '
+            '<a href="https://glovoapp.com/fr/tn/gabes/stores/magasins-aziza-gbs" rel="noopener">Glovo</a> (<bdi>Aziza</bdi>، مغازة قابس؛ <bdi>Monoprix</bdi>، مغازة صفاقس أو تونس). '
             'أسماء المغازات وعلاماتها وشعاراتها ملك لأصحابها.')
 
 
 MAGASINS = {"Carrefour": ("prix-eau-carrefour", "كارفور"), "Géant": ("prix-eau-geant", "جيان"),
-            "Aziza": ("prix-eau-aziza", "عزيزة")}   # Aziza : prix vus sur Glovo, magasin de Gabès (28/11/2026)
+            "Aziza": ("prix-eau-aziza", "عزيزة"),   # Aziza : prix vus sur Glovo, magasin de Gabès (28/11/2026)
+            "Monoprix": ("prix-eau-monoprix", "مونوبري")}   # Monoprix : vu sur Glovo, magasin de Sfax, sinon Tunis (22/12/2026)
 # enseignes lues sur Glovo dans un seul magasin : phrase ajoutée à leur page (mêmes mots que app.js)
 VIA_GLOVO = {"Aziza": ("Les prix d'Aziza sont ceux de son magasin de <b>Gabès</b>, vus sur <b>Glovo</b> (application de livraison) : "
                        "un autre magasin Aziza peut afficher un autre prix.",
                        "أسعار <bdi>Aziza</bdi> هي أسعار مغازتها في <b>قابس</b>، كما تظهر على <b><bdi>Glovo</bdi></b> (تطبيق توصيل): "
-                       "قد تعرض مغازة <bdi>Aziza</bdi> أخرى ثمنًا آخر.")}
+                       "قد تعرض مغازة <bdi>Aziza</bdi> أخرى ثمنًا آخر."),
+             # {lieu} / {lieu_ar} = magasin vraiment lu ce jour (Sfax, sinon Tunis : « via » de data/eaux.json)
+             "Monoprix": ("Les prix de Monoprix sont ceux de son magasin de <b>{lieu}</b>, vus sur <b>Glovo</b> (application de livraison) : "
+                          "un autre magasin Monoprix peut afficher un autre prix.",
+                          "أسعار <bdi>Monoprix</bdi> هي أسعار مغازتها في <b>{lieu_ar}</b>، كما تظهر على <b><bdi>Glovo</bdi></b> (تطبيق توصيل): "
+                          "قد تعرض مغازة <bdi>Monoprix</bdi> أخرى ثمنًا آخر.")}
+LIEUX_AR = {"Gabès": "قابس", "Sfax": "صفاقس", "Tunis": "تونس"}
+
+
+def phrase_glovo(data, magasin, lang="fr"):
+    """Phrase « prix vus sur Glovo, magasin de … » de la page d'une enseigne ("" si elle est lue sur son propre site)."""
+    if magasin not in VIA_GLOVO:
+        return ""
+    lieu = ((data.get("via") or {}).get(magasin) or {}).get("lieu") or "Sfax"
+    return VIA_GLOVO[magasin][lang == "ar"].replace("{lieu}", lieu).replace("{lieu_ar}", LIEUX_AR.get(lieu, lieu))
 # Enseignes retirées du comparateur (23/10/2026, décision d'Ahmed : le site doit être autonome) : Otrity bloque GitHub
-# (Cloudflare, API wp-json comprise), Monoprix bloque même le PC. Leur ancienne page reste en ligne, courte et en noindex.
-RETIRES = {"Monoprix": ("prix-eau-monoprix", "مونوبري"), "Otrity": ("prix-eau-otrity", "أوتريتي")}
+# (Cloudflare, API wp-json comprise). Son ancienne page reste en ligne, courte et en noindex.
+RETIRES = {"Otrity": ("prix-eau-otrity", "أوتريتي")}
 
 
 def _liens_magasins(racine, lang="fr"):
@@ -256,7 +271,7 @@ def page_prix_stika(data, SITE, maj_fr, lang="fr"):
         corps = f"""
   <section>
     <p class="intro"><strong>اليوم ({maj_fr})، أرخص ستيكة ماء 1,5 لتر في تونس هي {_iso(_esc(g['name']))} بـ {D(pg * 6)}</strong>
-    (6 قوارير، في {_iso(_esc(', '.join(mg)))}). الأسعار أسفله تُقرأ كل يوم من المتاجر الإلكترونية للمغازات الكبرى (Carrefour وGéant) وعلى Glovo (Aziza)؛
+    (6 قوارير، في {_iso(_esc(', '.join(mg)))}). الأسعار أسفله تُقرأ كل يوم من المتاجر الإلكترونية للمغازات الكبرى (Carrefour وGéant) وعلى Glovo (Aziza وMonoprix)؛
     هي أسعار تقريبية وقد تتغيّر حسب المغازة.</p>
     {_partage(SITE, "prix-stika", f"💧 أرخص ستيكة ماء اليوم: {_iso(g['name'])} {_iso(D(pg * 6))}.", lang)}
   </section>
@@ -282,7 +297,7 @@ def page_prix_stika(data, SITE, maj_fr, lang="fr"):
   <section>
     <p class="intro"><strong>Aujourd'hui ({maj_fr}), la stika d'eau 1,5 L la moins chère en Tunisie est
     {_esc(g['name'])} à {D(pg * 6)}</strong> (6 bouteilles, chez {_esc(', '.join(mg))}).
-    Les prix ci-dessous sont relevés chaque jour sur les boutiques en ligne des grandes surfaces (Carrefour, Géant) et sur Glovo (Aziza) ;
+    Les prix ci-dessous sont relevés chaque jour sur les boutiques en ligne des grandes surfaces (Carrefour, Géant) et sur Glovo (Aziza, Monoprix) ;
     ils sont indicatifs et peuvent varier selon le magasin.</p>
     {_partage(SITE, "prix-stika", f"💧 Stika d'eau la moins chère aujourd'hui : {g['name']} {D(pg * 6)}.")}
   </section>
@@ -435,7 +450,7 @@ def page_magasin(data, magasin, SITE, maj_fr, lang="fr"):
         autres = " · ".join(f'<a href="../{c}/">{a}</a>' for m, (c, a) in MAGASINS.items() if m != magasin)
         corps = f"""
   <section>
-    <p class="intro">{accroche} {VIA_GLOVO[magasin][1] if magasin in VIA_GLOVO else ""} الأسعار هي سعر القارورة وسعر الستيكة (6 قوارير 1,5 لتر أو 12 قارورة 0,5 لتر).
+    <p class="intro">{accroche} {phrase_glovo(data, magasin, "ar")} الأسعار هي سعر القارورة وسعر الستيكة (6 قوارير 1,5 لتر أو 12 قارورة 0,5 لتر).
     هي أسعار تقريبية وقد تتغيّر حسب المغازة. عمود « في مكان آخر من » يعرض أفضل سعر في المغازات الأخرى المتابَعة.</p>
     {_partage(SITE, chemin, f"💧 سعر الماء في {nom_ar} اليوم: {court}.", lang)}
   </section>
@@ -452,7 +467,7 @@ def page_magasin(data, magasin, SITE, maj_fr, lang="fr"):
     autres = " · ".join(f'<a href="../{c}/">{m}</a>' for m, (c, _) in MAGASINS.items() if m != magasin)
     corps = f"""
   <section>
-    <p class="intro">{accroche} {VIA_GLOVO[magasin][0] if magasin in VIA_GLOVO else ""} Les prix sont ceux de la bouteille, et de la stika (6 bouteilles de 1,5 L ou 12 de 0,5 L).
+    <p class="intro">{accroche} {phrase_glovo(data, magasin)} Les prix sont ceux de la bouteille, et de la stika (6 bouteilles de 1,5 L ou 12 de 0,5 L).
     Ils sont indicatifs et peuvent varier selon le magasin. La colonne « Ailleurs dès » montre le meilleur prix des autres magasins suivis.</p>
     {_partage(SITE, chemin, f"💧 Prix de l'eau chez {magasin} aujourd'hui : {court}.")}
   </section>
@@ -484,7 +499,7 @@ def page_retiree(magasin, SITE):
     <p class="sub"><a href="../">Voir le comparateur des prix de l&#39;eau</a> · <a href="../prix-stika/">prix de la stika aujourd&#39;hui</a>.</p>
   </section>"""
     h = _gabarit(SITE, chemin, f"{magasin} n'est plus suivi — Prix des Eaux de Tunisie",
-                 f"{magasin} n'est plus suivi par le comparateur des prix de l'eau. Voir les prix chez Carrefour, Géant et Aziza.",
+                 f"{magasin} n'est plus suivi par le comparateur des prix de l'eau. Voir les prix chez Carrefour, Géant, Aziza et Monoprix.",
                  f"{magasin} n'est plus suivi", corps, noindex=True)
     return LG.BOUTON.sub("", h)          # pas de version arabe : pas de bouton de langue
 
@@ -511,8 +526,9 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
     القارورة والستيكة (6{N}قوارير، أو 12 للقوارير الصغيرة 0,5{N}لتر). مجاني ودون تسجيل، بالعربية وبالفرنسية. آخر قراءة للأسعار يوم {maj_fr}.</p>
   </section>
   {bloc("من أين تأتي الأسعار", [
-        f"من المتاجر الإلكترونية لـ<b>{_iso('Carrefour')}</b> و<b>{_iso('Géant')}</b>، وعلى <b>{_iso('Glovo')}</b> لـ<b>{_iso('Aziza')}</b>: روبوت يقرأ أسعارها آليًا كل ليلة ({liens_mag}).",
+        f"من المتاجر الإلكترونية لـ<b>{_iso('Carrefour')}</b> و<b>{_iso('Géant')}</b>، وعلى <b>{_iso('Glovo')}</b> لـ<b>{_iso('Aziza')}</b> و<b>{_iso('Monoprix')}</b>: روبوت يقرأ أسعارها آليًا كل ليلة ({liens_mag}).",
         f"<b>أسعار {_iso('Aziza')}</b> هي أسعار مغازتها في قابس كما تظهر على {_iso('Glovo')} (تطبيق توصيل)، ومكتوب تحتها « سعر على {_iso('Glovo')}، مغازة قابس ».",
+        f"<b>أسعار {_iso('Monoprix')}</b> تُقرأ أيضًا على {_iso('Glovo')}: مغازة صفاقس، أو مغازة تونس إذا كانت صفاقس مغلقة؛ والمغازة المقروءة مكتوبة تحت كل سعر.",
         "لا نحتفظ بالسعر إلا إذا كان المنتوج <b>متوفرًا</b>. في Carrefour، يقرأ الموقع كل مغازة ويكتب « في N مغازة من M » تحت السعر.",
         "المنتوج الذي لا تبيعه مغازة اليوم يُكتب أمامه « غير متوفر ».",
         "<b>مغازة Carrefour متاعي</b>: اختر مغازتك فوق الترتيب؛ تصبح أسعار Carrefour أسعار هذه المغازة بالذات، والماء غير الموجود في مخزونها يُكتب « غير متوفر ». يبقى اختيارك في هاتفك (لا يُرسل شيء).",
@@ -567,7 +583,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         f"ينشره {_iso('Clicvia')} (<a href=\"https://clicvia.com/ar/\" rel=\"noopener\">clicvia.com</a>)، الذي يجمع خدمات عملية مجانية لتونس. لتكتب لنا: استمارة « رأيك » في أسفل الصفحة الرئيسية."])}
   <section><p class="sub"><a href="../">العودة إلى مقارن أسعار الماء</a> · <a href="../prix-stika/">سعر الستيكة اليوم</a>.</p></section>"""
         return _gabarit(SITE, "a-propos", "كيف يعمل الموقع؟ — أسعار الماء في تونس، مقارن مجاني",
-                        "كيف يعمل موقع أسعار الماء في تونس: من أين تأتي الأسعار (Carrefour وGéant وAziza)، كيف تستعمل المقارن، معطياتك، "
+                        "كيف يعمل موقع أسعار الماء في تونس: من أين تأتي الأسعار (Carrefour وGéant وAziza وMonoprix)، كيف تستعمل المقارن، معطياتك، "
                         "تحديث كل يوم. مجاني.",
                         "كيف يعمل الموقع؟", corps, None, maj=maj_fr, lang="ar")
 
@@ -583,6 +599,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
   {bloc("D'où viennent les prix", [
         f"Des boutiques en ligne et des applications de livraison des magasins <b>{mags}</b> : un robot lit leurs prix automatiquement chaque nuit ({liens_mag}).",
         "<b>Prix d'Aziza vus sur Glovo</b> : ce sont ceux de son magasin de Gabès, lus sur l'application de livraison Glovo ; ils portent la mention « prix vu sur Glovo, magasin de Gabès ».",
+        "<b>Prix de Monoprix vus sur Glovo</b> aussi : magasin de Sfax, ou celui de Tunis si Sfax est fermé ; le magasin lu est écrit sous chaque prix.",
         "Un prix n'est gardé que si le produit est <b>en stock</b>. Chez Carrefour, le site lit chaque magasin et écrit « dans N magasins sur M » sous le prix.",
         "Un produit qu'une enseigne ne vend pas aujourd'hui est marqué « non disponible ».",
         "<b>Mon Carrefour</b> : choisissez votre magasin Carrefour au-dessus du classement ; les prix Carrefour deviennent ceux de CE magasin, et une eau qu'il n'a pas en stock est marquée « non disponible ». Votre choix reste dans votre téléphone (rien n'est envoyé).",
@@ -637,7 +654,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         "Publié par <b>Clicvia</b> (<a href=\"https://clicvia.com/\" rel=\"noopener\">clicvia.com</a>), qui réunit des services pratiques et gratuits pour la Tunisie. Pour nous écrire : le formulaire « Votre avis » en bas de l'accueil."])}
   <section><p class="sub"><a href="../">Retour au comparateur des prix de l&#39;eau</a> · <a href="../prix-stika/">prix de la stika aujourd&#39;hui</a>.</p></section>"""
     return _gabarit(SITE, "a-propos", "Comment fonctionne le site ? — Prix des Eaux de Tunisie, comparateur gratuit",
-                    "Comment fonctionne Prix des Eaux de Tunisie : d'où viennent les prix de l'eau (Carrefour, Géant, Aziza), "
+                    "Comment fonctionne Prix des Eaux de Tunisie : d'où viennent les prix de l'eau (Carrefour, Géant, Aziza, Monoprix), "
                     "comment utiliser le comparateur, vos données, mises à jour chaque jour. Gratuit.",
                     "Comment fonctionne le site ?", corps, None, maj=maj_fr)
 

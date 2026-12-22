@@ -2,7 +2,7 @@ name: Essai Glovo (silencieux)
 
 # Essai demandé par Ahmed le 22/11/2026 (« fais ») : lit chaque jour le rayon eaux de 6 magasins sur Glovo
 # (Monoprix Tunis, Sfax et Sousse, Carrefour Market Sousse, Aziza Gabès et Tunis) et l'enregistre dans tools/essai/glovo.json.
-# RIEN n'est affiché sur le site. Comparaison Carrefour (Glovo) / carrefour.tn pour vérifier que les prix Glovo sont justes.
+# Les relevés du soir d'Aziza Gabès et de Monoprix Sfax (affichés sur le site) servent de secours au robot des prix. Comparaison Carrefour (Glovo) / carrefour.tn pour vérifier que les prix Glovo sont justes.
 on:
   schedule:
     - cron: "17 9 * * *"   # 10h17 à Tunis, loin du relevé de nuit
@@ -33,6 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/essai/glovo.json
           if [ -f tools/essai/aziza-soir.json ]; then git add tools/essai/aziza-soir.json; fi
+          if [ -f tools/essai/monoprix-sfax-soir.json ]; then git add tools/essai/monoprix-sfax-soir.json; fi
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git commit -m "Essai Glovo ($(date -u +%Y-%m-%d))"
           for i in 1 2 3; do

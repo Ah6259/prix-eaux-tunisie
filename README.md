@@ -3,7 +3,7 @@
 Site web (et base d'une future app) qui compare les prix des marques d'eau minérale vendues
 en Tunisie (bouteille et **stika**), relevés automatiquement chaque nuit par GitHub chez **Carrefour** (magasin par
 magasin) et **Géant Drive**, complétés par les **prix signalés par les visiteurs**. Le site est **autonome** : rien sur le PC,
-rien à la main. (Aziza retiré le 30/09/2026 ; **Otrity et Monoprix retirés le 23/10/2026** : ils ne se lisaient pas depuis
+rien à la main. (Aziza retiré le 30/09/2026 ; **Monoprix de retour le 22/12/2026, via Glovo** ; **Otrity et Monoprix retirés le 23/10/2026** : ils ne se lisaient pas depuis
 GitHub, voir « Mettre à jour les prix ».)
 
 **Site public : https://prix-eau.clicvia.com/**
@@ -266,3 +266,5 @@ filtres, MAJ de nuit, historique, alertes Telegram, SEO, GoatCounter) pour d'aut
 - **28/11/2026 — Aziza ajoutée (prix vus sur Glovo, magasin de Gabès)** : 3e enseigne du comparateur, lue chaque nuit par le robot
   sur la page publique Glovo du magasin Aziza de Gabès (accord de Glovo obtenu par Ahmed). Mention « prix vu sur Glovo, magasin de Gabès »
   sous chaque prix, logo officiel, page « Prix de l'eau chez Aziza ». Monoprix reste en essai silencieux.
+- **22/12/2026 — Monoprix de retour (prix vus sur Glovo)** : 4e enseigne, lue chaque nuit par le robot sur la page publique Glovo du magasin
+  de Sfax (celui de Tunis en secours). Mention du magasin lu sous chaque prix, logo officiel, page « Prix de l'eau chez Monoprix » (FR + AR).
