@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -306,6 +306,12 @@
       "Carrefour": 0.65,
       "Géant": 0.65
      },
+     "magasins": {
+      "Carrefour": [
+       38,
+       39
+      ]
+     },
      "par_mag": {
       "Carrefour": {
        "Khzema": 0.65,
@@ -322,7 +328,6 @@
        "gabes": 0.65,
        "gabes_lcv": 0.65,
        "gammarth": 0.65,
-       "gazelle": 0.65,
        "hammamet": 0.66,
        "ksarsaid": 0.65,
        "ksarsaid_lcv": 0.65,
@@ -440,8 +445,7 @@
      "flavor": null,
      "img": "assets/img/cristaline_2l.jpg",
      "prices": {
-      "Carrefour": 0.4,
-      "Géant": 0.4
+      "Carrefour": 0.4
      },
      "magasins": {
       "Carrefour": [
@@ -465,7 +469,10 @@
        "sfax_lafrane": 0.4,
        "sfax_mall": 0.4
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     },
     {
      "liters": 1.5,
@@ -478,7 +485,7 @@
      },
      "magasins": {
       "Carrefour": [
-       17,
+       14,
        39
       ]
      },
@@ -493,14 +500,11 @@
        "hammamet": 0.61,
        "manar_city": 0.61,
        "manar_city_lcv": 0.61,
-       "marsa": 0.61,
-       "marsa_express": 0.61,
        "mof_lcv": 0.61,
        "mrezgua_lcv": 0.61,
        "sfax_express": 0.61,
        "sfax_lafrane": 0.61,
-       "sfax_mall": 0.61,
-       "tunis_livraison": 0.61
+       "sfax_mall": 0.61
       }
      },
      "non_dispo": [
@@ -790,14 +794,13 @@
      },
      "magasins": {
       "Carrefour": [
-       36,
+       35,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "aouina": 0.69,
-       "ariana": 0.69,
        "bizerte": 0.73,
        "bizerte_lcv": 0.73,
        "borj_cedria": 0.69,
@@ -817,6 +820,7 @@
        "mahdia_lcv": 0.69,
        "manar_city": 0.69,
        "manar_city_lcv": 0.69,
+       "manzah9": 0.69,
        "marsa": 0.69,
        "marsa_express": 0.69,
        "midoun_lcv": 0.69,
@@ -824,7 +828,6 @@
        "mos": 0.69,
        "mourouj": 0.69,
        "mrezgua_lcv": 0.69,
-       "sahloul": 0.69,
        "sfax_express": 0.69,
        "sfax_jadida": 0.69,
        "sfax_lafrane": 0.69,
@@ -917,14 +920,13 @@
      },
      "magasins": {
       "Carrefour": [
-       33,
+       32,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "aouina": 0.63,
-       "ariana": 0.62,
        "borj_cedria": 0.62,
        "boumhal": 0.63,
        "boumhal_lcv": 0.63,
@@ -1489,7 +1491,7 @@
      },
      "magasins": {
       "Carrefour": [
-       23,
+       22,
        39
       ]
      },
@@ -1500,7 +1502,6 @@
        "boumhal": 0.39,
        "boumhal_lcv": 0.39,
        "cun": 0.39,
-       "ennasr_1": 0.39,
        "gabes": 0.39,
        "gabes_lcv": 0.39,
        "ksarsaid": 0.39,
@@ -1666,14 +1667,13 @@
      },
      "magasins": {
       "Carrefour": [
-       11,
+       10,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "aouina": 0.76,
-       "ennasr_1": 0.76,
        "gazelle": 0.76,
        "mahdia": 0.76,
        "mahdia_lcv": 0.76,
@@ -1898,6 +1898,7 @@
      "img": "assets/img/produits/ffd03e3f94f9.webp",
      "prices": {
       "Carrefour": 0.67,
+      "Aziza": 0.67,
       "Géant": 0.69
      },
      "magasins": {
@@ -2257,11 +2258,10 @@
       "Carrefour": {
        "aouina": 0.68,
        "ariana": 0.68,
-       "borj_cedria": 0.68,
        "boumhal": 0.68,
        "boumhal_lcv": 0.68,
        "cun": 0.68,
-       "ennasr_1": 0.68,
+       "djerba": 0.68,
        "gabes": 0.68,
        "gabes_lcv": 0.68,
        "gammarth": 0.68,
@@ -2277,6 +2277,7 @@
        "manzah9": 0.68,
        "marsa": 0.68,
        "marsa_express": 0.68,
+       "midoun_lcv": 0.68,
        "mof_lcv": 0.68,
        "mos": 0.68,
        "mourouj": 0.68,
@@ -2338,17 +2339,17 @@
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-21",
+   "dernier_ok": "2026-12-22",
    "nb": 37,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-21",
-   "nb": 46
+   "dernier_ok": "2026-12-22",
+   "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-21",
-   "nb": 6
+   "dernier_ok": "2026-12-22",
+   "nb": 7
   }
  },
  "via": {
