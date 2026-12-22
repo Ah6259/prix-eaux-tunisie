@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-22",
+ "tuiles": [
+  {
+   "nom": "Eau de source DELICE 1.5L - 026",
+   "prix": 0.69,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/5bc04072-4c4b-4a48-83bd-9e1083168497.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau minérale MIRA 2L - 073",
+   "prix": 0.77,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/48d5cebd-b930-4f34-99e6-38fa0085e28c.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau minérale MARWA 1.5L - 722",
+   "prix": 0.64,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/c83e44cd-0799-419b-9709-80dbf83267da.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau de source naturelle MAY TUNISIA 2L - 061",
+   "prix": 0.9,
+   "image": "https://glovo.dhmedia.io/image/pim-glovo/67e1b38106f64ef25035c486.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau minérale MELLITI 1.5L - 302",
+   "prix": 0.61,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/668733ab-4ec0-442e-9341-86ae991bf5d0.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau de source DELICE 0.5L - 019",
+   "prix": 0.5,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/ec9e7eb4-e267-4f5b-abf2-a93d5092519e.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau de source MIRA 0.95L - 103",
+   "prix": 0.61,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/b34c92e9-7258-4ea3-822e-fdce0a637938.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau minérale SAFIA 0.5L - 500",
+   "prix": 0.43,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/d19071da-ff5f-49b6-aefe-8d20ebf1b518.jpg",
+   "rupture": false
+  }
+ ]
+}
