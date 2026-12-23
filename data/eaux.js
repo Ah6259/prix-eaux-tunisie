@@ -1,5 +1,5 @@
 window.EAUX_DATA = {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -1790,7 +1790,10 @@ window.EAUX_DATA = {
        "marsa_express": 5.35,
        "tunis_livraison": 5.35
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     }
    ]
   },
@@ -2348,20 +2351,20 @@ window.EAUX_DATA = {
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-22",
+   "dernier_ok": "2026-12-23",
    "nb": 37,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-22",
-   "nb": 45
+   "dernier_ok": "2026-12-23",
+   "nb": 44
   },
   "aziza": {
-   "dernier_ok": "2026-12-22",
+   "dernier_ok": "2026-12-23",
    "nb": 7
   },
   "monoprix": {
-   "dernier_ok": "2026-12-22",
+   "dernier_ok": "2026-12-23",
    "nb": 8
   }
  },
