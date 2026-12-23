@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "tuiles": [
   {
    "nom": "Eau de source DELICE 1.5L - 026",
@@ -32,12 +32,6 @@
    "rupture": false
   },
   {
-   "nom": "Eau de source DELICE 0.5L - 019",
-   "prix": 0.5,
-   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/ec9e7eb4-e267-4f5b-abf2-a93d5092519e.jpg",
-   "rupture": false
-  },
-  {
    "nom": "Eau de source MIRA 0.95L - 103",
    "prix": 0.61,
    "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/b34c92e9-7258-4ea3-822e-fdce0a637938.jpg",
@@ -47,6 +41,12 @@
    "nom": "Eau minérale SAFIA 0.5L - 500",
    "prix": 0.43,
    "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/d19071da-ff5f-49b6-aefe-8d20ebf1b518.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau minérale SAFIA 1.5L - 111",
+   "prix": 0.69,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/124184a4-3be3-4d3e-a626-0ddfc2748065.jpg",
    "rupture": false
   }
  ]
