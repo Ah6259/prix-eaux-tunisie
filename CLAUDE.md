@@ -827,7 +827,8 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
   panne = anciens prix gardés avec LEUR mention. Jamais « non disponible » (un seul magasin). Sousse non utilisé (3 eaux depuis le 16/12).
 - La décision du 23/10 (site autonome) est respectée : GitHub lit seul Glovo ; courses.monoprix.tn reste bloqué, jamais contourné. Otrity reste RETIRÉ.
 - Logo officiel (envoyé par Ahmed le 06/10, repris de l'historique git) `assets/logos/monoprix.png`, `mot: true`. Page `prix-eau-monoprix/` (+ ar/) dans
-  `MAGASINS` (plus dans `RETIRES`, plus de noindex, de retour dans le plan du site). Versions 20261222a (style.css, app.js, protection.js, CSS_V).
+  `MAGASINS` (plus dans `RETIRES`, plus de noindex, de retour dans le plan du site). Versions 20261224a (style.css, app.js, protection.js, CSS_V).
 - Tests : bloc Monoprix + FONCTIONS de test_site.mjs, scénarios 18 à 18c de test_pannes.py, test_disponibilite.py.
 - **PIÈGE** : `tools/build_history.py` a besoin de TOUT l'historique git : dans une session en ligne (copie partielle), faire `git fetch --unshallow` AVANT,
   sinon `data/historique.json` perd les anciens mois.
+- **24/12/2026 — cloche d'alerte (§ 19, Ahmed : « la cloche de l'alerte doit bouger, dans tous les sites »)** : la cloche secoue EN CONTINU (`cloche-secoue`, 2,6 s, sans fin ; immobile seulement avec « réduire les animations ») ; test qui bloque dans tools/test_site.mjs.

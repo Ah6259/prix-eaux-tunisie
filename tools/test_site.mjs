@@ -477,7 +477,7 @@ check("accueil : plus de badges ; « Gratuit, sans inscription » dans l'intro, 
 }
 
 // 16/10/2026 — règle commune d'Ahmed : toute cloche d'alerte VIBRE (secousses, immobile si « réduire les animations »)
-check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vibre\{[^}]*animation:cloche-secoue/.test(lire("style.css"))
+check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vibre\{[^}]*animation:cloche-secoue[^}]*infinite/.test(lire("style.css"))
   && /prefers-reduced-motion:reduce\)\{\.cloche-vibre\{animation:none/.test(lire("style.css")) && /class="cloche-vibre"[^>]*>🔔/.test(lire("index.html")));
 
 // ---- rapports du mois (18/10/2026, demande d'Ahmed ; règle commune § 25 : articles automatiques mais VRAIS) ----
