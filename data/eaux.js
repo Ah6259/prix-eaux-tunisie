@@ -1,5 +1,5 @@
 window.EAUX_DATA = {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -54,7 +54,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       8,
+       10,
        39
       ]
      },
@@ -64,6 +64,8 @@ window.EAUX_DATA = {
        "boumhal": 0.42,
        "boumhal_lcv": 0.42,
        "cun": 0.42,
+       "manar_city": 0.42,
+       "manar_city_lcv": 0.42,
        "manzah9": 0.42,
        "mos": 0.42,
        "sousse_express": 0.42,
@@ -125,7 +127,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       18,
+       20,
        39
       ]
      },
@@ -139,6 +141,8 @@ window.EAUX_DATA = {
        "hammamet": 0.82,
        "ksarsaid": 0.82,
        "ksarsaid_lcv": 0.82,
+       "manar_city": 0.82,
+       "manar_city_lcv": 0.82,
        "manzah9": 0.82,
        "marsa": 0.82,
        "marsa_express": 0.82,
@@ -257,7 +261,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       35,
+       36,
        39
       ]
      },
@@ -273,6 +277,7 @@ window.EAUX_DATA = {
        "ennasr_1": 0.47,
        "gabes": 0.47,
        "gabes_lcv": 0.47,
+       "gammarth": 0.47,
        "gazelle": 0.47,
        "hammamet": 0.47,
        "ksarsaid": 0.47,
@@ -489,7 +494,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       14,
+       13,
        39
       ]
      },
@@ -500,7 +505,6 @@ window.EAUX_DATA = {
        "bizerte_lcv": 0.61,
        "borj_cedria": 0.61,
        "gammarth": 0.61,
-       "gazelle": 0.61,
        "hammamet": 0.61,
        "manar_city": 0.61,
        "manar_city_lcv": 0.61,
@@ -691,8 +695,7 @@ window.EAUX_DATA = {
      "img": "assets/img/delice_delio_250ml_pomme.jpg",
      "prices": {
       "Carrefour": 0.48,
-      "Géant": 0.5,
-      "Monoprix": 0.5
+      "Géant": 0.5
      },
      "magasins": {
       "Carrefour": [
@@ -752,13 +755,14 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       24,
+       26,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "Khzema": 0.69,
+       "ariana": 0.69,
        "bizerte": 0.68,
        "bizerte_lcv": 0.68,
        "borj_cedria": 0.69,
@@ -776,6 +780,7 @@ window.EAUX_DATA = {
        "marsa_express": 0.69,
        "mof_lcv": 0.68,
        "mos": 0.69,
+       "sahloul": 0.69,
        "sfax_express": 0.68,
        "sfax_lafrane": 0.68,
        "sfax_mall": 0.68,
@@ -798,7 +803,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       34,
+       36,
        39
       ]
      },
@@ -815,6 +820,7 @@ window.EAUX_DATA = {
        "ennasr_1": 0.69,
        "gabes": 0.69,
        "gabes_lcv": 0.69,
+       "gammarth": 0.69,
        "gazelle": 0.69,
        "hammamet": 0.69,
        "ksarsaid": 0.69,
@@ -832,6 +838,7 @@ window.EAUX_DATA = {
        "mos": 0.69,
        "mourouj": 0.69,
        "mrezgua_lcv": 0.69,
+       "sahloul": 0.69,
        "sfax_express": 0.69,
        "sfax_lafrane": 0.69,
        "sfax_mall": 0.69,
@@ -922,7 +929,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       32,
+       28,
        39
       ]
      },
@@ -933,7 +940,6 @@ window.EAUX_DATA = {
        "boumhal": 0.63,
        "boumhal_lcv": 0.63,
        "cun": 0.63,
-       "ennasr_1": 0.62,
        "gabes": 0.64,
        "gabes_lcv": 0.64,
        "gammarth": 0.62,
@@ -947,8 +953,6 @@ window.EAUX_DATA = {
        "manar_city": 0.63,
        "manar_city_lcv": 0.63,
        "manzah9": 0.63,
-       "marsa": 0.64,
-       "marsa_express": 0.64,
        "mof_lcv": 0.66,
        "mos": 0.62,
        "mourouj": 0.63,
@@ -958,8 +962,7 @@ window.EAUX_DATA = {
        "sfax_lafrane": 0.66,
        "sfax_mall": 0.66,
        "sousse_express": 0.62,
-       "sousse_livraison": 0.62,
-       "tunis_livraison": 0.64
+       "sousse_livraison": 0.62
       }
      }
     }
@@ -1001,7 +1004,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       32,
+       33,
        39
       ]
      },
@@ -1014,14 +1017,14 @@ window.EAUX_DATA = {
        "boumhal_lcv": 0.83,
        "cun": 0.83,
        "djerba": 0.83,
-       "gabes": 0.83,
-       "gabes_lcv": 0.83,
        "gammarth": 0.83,
        "gazelle": 0.83,
        "hammamet": 0.83,
        "ksarsaid": 0.83,
        "ksarsaid_lcv": 0.83,
        "lac2": 0.83,
+       "mahdia": 0.83,
+       "mahdia_lcv": 0.83,
        "manar_city": 0.83,
        "manar_city_lcv": 0.83,
        "manzah9": 0.83,
@@ -1032,6 +1035,7 @@ window.EAUX_DATA = {
        "mos": 0.83,
        "mourouj": 0.83,
        "mrezgua_lcv": 0.83,
+       "sahloul": 0.83,
        "sfax_express": 0.83,
        "sfax_jadida": 0.83,
        "sfax_lafrane": 0.83,
@@ -1370,11 +1374,21 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/melliti_15l.jpg",
      "prices": {
+      "Carrefour": 0.4,
       "Géant": 0.4
      },
-     "non_dispo": [
-      "Carrefour"
-     ]
+     "magasins": {
+      "Carrefour": [
+       2,
+       39
+      ]
+     },
+     "par_mag": {
+      "Carrefour": {
+       "gabes": 0.4,
+       "gabes_lcv": 0.4
+      }
+     }
     },
     {
      "liters": 1.5,
@@ -1390,7 +1404,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       34,
+       32,
        39
       ]
      },
@@ -1406,8 +1420,6 @@ window.EAUX_DATA = {
        "cun": 0.61,
        "djerba": 0.61,
        "ennasr_1": 0.61,
-       "gabes": 0.61,
-       "gabes_lcv": 0.61,
        "gammarth": 0.61,
        "hammamet": 0.62,
        "ksarsaid": 0.61,
@@ -1554,7 +1566,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       33,
+       34,
        39
       ]
      },
@@ -1588,6 +1600,7 @@ window.EAUX_DATA = {
        "mos": 0.61,
        "mourouj": 0.61,
        "mrezgua_lcv": 0.61,
+       "sahloul": 0.61,
        "sfax_express": 0.61,
        "sfax_mall": 0.61,
        "sousse_express": 0.61,
@@ -1609,7 +1622,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       31,
+       30,
        39
       ]
      },
@@ -1620,8 +1633,6 @@ window.EAUX_DATA = {
        "bizerte": 0.74,
        "bizerte_lcv": 0.74,
        "borj_cedria": 0.76,
-       "boumhal": 0.76,
-       "boumhal_lcv": 0.76,
        "cun": 0.76,
        "ennasr_1": 0.76,
        "gabes": 0.76,
@@ -1641,6 +1652,7 @@ window.EAUX_DATA = {
        "mos": 0.76,
        "mourouj": 0.76,
        "mrezgua_lcv": 0.76,
+       "sahloul": 0.76,
        "sfax_express": 0.76,
        "sfax_mall": 0.76,
        "sousse_express": 0.76,
@@ -1674,7 +1686,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       10,
+       11,
        39
       ]
      },
@@ -1688,6 +1700,7 @@ window.EAUX_DATA = {
        "marsa": 0.76,
        "marsa_express": 0.76,
        "mourouj": 0.76,
+       "sahloul": 0.76,
        "sfax_jadida": 0.76,
        "tunis_livraison": 0.76
       }
@@ -1707,7 +1720,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       9,
+       10,
        39
       ]
      },
@@ -1720,6 +1733,7 @@ window.EAUX_DATA = {
        "marsa": 0.92,
        "marsa_express": 0.92,
        "mourouj": 0.92,
+       "sahloul": 0.92,
        "sfax_jadida": 0.92,
        "tunis_livraison": 0.92
       }
@@ -1754,18 +1768,15 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       6,
+       3,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
-       "marsa": 2.34,
-       "marsa_express": 2.34,
        "mof_lcv": 2.34,
        "sfax_express": 2.34,
-       "sfax_mall": 2.34,
-       "tunis_livraison": 2.34
+       "sfax_mall": 2.34
       }
      }
     },
@@ -1790,10 +1801,7 @@ window.EAUX_DATA = {
        "marsa_express": 5.35,
        "tunis_livraison": 5.35
       }
-     },
-     "non_dispo": [
-      "Géant"
-     ]
+     }
     }
    ]
   },
@@ -1985,29 +1993,33 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       24,
+       28,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "aouina": 0.68,
-       "ariana": 0.68,
        "borj_cedria": 0.68,
        "boumhal": 0.68,
        "boumhal_lcv": 0.68,
+       "cun": 0.68,
        "gazelle": 0.68,
        "hammamet": 0.68,
        "ksarsaid": 0.68,
        "ksarsaid_lcv": 0.68,
        "lac2": 0.68,
+       "mahdia": 0.68,
+       "mahdia_lcv": 0.68,
        "manar_city": 0.68,
        "manar_city_lcv": 0.68,
+       "manzah9": 0.68,
        "marsa": 0.68,
        "marsa_express": 0.68,
        "mof_lcv": 0.68,
        "mos": 0.68,
        "mrezgua_lcv": 0.68,
+       "sahloul": 0.68,
        "sfax_express": 0.68,
        "sfax_jadida": 0.68,
        "sfax_lafrane": 0.68,
@@ -2092,11 +2104,12 @@ window.EAUX_DATA = {
      "img": "assets/img/safia_15l.jpg",
      "prices": {
       "Carrefour": 0.69,
-      "Géant": 0.69
+      "Géant": 0.69,
+      "Monoprix": 0.69
      },
      "magasins": {
       "Carrefour": [
-       37,
+       35,
        39
       ]
      },
@@ -2122,8 +2135,6 @@ window.EAUX_DATA = {
        "lac2": 0.69,
        "mahdia": 0.69,
        "mahdia_lcv": 0.69,
-       "manar_city": 0.69,
-       "manar_city_lcv": 0.69,
        "manzah9": 0.69,
        "marsa": 0.69,
        "marsa_express": 0.69,
@@ -2351,20 +2362,20 @@ window.EAUX_DATA = {
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-23",
-   "nb": 37,
+   "dernier_ok": "2026-12-24",
+   "nb": 38,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-23",
-   "nb": 44
+   "dernier_ok": "2026-12-24",
+   "nb": 45
   },
   "aziza": {
-   "dernier_ok": "2026-12-23",
+   "dernier_ok": "2026-12-24",
    "nb": 7
   },
   "monoprix": {
-   "dernier_ok": "2026-12-23",
+   "dernier_ok": "2026-12-24",
    "nb": 8
   }
  },
