@@ -1,5 +1,5 @@
 window.EAUX_DATA = {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -127,7 +127,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       20,
+       19,
        39
       ]
      },
@@ -149,7 +149,6 @@ window.EAUX_DATA = {
        "mos": 0.82,
        "mourouj": 0.82,
        "mrezgua_lcv": 0.82,
-       "sahloul": 0.82,
        "sousse_express": 0.82,
        "sousse_livraison": 0.82,
        "tunis_livraison": 0.82
@@ -209,19 +208,6 @@ window.EAUX_DATA = {
     "plate"
    ],
    "products": [
-    {
-     "liters": 0.5,
-     "format": "500 ml",
-     "category": "plate",
-     "flavor": null,
-     "img": "assets/img/beya_15l.jpg",
-     "prices": {
-      "Géant": 0.42
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
-    },
     {
      "liters": 1.5,
      "format": "1.5 L",
@@ -518,19 +504,6 @@ window.EAUX_DATA = {
      "non_dispo": [
       "Géant"
      ]
-    },
-    {
-     "liters": 2.0,
-     "format": "2 L",
-     "category": "plate",
-     "flavor": null,
-     "img": "assets/img/cristaline_2l.jpg",
-     "prices": {
-      "Géant": 0.81
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
     }
    ]
   },
@@ -649,6 +622,19 @@ window.EAUX_DATA = {
      "non_dispo": [
       "Carrefour"
      ]
+    },
+    {
+     "liters": 2.0,
+     "format": "2 L",
+     "category": "plate",
+     "flavor": null,
+     "img": "assets/img/dima_15l.jpg",
+     "prices": {
+      "Géant": 0.95
+     },
+     "non_dispo": [
+      "Carrefour"
+     ]
     }
    ]
   },
@@ -755,7 +741,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       26,
+       28,
        39
       ]
      },
@@ -766,6 +752,8 @@ window.EAUX_DATA = {
        "bizerte": 0.68,
        "bizerte_lcv": 0.68,
        "borj_cedria": 0.69,
+       "boumhal": 0.69,
+       "boumhal_lcv": 0.69,
        "gabes": 0.68,
        "gabes_lcv": 0.68,
        "gammarth": 0.69,
@@ -869,8 +857,7 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/fourat_2l.jpg",
      "prices": {
-      "Carrefour": 0.88,
-      "Géant": 0.88
+      "Carrefour": 0.88
      },
      "magasins": {
       "Carrefour": [
@@ -887,7 +874,10 @@ window.EAUX_DATA = {
        "gammarth": 0.88,
        "sfax_lafrane": 0.88
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     }
    ]
   },
@@ -900,23 +890,9 @@ window.EAUX_DATA = {
    "note": "La plus ancienne eau gazeuse naturelle de Tunisie (source exploitée dès 1900).",
    "img": "assets/img/garci_1l.jpg",
    "types": [
-    "gazeuse",
     "plate"
    ],
    "products": [
-    {
-     "liters": 0.5,
-     "format": "500 ml",
-     "category": "gazeuse",
-     "flavor": null,
-     "img": "assets/img/garci_1l.jpg",
-     "prices": {
-      "Géant": 0.46
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
-    },
     {
      "liters": 1.0,
      "format": "1 L",
@@ -924,26 +900,23 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/garci_1l.jpg",
      "prices": {
-      "Carrefour": 0.62,
-      "Géant": 0.69
+      "Carrefour": 0.62
      },
      "magasins": {
       "Carrefour": [
-       28,
+       25,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "aouina": 0.63,
-       "borj_cedria": 0.62,
        "boumhal": 0.63,
        "boumhal_lcv": 0.63,
        "cun": 0.63,
        "gabes": 0.64,
        "gabes_lcv": 0.64,
        "gammarth": 0.62,
-       "gazelle": 0.63,
        "hammamet": 0.65,
        "ksarsaid": 0.62,
        "ksarsaid_lcv": 0.62,
@@ -952,7 +925,6 @@ window.EAUX_DATA = {
        "mahdia_lcv": 0.62,
        "manar_city": 0.63,
        "manar_city_lcv": 0.63,
-       "manzah9": 0.63,
        "mof_lcv": 0.66,
        "mos": 0.62,
        "mourouj": 0.63,
@@ -964,7 +936,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.62,
        "sousse_livraison": 0.62
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     }
    ]
   },
@@ -1004,7 +979,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       33,
+       31,
        39
       ]
      },
@@ -1019,7 +994,6 @@ window.EAUX_DATA = {
        "djerba": 0.83,
        "gammarth": 0.83,
        "gazelle": 0.83,
-       "hammamet": 0.83,
        "ksarsaid": 0.83,
        "ksarsaid_lcv": 0.83,
        "lac2": 0.83,
@@ -1034,7 +1008,6 @@ window.EAUX_DATA = {
        "mof_lcv": 0.83,
        "mos": 0.83,
        "mourouj": 0.83,
-       "mrezgua_lcv": 0.83,
        "sahloul": 0.83,
        "sfax_express": 0.83,
        "sfax_jadida": 0.83,
@@ -1099,7 +1072,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       7,
+       10,
        39
       ]
      },
@@ -1108,10 +1081,13 @@ window.EAUX_DATA = {
        "djerba": 0.69,
        "gabes": 0.66,
        "gabes_lcv": 0.66,
+       "marsa": 0.63,
+       "marsa_express": 0.63,
        "midoun_lcv": 0.69,
        "mos": 0.62,
        "sousse_express": 0.62,
-       "sousse_livraison": 0.62
+       "sousse_livraison": 0.62,
+       "tunis_livraison": 0.63
       }
      }
     },
@@ -1135,8 +1111,7 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/jektiss_1l.jpg",
      "prices": {
-      "Carrefour": 0.59,
-      "Géant": 0.59
+      "Carrefour": 0.59
      },
      "magasins": {
       "Carrefour": [
@@ -1157,7 +1132,10 @@ window.EAUX_DATA = {
        "sousse_livraison": 0.59,
        "tunis_livraison": 0.59
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     }
    ]
   },
@@ -1174,19 +1152,6 @@ window.EAUX_DATA = {
    ],
    "products": [
     {
-     "liters": 0.5,
-     "format": "500 ml",
-     "category": "plate",
-     "flavor": null,
-     "img": "assets/img/marwa_15l.jpg",
-     "prices": {
-      "Géant": 0.43
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
-    },
-    {
      "liters": 1.5,
      "format": "1.5 L",
      "category": "plate",
@@ -1199,7 +1164,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       36,
+       38,
        39
       ]
      },
@@ -1223,6 +1188,8 @@ window.EAUX_DATA = {
        "ksarsaid": 0.64,
        "ksarsaid_lcv": 0.64,
        "lac2": 0.64,
+       "mahdia": 0.64,
+       "mahdia_lcv": 0.64,
        "manar_city": 0.64,
        "manar_city_lcv": 0.64,
        "manzah9": 0.64,
@@ -1314,19 +1281,6 @@ window.EAUX_DATA = {
    ],
    "products": [
     {
-     "liters": 0.5,
-     "format": "500 ml",
-     "category": "plate",
-     "flavor": null,
-     "img": "assets/img/melina_x.jpg",
-     "prices": {
-      "Géant": 0.4
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
-    },
-    {
      "liters": 1.5,
      "format": "1.5 L",
      "category": "plate",
@@ -1374,8 +1328,7 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/melliti_15l.jpg",
      "prices": {
-      "Carrefour": 0.4,
-      "Géant": 0.4
+      "Carrefour": 0.4
      },
      "magasins": {
       "Carrefour": [
@@ -1388,7 +1341,10 @@ window.EAUX_DATA = {
        "gabes": 0.4,
        "gabes_lcv": 0.4
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     },
     {
      "liters": 1.5,
@@ -1398,7 +1354,6 @@ window.EAUX_DATA = {
      "img": "assets/img/melliti_15l.jpg",
      "prices": {
       "Carrefour": 0.61,
-      "Géant": 0.61,
       "Monoprix": 0.61,
       "Aziza": 0.68
      },
@@ -1443,7 +1398,10 @@ window.EAUX_DATA = {
        "sousse_livraison": 0.61,
        "tunis_livraison": 0.61
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     }
    ]
   },
@@ -1812,7 +1770,7 @@ window.EAUX_DATA = {
    "source": "Henchir Kefia (Zaghouan)",
    "depuis": 2017,
    "note": null,
-   "img": "assets/img/pristine_15l.jpg",
+   "img": "assets/img/pristine_980ml.jpg",
    "types": [
     "plate"
    ],
@@ -1825,32 +1783,6 @@ window.EAUX_DATA = {
      "img": "assets/img/pristine_980ml.jpg",
      "prices": {
       "Géant": 0.68
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
-    },
-    {
-     "liters": 1.5,
-     "format": "1.5 L",
-     "category": "plate",
-     "flavor": null,
-     "img": "assets/img/pristine_15l.jpg",
-     "prices": {
-      "Géant": 0.67
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
-    },
-    {
-     "liters": 2.0,
-     "format": "2 L",
-     "category": "plate",
-     "flavor": null,
-     "img": "assets/img/pristine_2l.jpg",
-     "prices": {
-      "Géant": 0.8
      },
      "non_dispo": [
       "Carrefour"
@@ -1988,18 +1920,16 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/sabrine_15l.jpg",
      "prices": {
-      "Carrefour": 0.68,
-      "Géant": 0.68
+      "Carrefour": 0.68
      },
      "magasins": {
       "Carrefour": [
-       28,
+       27,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
-       "aouina": 0.68,
        "borj_cedria": 0.68,
        "boumhal": 0.68,
        "boumhal_lcv": 0.68,
@@ -2028,7 +1958,10 @@ window.EAUX_DATA = {
        "sousse_livraison": 0.68,
        "tunis_livraison": 0.68
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     }
    ]
   },
@@ -2109,7 +2042,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       35,
+       37,
        39
       ]
      },
@@ -2135,6 +2068,8 @@ window.EAUX_DATA = {
        "lac2": 0.69,
        "mahdia": 0.69,
        "mahdia_lcv": 0.69,
+       "manar_city": 0.69,
+       "manar_city_lcv": 0.69,
        "manzah9": 0.69,
        "marsa": 0.69,
        "marsa_express": 0.69,
@@ -2227,13 +2162,12 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       25,
+       24,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
-       "aouina": 0.44,
        "borj_cedria": 0.44,
        "boumhal": 0.44,
        "boumhal_lcv": 0.44,
@@ -2273,7 +2207,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       34,
+       35,
        39
       ]
      },
@@ -2285,6 +2219,7 @@ window.EAUX_DATA = {
        "boumhal_lcv": 0.68,
        "cun": 0.68,
        "djerba": 0.68,
+       "ennasr_1": 0.68,
        "gabes": 0.68,
        "gabes_lcv": 0.68,
        "gammarth": 0.68,
@@ -2362,20 +2297,20 @@ window.EAUX_DATA = {
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-24",
+   "dernier_ok": "2026-12-25",
    "nb": 38,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-24",
-   "nb": 45
+   "dernier_ok": "2026-12-25",
+   "nb": 33
   },
   "aziza": {
-   "dernier_ok": "2026-12-24",
+   "dernier_ok": "2026-12-25",
    "nb": 7
   },
   "monoprix": {
-   "dernier_ok": "2026-12-24",
+   "dernier_ok": "2026-12-25",
    "nb": 8
   }
  },
