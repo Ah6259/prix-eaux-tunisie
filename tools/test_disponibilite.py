@@ -107,6 +107,37 @@ g = c.geant()
 verifie("Géant : produit en stock (quantité 1557) gardé", any(o["marque"] == "AQUALINE" for o in g), g)
 verifie("Géant : produit à quantité 0 écarté", not any(o["marque"] == "SAFIA" for o in g), g)
 
+# 25/12/2026 (idée 61) : 2 magasins Géant lus (Tunis City principal, Bourgo Mall à Djerba)
+PAGES_GEANT = {"tunis-city": article("AQUALINE", "1.5L", "0,630", 50) + article("SAFIA", "1.5L", "0,690", 9),
+               "bourgo-mall": article("AQUALINE", "1.5L", "0,600", 20) + article("MELLITI", "1.5L", "0,610", 5) + article("SAFIA", "1.5L", "0,690", 0)}
+
+
+def faux_geant(url, *a, **k):
+    page = PAGES_GEANT[url.split("/")[3]]
+    if page is None:
+        raise RuntimeError("curl 28 délai dépassé")
+    return page.encode("utf-8")
+
+
+c.http_get = faux_geant
+g = {o["marque"]: o for o in c.geant()}
+verifie("Géant : 2 magasins lus ; eau vendue à Djerba seulement -> gardée, [1, 2] ; en rupture à Djerba -> [1, 2] ; prix différents -> celui de Tunis City + les deux gardés",
+        g["MELLITI"]["prix"] == 0.61 and g["MELLITI"]["magasins"] == [1, 2] and g["SAFIA"]["magasins"] == [1, 2] and len(g) == 3
+        and g["AQUALINE"]["prix"] == 0.63 and g["AQUALINE"]["magasins"] == [2, 2]
+        and g["AQUALINE"]["par_mag"] == {"tunis-city": 0.63, "bourgo-mall": 0.6}, g)
+for cas in (None, ""):
+    PAGES_GEANT["bourgo-mall"] = cas
+    g = {o["marque"]: o for o in c.geant()}
+    verifie(f"Géant : Djerba {'injoignable' if cas is None else 'sans rayon'} -> Tunis City seul, sans mention « sur 2 »",
+            set(g) == {"AQUALINE", "SAFIA"} and all(o["magasins"] == [1, 1] for o in g.values()), g)
+PAGES_GEANT.update({"tunis-city": None, "bourgo-mall": article("MELLITI", "1.5L", "0,610", 5)})
+try:
+    c.geant()
+    panne_ok = False
+except RuntimeError:
+    panne_ok = True
+verifie("Géant : Tunis City (principal) injoignable -> source en panne (anciens prix gardés), jamais Djerba seul", panne_ok)
+
 
 # ------------------------------------------------------------------ 3. « non disponible » dans les données du site
 def offre(ens, marque, vol, prix, **k):

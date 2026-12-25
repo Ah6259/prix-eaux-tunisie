@@ -832,3 +832,14 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
 - **PIÈGE** : `tools/build_history.py` a besoin de TOUT l'historique git : dans une session en ligne (copie partielle), faire `git fetch --unshallow` AVANT,
   sinon `data/historique.json` perd les anciens mois.
 - **24/12/2026 — cloche d'alerte (§ 19, Ahmed : « la cloche de l'alerte doit bouger, dans tous les sites »)** : la cloche secoue EN CONTINU (`cloche-secoue`, 2,6 s, sans fin ; immobile seulement avec « réduire les animations ») ; test qui bloque dans tools/test_site.mjs.
+
+## 25/12/2026 — 2 magasins Géant + écart de prix « selon le magasin » (idées 61 et 62, « fais les deux » d'Ahmed)
+- **Géant** : `GEANT_MAGASINS` de collect_prices.py = Tunis City (PRINCIPAL : illisible = Géant en panne, comme avant) + Bourgo Mall (Djerba ;
+  illisible ou vide = ignoré ce jour-là). Prix = celui de Tunis City, sinon celui de Djerba ; `magasins` [N, 2] -> « dans 1 magasin sur 2 » ;
+  `par_mag` = prix de chaque magasin. Ajouter un magasin = son code dans `GEANT_MAGASINS` (Azur City lisible ; Géant Sfax : rayon vide le 25/12)
+  + la phrase de la page a-propos.
+- **Écart de prix** : « de 0,630 à 0,670 DT selon le magasin » sous le prix quand il change dans la même enseigne (`par_mag`) : `fourchette()`
+  d'app.js (accueil, suit Stika / Bouteille, rien si « Mon Carrefour » est choisi) et `fourchette()` de build_guides.py (pages magasins et marques,
+  FR + AR) : MÊME calcul, à changer ensemble. Plus du double entre deux magasins = erreur probable, rien d'affiché.
+- Tests : test_disponibilite.py (2 magasins, Djerba en panne / vide, Tunis City en panne), test_site.mjs (écart affiché, FONCTIONS). Versions 20261225a
+  (index.html, CSS_V).

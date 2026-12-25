@@ -326,9 +326,48 @@ def carrefour():
 
 
 # ---------------------------------------------------------------- Géant
+# Magasins Géant Drive lus (idée 61, « fais » d'Ahmed, 25/12/2026) : le 1er est le magasin PRINCIPAL (Géant en panne s'il est illisible) ;
+# les suivants complètent (à Djerba, 4 eaux absentes de Tunis City le 25/12). Un magasin complémentaire illisible ou vide = ignoré ce jour-là.
+GEANT_MAGASINS = ("tunis-city", "bourgo-mall")
+
+
 def geant():
-    h = http_get("https://www.geantdrive.tn/tunis-city/11-eaux?resultsPerPage=100").decode("utf-8", errors="replace")
-    (RAW_DIR / "geant.html").write_text(h, encoding="utf-8", newline="\n")
+    """Eaux en stock dans les magasins Géant lus. Prix = celui du magasin principal, sinon celui du magasin qui l'a ;
+    « magasins » = [N, M] (« dans N magasins sur M » sous le prix), « par_mag » = prix de chaque magasin."""
+    lus = {}
+    for i, code in enumerate(GEANT_MAGASINS):
+        if i:
+            time.sleep(1)  # règle commune : 1 s entre deux pages d'un même site
+        try:
+            offres = geant_magasin(code)
+            if not offres:
+                raise RuntimeError("aucune eau en stock")
+            lus[code] = offres
+        except Exception as e:
+            if i == 0:
+                raise
+            print(f"! Géant {code} en échec, ignoré ce jour : {e}", file=sys.stderr)
+    out = {}
+    for code, offres in lus.items():
+        for o in offres:
+            # même eau = même marque, type, format (sans marque ou format reconnus : le nom, pour ne rien confondre)
+            cle = (o["marque"], o["type"], o["volume_l"], o["nb_unites"],
+                   None if o["marque"] and o["volume_l"] else (o["nom"], o["prix"]))
+            g = out.setdefault(cle, {**o, "par_mag": {}})
+            v = g["par_mag"].get(code)
+            g["par_mag"][code] = o["prix"] if v is None else min(v, o["prix"])
+            if not g.get("image_src"):
+                g["image_src"] = o["image_src"]
+    for g in out.values():
+        g["prix"] = next(iter(g["par_mag"].values()))  # magasins dans l'ordre de GEANT_MAGASINS : le principal d'abord
+        g["magasins"] = [len(g["par_mag"]), len(lus)]
+    return list(out.values())
+
+
+def geant_magasin(code):
+    """Eaux en stock d'UN magasin Géant Drive (page du rayon « Eaux »)."""
+    h = http_get(f"https://www.geantdrive.tn/{code}/11-eaux?resultsPerPage=100").decode("utf-8", errors="replace")
+    (RAW_DIR / f"geant-{code}.html").write_text(h, encoding="utf-8", newline="\n")
     out = []
     for bloc in h.split('<article class="product-miniature')[1:]:
         g = lambda pat: (re.search(pat, bloc, re.S) or [None, None])[1]
@@ -648,7 +687,7 @@ def main():
             "img": img,
             "prices": {ENSEIGNES[e]: round(v, 4) for e, v in sorted(p["offres"].items(), key=lambda x: x[1])},
         }
-        # vendu dans une partie des magasins seulement (Carrefour) : [nombre de magasins, magasins lus]
+        # vendu dans une partie des magasins seulement (Carrefour, Géant) : [nombre de magasins, magasins lus]
         partiel = {ENSEIGNES[e]: m for e, m in p["magasins"].items() if e in p["offres"] and m[0] < m[1]}
         if partiel:
             prod["magasins"] = partiel

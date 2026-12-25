@@ -654,6 +654,8 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
     ["fiches des marques (prix par magasin, flèche ↓)", /id="grid"/.test(acc), /marque par marque[\s\S]{0,200}flèche/],
     ["composition de l'eau", /Composition/.test(js), /Composition/],
     ["« dans N magasins sur M » (Carrefour)", /offer-mag/.test(js), /dans N magasins sur M/],
+    ["écart de prix « selon le magasin »", /offer-ecart/.test(js), /de 0,630 à 0,670 DT selon le magasin/],
+    ["2 magasins Géant lus", /"bourgo-mall"/.test(lire("tools/collect_prices.py")), /Tunis City et Bourgo Mall \(Djerba\)/],
     ["« non disponible »", /non disponible/.test(js), /non disponible/],
     ["prix de Monoprix vus sur Glovo (Sfax, sinon Tunis)", /monoprix: "Monoprix"/.test(js), /Prix de Monoprix vus sur Glovo[\s\S]{0,60}magasin de Sfax/],
     ["prix d'Aziza vus sur Glovo (magasin de Gabès)", /viaTxt/.test(js), /Prix d.Aziza vus sur Glovo[\s\S]{0,120}magasin de Gabès/],
@@ -720,6 +722,21 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
     !!sel && !wa.document.getElementById("mon-carrefour-ligne").hidden && sel.options.length === 3 && sel.value === "mag_a"
     && prod(wa).prices.Carrefour === 0.777 && prod(wb).prices.Carrefour === undefined && (prod(wb).non_dispo || []).includes("Carrefour")
     && prod(w0).prices.Carrefour === cible.p.prices.Carrefour && prod(wx).prices.Carrefour === cible.p.prices.Carrefour);
+  // écart de prix entre magasins (idée 62, 25/12/2026) : écrit seulement s'il existe, jamais quand le visiteur a choisi son magasin
+  const eau15 = eaux.brands.flatMap(b => b.products).find(p => p.prices && p.prices.Carrefour != null && p.liters === 1.5 && p.category === "plate");
+  const ecarts = (choix, haut) => {                 // textes affichés dans la page (mode stika au départ : × 6)
+    eaux.brands.forEach(b => b.products.forEach(p => { if (p.prices.Carrefour != null) p.par_mag = { Carrefour: { mag_a: p.prices.Carrefour, mag_b: p.prices.Carrefour } }; }));
+    eau15.prices.Carrefour = haut; eau15.par_mag = { Carrefour: { mag_a: 0.63, mag_b: haut } };
+    return [...ouvrir(choix).document.querySelectorAll(".offer-ecart")].map(x => x.textContent.replace(/\s/g, " "));
+  };
+  const e0 = ecarts("", 0.67), eEgal = ecarts("", 0.63), eChoix = ecarts("mag_a", 0.67), eFaux = ecarts("", 6.3);
+  check(`écart de prix entre magasins : « de 3,780 à 4,020 DT selon le magasin » (stika) ; rien si prix égaux, magasin choisi ou prix aberrant (« ${e0.join(" | ")} »)`,
+    e0.length === 1 && e0[0] === "de 3,780 à 4,020 DT selon le magasin" && !eEgal.length && !eChoix.length && !eFaux.length);
+  const attendu = window.EAUX_DATA.brands.flatMap(b => b.products.filter(p => { const v = Object.values((p.par_mag || {}).Carrefour || {});
+    return p.prices.Carrefour != null && v.length > 1 && Math.max(...v) - Math.min(...v) >= 0.001 && Math.max(...v) <= 2 * Math.min(...v); }).map(p => b.id));
+  const nbPage = (lire("prix-eau-carrefour/index.html").match(/selon le magasin<\/small>/g) || []).length;
+  check(`écart de prix entre magasins : même nombre d'eaux sur la page Carrefour que dans les données (${nbPage} / ${attendu.length}), et sur les pages marques`,
+    nbPage === attendu.length && attendu.every(id => /selon le magasin\)<\/small>/.test(lire(`marque/${id}/index.html`))));
 }
 
 

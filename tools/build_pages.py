@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_guides import SOURCES_HTML, CSS_V, ICONE_WA, entete, bandeau, pied  # noqa: E402
+from build_guides import SOURCES_HTML, CSS_V, ICONE_WA, entete, bandeau, pied, fourchette  # noqa: E402
 import langues as LG  # noqa: E402  (une adresse par langue : pages françaises + ar/)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -135,8 +135,9 @@ def page_marque(b, lang="fr"):
         mag = p.get("magasins") or {}
         dans = (lambda s: f" <small>(في {mag[s][0]} مغازة من {mag[s][1]})</small>") if lang == "ar" else \
             (lambda s: f" <small>(dans {mag[s][0]} magasin{'s' if mag[s][0] > 1 else ''} sur {mag[s][1]})</small>")
+        ecart = lambda s: f" <small>({f})</small>" if (f := fourchette(p, s, lang)) else ""
         nom_s = (lambda s: f"<bdi>{esc(s)}</bdi>") if lang == "ar" else esc
-        offres = " · ".join(f"{nom_s(s)} {D(v)}" + (dans(s) if s in mag else "")
+        offres = " · ".join(f"{nom_s(s)} {D(v)}" + (dans(s) if s in mag else "") + ecart(s)
                             for s, v in sorted(p["prices"].items(), key=lambda x: x[1]))
         mini = min(p["prices"].values())
         # enseignes vérifiées ce jour qui ne vendent pas ce format (23/10/2026)

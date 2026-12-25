@@ -19,7 +19,7 @@ Dépôt GitHub : https://github.com/Ah6259/prix-eaux-tunisie
 > site installable (manifeste + service worker), Votre avis, GoatCounter, aperçu WhatsApp léger. Détails : CLAUDE.md.
 
 
-- 35 marques (26 avec prix), prix relevés chaque jour (Carrefour, Géant)
+- 35 marques (26 avec prix), prix relevés chaque jour (Carrefour, Géant : Tunis City et Djerba)
 - Carte « 💧 La moins chère aujourd'hui » (« Stika (6 × 1,5 L) – Géant ») + petit bouton « Partager »
   (WhatsApp) sous le prix, top 5, classement complet ; recherche
 - Menu fixe en haut : **3 boutons sur une ligne** qui ouvrent chacun un panneau — **Stika/Bouteille**

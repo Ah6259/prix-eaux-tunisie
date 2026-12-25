@@ -231,6 +231,22 @@ function renderCompare(){
   });
 }
 
+/* Prix différent d'un magasin à l'autre de la même enseigne (idée 62, « fais » d'Ahmed, 25/12/2026) : « de 0,630 à 0,670 DT selon le
+   magasin » sous le prix. Même calcul que fourchette() de tools/build_guides.py. Rien si le visiteur a choisi son Carrefour (son prix exact). */
+function fourchette(p, s){
+  if (s === "Carrefour" && MON_CARREFOUR) return null;
+  const v = Object.values((p.par_mag && p.par_mag[s]) || {});
+  if (v.length < 2) return null;
+  const bas = Math.min(...v), haut = Math.max(...v);
+  return haut - bas >= 0.001 && haut <= 2 * bas ? [bas, haut] : null;     // plus du double = erreur de saisie probable : rien d'affiché
+}
+const fourchetteTxt = (p, s) => {
+  const f = fourchette(p, s);
+  if (!f) return "";
+  const [bas, haut] = f.map(v => fmtDT(dispPrice(v, p.liters)));
+  return `<small class="offer-mag offer-ecart">${T(`de ${bas.replace(/ DT$/, "")} à ${haut} selon le magasin`, `من ${bas.replace(/ د\.ت$/, "")} إلى ${haut} حسب المغازة`)}</small>`;
+};
+
 /* cartes marques --------------------------------------------------------- */
 
 function prodRow(p, b){
@@ -240,8 +256,9 @@ function prodRow(p, b){
     .sort((a,z) => a[1] - z[1])
     .map(([s,v]) => `<span class="offer${multi && best.includes(s) ? " best" : ""}">
         <span class="store">${enseigne(s)}</span><span class="p">${fmtDT(dispPrice(v, p.liters))}</span></span>` +
-        // vendu dans une partie des magasins seulement (Carrefour : stock différent d'un magasin à l'autre)
+        // vendu dans une partie des magasins seulement (Carrefour, Géant : stock différent d'un magasin à l'autre)
         (p.magasins && p.magasins[s] ? `<small class="offer-mag">${T(`dans ${p.magasins[s][0]} magasin${p.magasins[s][0] > 1 ? "s" : ""} sur ${p.magasins[s][1]}`, `في ${p.magasins[s][0]} مغازة من ${p.magasins[s][1]}`)}</small>` : "") +
+        fourchetteTxt(p, s) +
         viaTxt(s))
     .join("") +
     // enseignes vérifiées aujourd'hui qui ne vendent pas ce format (collect_prices.py, 23/10/2026)

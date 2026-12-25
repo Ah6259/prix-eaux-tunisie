@@ -34,7 +34,7 @@ SOURCES_HTML = ('Prix indicatifs relevés sur les boutiques en ligne : '
                 'Les noms, marques et logos des enseignes appartiennent à leurs propriétaires.')
 
 # Version de la feuille de style (cache des téléphones) : la changer avec celle d'index.html
-CSS_V = "20261224a"
+CSS_V = "20261225a"
 
 # Logo (goutte en aplats dans un carré bleu, comme l'icône du téléphone) : même dessin que l'en-tête de l'accueil
 LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg-eau{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1797C4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg-eau{n})"/><path d="M256 84C256 84 142 236 142 318a114 114 0 0 0 228 0C370 236 256 84 256 84Z" fill="#fff"/><path d="M256 84C256 84 370 236 370 318a114 114 0 0 1-114 114Z" fill="#D5EEF7"/><path d="M150 336Q203 306 256 336T362 336Q356 410 256 432Q156 410 150 336Z" fill="#7FCBE6"/><path d="M256 336Q309 366 362 336Q356 410 256 432Z" fill="#5DB7D9"/></svg>')
@@ -390,14 +390,25 @@ def _fmt_l(litres, lang="fr"):
     return (f"{litres:g} L".replace(".", ",") if litres >= 1 else f"{litres * 1000:g} ml")
 
 
-def _mag(p, magasin, lang="fr"):
-    """Vendu dans une partie des magasins de l'enseigne seulement (Carrefour, 23/10/2026)."""
-    m = (p.get("magasins") or {}).get(magasin)
-    if not m:
+def fourchette(p, magasin, lang="fr"):
+    """« de 0,630 à 0,670 DT selon le magasin » si le prix change d'un magasin à l'autre de l'enseigne, sinon "" (idée 62, 25/12/2026).
+    Même calcul que fourchette() d'app.js ; plus du double = erreur de saisie probable : rien d'affiché."""
+    v = list(((p.get("par_mag") or {}).get(magasin) or {}).values())
+    if len(v) < 2 or max(v) - min(v) < 0.001 or max(v) > 2 * min(v):
         return ""
-    if lang == "ar":
-        return f"<br><small>في {m[0]} مغازة من {m[1]}</small>"
-    return f"<br><small>dans {m[0]} magasin{'s' if m[0] > 1 else ''} sur {m[1]}</small>"
+    bas, haut = f"{min(v):.3f}".replace(".", ","), _dt(max(v), lang)
+    return f"من {bas} إلى {haut} حسب المغازة" if lang == "ar" else f"de {bas} à {haut} selon le magasin"
+
+
+def _mag(p, magasin, lang="fr"):
+    """Vendu dans une partie des magasins de l'enseigne seulement (Carrefour 23/10/2026, Géant 25/12/2026) + écart de prix entre magasins."""
+    m = (p.get("magasins") or {}).get(magasin)
+    out = ""
+    if m:
+        out = (f"<br><small>في {m[0]} مغازة من {m[1]}</small>" if lang == "ar" else
+               f"<br><small>dans {m[0]} magasin{'s' if m[0] > 1 else ''} sur {m[1]}</small>")
+    f = fourchette(p, magasin, lang)
+    return out + (f"<br><small>{f}</small>" if f else "")
 
 
 def page_magasin(data, magasin, SITE, maj_fr, lang="fr"):
@@ -529,7 +540,8 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         f"من المتاجر الإلكترونية لـ<b>{_iso('Carrefour')}</b> و<b>{_iso('Géant')}</b>، وعلى <b>{_iso('Glovo')}</b> لـ<b>{_iso('Aziza')}</b> و<b>{_iso('Monoprix')}</b>: روبوت يقرأ أسعارها آليًا كل ليلة ({liens_mag}).",
         f"<b>أسعار {_iso('Aziza')}</b> هي أسعار مغازتها في قابس كما تظهر على {_iso('Glovo')} (تطبيق توصيل)، ومكتوب تحتها « سعر على {_iso('Glovo')}، مغازة قابس ».",
         f"<b>أسعار {_iso('Monoprix')}</b> تُقرأ أيضًا على {_iso('Glovo')}: مغازة صفاقس، أو مغازة تونس إذا كانت صفاقس مغلقة؛ والمغازة المقروءة مكتوبة تحت كل سعر.",
-        "لا نحتفظ بالسعر إلا إذا كان المنتوج <b>متوفرًا</b>. في Carrefour، يقرأ الموقع كل مغازة ويكتب « في N مغازة من M » تحت السعر.",
+        f"لا نحتفظ بالسعر إلا إذا كان المنتوج <b>متوفرًا</b>. في Carrefour، يقرأ الموقع كل مغازة؛ وفي Géant، مغازتي {_iso('Tunis City')} و{_iso('Bourgo Mall')} (جربة). ويكتب « في N مغازة من M » تحت السعر إذا لم يكن الماء في كل المغازات.",
+        "إذا تغيّر السعر من مغازة إلى أخرى لنفس العلامة التجارية، يُكتب الفرق تحت السعر: « من 0,630 إلى 0,670 د.ت حسب المغازة » (مثال). السعر الكبير هو الأكثر انتشارًا في Carrefour، وسعر Tunis City في Géant.",
         "المنتوج الذي لا تبيعه مغازة اليوم يُكتب أمامه « غير متوفر ».",
         "<b>مغازة Carrefour متاعي</b>: اختر مغازتك فوق الترتيب؛ تصبح أسعار Carrefour أسعار هذه المغازة بالذات، والماء غير الموجود في مخزونها يُكتب « غير متوفر ». يبقى اختيارك في هاتفك (لا يُرسل شيء).",
         f"إذا لم يجب متجر، تبقى آخر أسعاره معروضة {CP.MAX_JOURS_REPRISE}{N}أيام على الأكثر، ثم تُحذف.",
@@ -600,7 +612,8 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         f"Des boutiques en ligne et des applications de livraison des magasins <b>{mags}</b> : un robot lit leurs prix automatiquement chaque nuit ({liens_mag}).",
         "<b>Prix d'Aziza vus sur Glovo</b> : ce sont ceux de son magasin de Gabès, lus sur l'application de livraison Glovo ; ils portent la mention « prix vu sur Glovo, magasin de Gabès ».",
         "<b>Prix de Monoprix vus sur Glovo</b> aussi : magasin de Sfax, ou celui de Tunis si Sfax est fermé ; le magasin lu est écrit sous chaque prix.",
-        "Un prix n'est gardé que si le produit est <b>en stock</b>. Chez Carrefour, le site lit chaque magasin et écrit « dans N magasins sur M » sous le prix.",
+        "Un prix n'est gardé que si le produit est <b>en stock</b>. Chez Carrefour, le site lit chaque magasin ; chez Géant, les magasins Tunis City et Bourgo Mall (Djerba). Il écrit « dans N magasins sur M » sous le prix quand l'eau n'est pas partout.",
+        "Quand le prix change d'un magasin à l'autre de la même enseigne, l'écart est écrit sous le prix : « <b>de 0,630 à 0,670 DT selon le magasin</b> » (exemple). Le prix affiché en grand est le plus courant chez Carrefour, et celui de Tunis City chez Géant.",
         "Un produit qu'une enseigne ne vend pas aujourd'hui est marqué « non disponible ».",
         "<b>Mon Carrefour</b> : choisissez votre magasin Carrefour au-dessus du classement ; les prix Carrefour deviennent ceux de CE magasin, et une eau qu'il n'a pas en stock est marquée « non disponible ». Votre choix reste dans votre téléphone (rien n'est envoyé).",
         f"Si une boutique ne répond pas, ses derniers prix restent affichés {CP.MAX_JOURS_REPRISE}{N}jours au plus, puis ils sont retirés.",
