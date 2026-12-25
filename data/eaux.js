@@ -54,8 +54,12 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       10,
+       13,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -67,9 +71,15 @@ window.EAUX_DATA = {
        "manar_city": 0.42,
        "manar_city_lcv": 0.42,
        "manzah9": 0.42,
+       "marsa": 0.42,
+       "marsa_express": 0.42,
        "mos": 0.42,
        "sousse_express": 0.42,
-       "sousse_livraison": 0.42
+       "sousse_livraison": 0.42,
+       "tunis_livraison": 0.42
+      },
+      "Géant": {
+       "tunis-city": 0.395
       }
      }
     },
@@ -87,6 +97,10 @@ window.EAUX_DATA = {
       "Carrefour": [
        21,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -112,6 +126,9 @@ window.EAUX_DATA = {
        "sousse_express": 0.67,
        "sousse_livraison": 0.67,
        "tunis_livraison": 0.67
+      },
+      "Géant": {
+       "tunis-city": 0.63
       }
      }
     },
@@ -129,6 +146,10 @@ window.EAUX_DATA = {
       "Carrefour": [
        19,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -152,6 +173,9 @@ window.EAUX_DATA = {
        "sousse_express": 0.82,
        "sousse_livraison": 0.82,
        "tunis_livraison": 0.82
+      },
+      "Géant": {
+       "tunis-city": 0.78
       }
      }
     }
@@ -217,6 +241,17 @@ window.EAUX_DATA = {
      "prices": {
       "Géant": 0.66
      },
+     "magasins": {
+      "Géant": [
+       1,
+       2
+      ]
+     },
+     "par_mag": {
+      "Géant": {
+       "tunis-city": 0.66
+      }
+     },
      "non_dispo": [
       "Carrefour"
      ]
@@ -249,6 +284,10 @@ window.EAUX_DATA = {
       "Carrefour": [
        36,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -289,6 +328,9 @@ window.EAUX_DATA = {
        "sousse_express": 0.47,
        "sousse_livraison": 0.47,
        "tunis_livraison": 0.47
+      },
+      "Géant": {
+       "tunis-city": 0.47
       }
      }
     },
@@ -347,6 +389,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.65,
        "sousse_livraison": 0.65,
        "tunis_livraison": 0.65
+      },
+      "Géant": {
+       "bourgo-mall": 0.65,
+       "tunis-city": 0.65
       }
      }
     },
@@ -403,6 +449,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.9,
        "sousse_livraison": 0.9,
        "tunis_livraison": 0.9
+      },
+      "Géant": {
+       "bourgo-mall": 0.95,
+       "tunis-city": 0.95
       }
      }
     }
@@ -619,6 +669,17 @@ window.EAUX_DATA = {
      "prices": {
       "Géant": 0.56
      },
+     "magasins": {
+      "Géant": [
+       1,
+       2
+      ]
+     },
+     "par_mag": {
+      "Géant": {
+       "tunis-city": 0.56
+      }
+     },
      "non_dispo": [
       "Carrefour"
      ]
@@ -631,6 +692,17 @@ window.EAUX_DATA = {
      "img": "assets/img/dima_15l.jpg",
      "prices": {
       "Géant": 0.95
+     },
+     "magasins": {
+      "Géant": [
+       1,
+       2
+      ]
+     },
+     "par_mag": {
+      "Géant": {
+       "tunis-city": 0.95
+      }
      },
      "non_dispo": [
       "Carrefour"
@@ -664,12 +736,19 @@ window.EAUX_DATA = {
       "Carrefour": [
        2,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
       "Carrefour": {
        "manar_city": 0.25,
        "manar_city_lcv": 0.25
+      },
+      "Géant": {
+       "tunis-city": 0.3
       }
      }
     },
@@ -687,6 +766,10 @@ window.EAUX_DATA = {
       "Carrefour": [
        35,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -726,6 +809,9 @@ window.EAUX_DATA = {
        "sousse_express": 0.48,
        "sousse_livraison": 0.48,
        "tunis_livraison": 0.48
+      },
+      "Géant": {
+       "tunis-city": 0.5
       }
      }
     },
@@ -775,6 +861,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.69,
        "sousse_livraison": 0.69,
        "tunis_livraison": 0.69
+      },
+      "Géant": {
+       "bourgo-mall": 0.73,
+       "tunis-city": 0.73
       }
      }
     },
@@ -791,7 +881,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       36,
+       35,
        39
       ]
      },
@@ -805,7 +895,6 @@ window.EAUX_DATA = {
        "boumhal_lcv": 0.69,
        "cun": 0.69,
        "djerba": 0.69,
-       "ennasr_1": 0.69,
        "gabes": 0.69,
        "gabes_lcv": 0.69,
        "gammarth": 0.69,
@@ -833,6 +922,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.69,
        "sousse_livraison": 0.69,
        "tunis_livraison": 0.69
+      },
+      "Géant": {
+       "bourgo-mall": 0.69,
+       "tunis-city": 0.69
       }
      }
     }
@@ -890,9 +983,34 @@ window.EAUX_DATA = {
    "note": "La plus ancienne eau gazeuse naturelle de Tunisie (source exploitée dès 1900).",
    "img": "assets/img/garci_1l.jpg",
    "types": [
+    "gazeuse",
     "plate"
    ],
    "products": [
+    {
+     "liters": 1.0,
+     "format": "1 L",
+     "category": "gazeuse",
+     "flavor": null,
+     "img": "assets/img/garci_1l.jpg",
+     "prices": {
+      "Géant": 0.64
+     },
+     "magasins": {
+      "Géant": [
+       1,
+       2
+      ]
+     },
+     "par_mag": {
+      "Géant": {
+       "bourgo-mall": 0.64
+      }
+     },
+     "non_dispo": [
+      "Carrefour"
+     ]
+    },
     {
      "liters": 1.0,
      "format": "1 L",
@@ -900,17 +1018,16 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/garci_1l.jpg",
      "prices": {
-      "Carrefour": 0.62
+      "Carrefour": 0.64
      },
      "magasins": {
       "Carrefour": [
-       25,
+       19,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
-       "aouina": 0.63,
        "boumhal": 0.63,
        "boumhal_lcv": 0.63,
        "cun": 0.63,
@@ -918,23 +1035,18 @@ window.EAUX_DATA = {
        "gabes_lcv": 0.64,
        "gammarth": 0.62,
        "hammamet": 0.65,
-       "ksarsaid": 0.62,
-       "ksarsaid_lcv": 0.62,
-       "lac2": 0.63,
        "mahdia": 0.62,
        "mahdia_lcv": 0.62,
-       "manar_city": 0.63,
-       "manar_city_lcv": 0.63,
        "mof_lcv": 0.66,
-       "mos": 0.62,
+       "mos": 0.64,
        "mourouj": 0.63,
        "mrezgua_lcv": 0.65,
-       "sahloul": 0.62,
+       "sahloul": 0.64,
        "sfax_express": 0.66,
        "sfax_lafrane": 0.66,
        "sfax_mall": 0.66,
-       "sousse_express": 0.62,
-       "sousse_livraison": 0.62
+       "sousse_express": 0.64,
+       "sousse_livraison": 0.64
       }
      },
      "non_dispo": [
@@ -1045,18 +1157,25 @@ window.EAUX_DATA = {
      "img": "assets/img/jektiss_x.jpg",
      "prices": {
       "Géant": 0.43,
-      "Carrefour": 0.44
+      "Carrefour": 0.45
      },
      "magasins": {
       "Carrefour": [
-       2,
+       5,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "djerba": 0.44,
-       "midoun_lcv": 0.44
+       "marsa": 0.45,
+       "marsa_express": 0.45,
+       "midoun_lcv": 0.44,
+       "tunis_livraison": 0.45
+      },
+      "Géant": {
+       "bourgo-mall": 0.43,
+       "tunis-city": 0.43
       }
      }
     },
@@ -1067,7 +1186,7 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/jektiss_1l.jpg",
      "prices": {
-      "Carrefour": 0.62,
+      "Carrefour": 0.6,
       "Géant": 0.62
      },
      "magasins": {
@@ -1084,10 +1203,14 @@ window.EAUX_DATA = {
        "marsa": 0.63,
        "marsa_express": 0.63,
        "midoun_lcv": 0.69,
-       "mos": 0.62,
-       "sousse_express": 0.62,
-       "sousse_livraison": 0.62,
+       "mos": 0.6,
+       "sousse_express": 0.6,
+       "sousse_livraison": 0.6,
        "tunis_livraison": 0.63
+      },
+      "Géant": {
+       "bourgo-mall": 0.62,
+       "tunis-city": 0.62
       }
      }
     },
@@ -1100,6 +1223,12 @@ window.EAUX_DATA = {
      "prices": {
       "Géant": 0.39
      },
+     "par_mag": {
+      "Géant": {
+       "bourgo-mall": 0.39,
+       "tunis-city": 0.39
+      }
+     },
      "non_dispo": [
       "Carrefour"
      ]
@@ -1111,12 +1240,17 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/jektiss_1l.jpg",
      "prices": {
-      "Carrefour": 0.59
+      "Carrefour": 0.59,
+      "Géant": 0.59
      },
      "magasins": {
       "Carrefour": [
        10,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -1131,11 +1265,11 @@ window.EAUX_DATA = {
        "sousse_express": 0.59,
        "sousse_livraison": 0.59,
        "tunis_livraison": 0.59
+      },
+      "Géant": {
+       "bourgo-mall": 0.59
       }
-     },
-     "non_dispo": [
-      "Géant"
-     ]
+     }
     }
    ]
   },
@@ -1164,7 +1298,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       38,
+       37,
        39
       ]
      },
@@ -1183,7 +1317,6 @@ window.EAUX_DATA = {
        "gabes": 0.64,
        "gabes_lcv": 0.64,
        "gammarth": 0.64,
-       "gazelle": 0.64,
        "hammamet": 0.64,
        "ksarsaid": 0.64,
        "ksarsaid_lcv": 0.64,
@@ -1208,6 +1341,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.64,
        "sousse_livraison": 0.64,
        "tunis_livraison": 0.64
+      },
+      "Géant": {
+       "bourgo-mall": 0.64,
+       "tunis-city": 0.64
       }
      }
     }
@@ -1234,6 +1371,17 @@ window.EAUX_DATA = {
      "prices": {
       "Géant": 1.69
      },
+     "magasins": {
+      "Géant": [
+       1,
+       2
+      ]
+     },
+     "par_mag": {
+      "Géant": {
+       "tunis-city": 1.69
+      }
+     },
      "non_dispo": [
       "Carrefour"
      ]
@@ -1248,6 +1396,17 @@ window.EAUX_DATA = {
       "Géant": 0.9,
       "Aziza": 0.9,
       "Monoprix": 0.9
+     },
+     "magasins": {
+      "Géant": [
+       1,
+       2
+      ]
+     },
+     "par_mag": {
+      "Géant": {
+       "tunis-city": 0.9
+      }
      },
      "non_dispo": [
       "Carrefour"
@@ -1303,6 +1462,17 @@ window.EAUX_DATA = {
      "prices": {
       "Géant": 0.76
      },
+     "magasins": {
+      "Géant": [
+       1,
+       2
+      ]
+     },
+     "par_mag": {
+      "Géant": {
+       "tunis-city": 0.76
+      }
+     },
      "non_dispo": [
       "Carrefour"
      ]
@@ -1354,6 +1524,7 @@ window.EAUX_DATA = {
      "img": "assets/img/melliti_15l.jpg",
      "prices": {
       "Carrefour": 0.61,
+      "Géant": 0.61,
       "Monoprix": 0.61,
       "Aziza": 0.68
      },
@@ -1361,6 +1532,10 @@ window.EAUX_DATA = {
       "Carrefour": [
        32,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -1397,11 +1572,11 @@ window.EAUX_DATA = {
        "sousse_express": 0.61,
        "sousse_livraison": 0.61,
        "tunis_livraison": 0.61
+      },
+      "Géant": {
+       "bourgo-mall": 0.61
       }
-     },
-     "non_dispo": [
-      "Géant"
-     ]
+     }
     }
    ]
   },
@@ -1495,6 +1670,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.39,
        "sousse_livraison": 0.39,
        "tunis_livraison": 0.39
+      },
+      "Géant": {
+       "bourgo-mall": 0.39,
+       "tunis-city": 0.39
       }
      }
     },
@@ -1506,6 +1685,12 @@ window.EAUX_DATA = {
      "img": "assets/img/mira_2l.jpg",
      "prices": {
       "Géant": 0.37
+     },
+     "par_mag": {
+      "Géant": {
+       "bourgo-mall": 0.37,
+       "tunis-city": 0.37
+      }
      },
      "non_dispo": [
       "Carrefour"
@@ -1564,6 +1749,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.61,
        "sousse_livraison": 0.61,
        "tunis_livraison": 0.61
+      },
+      "Géant": {
+       "bourgo-mall": 0.61,
+       "tunis-city": 0.61
       }
      }
     },
@@ -1616,6 +1805,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.76,
        "sousse_livraison": 0.76,
        "tunis_livraison": 0.76
+      },
+      "Géant": {
+       "bourgo-mall": 0.77,
+       "tunis-city": 0.77
       }
      }
     }
@@ -1726,15 +1919,22 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       3,
+       6,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
+       "marsa": 2.34,
+       "marsa_express": 2.34,
        "mof_lcv": 2.34,
        "sfax_express": 2.34,
-       "sfax_mall": 2.34
+       "sfax_mall": 2.34,
+       "tunis_livraison": 2.34
+      },
+      "Géant": {
+       "bourgo-mall": 2.39,
+       "tunis-city": 2.39
       }
      }
     },
@@ -1784,6 +1984,17 @@ window.EAUX_DATA = {
      "prices": {
       "Géant": 0.68
      },
+     "magasins": {
+      "Géant": [
+       1,
+       2
+      ]
+     },
+     "par_mag": {
+      "Géant": {
+       "tunis-city": 0.68
+      }
+     },
      "non_dispo": [
       "Carrefour"
      ]
@@ -1822,23 +2033,28 @@ window.EAUX_DATA = {
      "flavor": null,
      "img": "assets/img/produits/27db4ab3d625.webp",
      "prices": {
-      "Carrefour": 0.43
+      "Carrefour": 0.43,
+      "Géant": 0.44
      },
      "magasins": {
       "Carrefour": [
        2,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
       "Carrefour": {
        "djerba": 0.43,
        "midoun_lcv": 0.43
+      },
+      "Géant": {
+       "bourgo-mall": 0.44
       }
-     },
-     "non_dispo": [
-      "Géant"
-     ]
+     }
     },
     {
      "liters": 1.5,
@@ -1861,6 +2077,10 @@ window.EAUX_DATA = {
       "Carrefour": {
        "djerba": 0.67,
        "midoun_lcv": 0.67
+      },
+      "Géant": {
+       "bourgo-mall": 0.69,
+       "tunis-city": 0.69
       }
      }
     }
@@ -1924,7 +2144,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       27,
+       28,
        39
       ]
      },
@@ -1948,6 +2168,7 @@ window.EAUX_DATA = {
        "marsa_express": 0.68,
        "mof_lcv": 0.68,
        "mos": 0.68,
+       "mourouj": 0.68,
        "mrezgua_lcv": 0.68,
        "sahloul": 0.68,
        "sfax_express": 0.68,
@@ -1990,8 +2211,12 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       30,
+       35,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -2013,19 +2238,27 @@ window.EAUX_DATA = {
        "ksarsaid": 0.43,
        "ksarsaid_lcv": 0.43,
        "lac2": 0.43,
+       "mahdia": 0.43,
+       "mahdia_lcv": 0.43,
        "manar_city": 0.43,
        "manar_city_lcv": 0.43,
        "manzah9": 0.43,
        "marsa": 0.43,
        "marsa_express": 0.43,
        "mof_lcv": 0.43,
+       "mos": 0.44,
        "mourouj": 0.43,
        "mrezgua_lcv": 0.45,
        "sahloul": 0.44,
        "sfax_express": 0.43,
        "sfax_lafrane": 0.43,
        "sfax_mall": 0.43,
+       "sousse_express": 0.44,
+       "sousse_livraison": 0.44,
        "tunis_livraison": 0.43
+      },
+      "Géant": {
+       "tunis-city": 0.43
       }
      }
     },
@@ -2085,6 +2318,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.72,
        "sousse_livraison": 0.72,
        "tunis_livraison": 0.69
+      },
+      "Géant": {
+       "bourgo-mall": 0.69,
+       "tunis-city": 0.69
       }
      }
     }
@@ -2164,6 +2401,10 @@ window.EAUX_DATA = {
       "Carrefour": [
        24,
        39
+      ],
+      "Géant": [
+       1,
+       2
       ]
      },
      "par_mag": {
@@ -2192,6 +2433,9 @@ window.EAUX_DATA = {
        "sfax_mall": 0.44,
        "sousse_express": 0.44,
        "sousse_livraison": 0.44
+      },
+      "Géant": {
+       "tunis-city": 0.44
       }
      }
     },
@@ -2248,6 +2492,10 @@ window.EAUX_DATA = {
        "sousse_express": 0.68,
        "sousse_livraison": 0.68,
        "tunis_livraison": 0.68
+      },
+      "Géant": {
+       "bourgo-mall": 0.68,
+       "tunis-city": 0.68
       }
      }
     }
@@ -2303,7 +2551,7 @@ window.EAUX_DATA = {
   },
   "geant": {
    "dernier_ok": "2026-12-25",
-   "nb": 33
+   "nb": 37
   },
   "aziza": {
    "dernier_ok": "2026-12-25",
