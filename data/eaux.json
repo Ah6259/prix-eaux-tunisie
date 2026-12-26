@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -1091,7 +1091,7 @@
      },
      "magasins": {
       "Carrefour": [
-       31,
+       32,
        39
       ]
      },
@@ -1104,6 +1104,7 @@
        "boumhal_lcv": 0.83,
        "cun": 0.83,
        "djerba": 0.83,
+       "ennasr_1": 0.83,
        "gammarth": 0.83,
        "gazelle": 0.83,
        "ksarsaid": 0.83,
@@ -1298,7 +1299,7 @@
      },
      "magasins": {
       "Carrefour": [
-       37,
+       38,
        39
       ]
      },
@@ -1317,6 +1318,7 @@
        "gabes": 0.64,
        "gabes_lcv": 0.64,
        "gammarth": 0.64,
+       "gazelle": 0.64,
        "hammamet": 0.64,
        "ksarsaid": 0.64,
        "ksarsaid_lcv": 0.64,
@@ -1769,7 +1771,7 @@
      },
      "magasins": {
       "Carrefour": [
-       30,
+       32,
        39
       ]
      },
@@ -1780,6 +1782,8 @@
        "bizerte": 0.74,
        "bizerte_lcv": 0.74,
        "borj_cedria": 0.76,
+       "boumhal": 0.76,
+       "boumhal_lcv": 0.76,
        "cun": 0.76,
        "ennasr_1": 0.76,
        "gabes": 0.76,
@@ -2545,20 +2549,20 @@
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-25",
+   "dernier_ok": "2026-12-26",
    "nb": 38,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-25",
+   "dernier_ok": "2026-12-26",
    "nb": 37
   },
   "aziza": {
-   "dernier_ok": "2026-12-25",
+   "dernier_ok": "2026-12-26",
    "nb": 7
   },
   "monoprix": {
-   "dernier_ok": "2026-12-25",
+   "dernier_ok": "2026-12-26",
    "nb": 8
   }
  },
