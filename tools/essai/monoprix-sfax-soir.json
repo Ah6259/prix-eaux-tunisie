@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "tuiles": [
   {
    "nom": "Eau de source DELICE 1.5L - 026",
@@ -32,15 +32,15 @@
    "rupture": false
   },
   {
-   "nom": "Eau minérale MELLITI 1.5L - 302",
-   "prix": 0.61,
-   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/668733ab-4ec0-442e-9341-86ae991bf5d0.jpg",
-   "rupture": false
-  },
-  {
    "nom": "Eau minérale SAFIA 0.5L - 500",
    "prix": 0.43,
    "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/d19071da-ff5f-49b6-aefe-8d20ebf1b518.jpg",
+   "rupture": false
+  },
+  {
+   "nom": "Eau minérale MELLITI 1.5L - 302",
+   "prix": 0.61,
+   "image": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/aa/668733ab-4ec0-442e-9341-86ae991bf5d0.jpg",
    "rupture": false
   },
   {
