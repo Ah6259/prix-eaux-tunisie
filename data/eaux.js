@@ -1,5 +1,5 @@
 window.EAUX_DATA = {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -983,34 +983,9 @@ window.EAUX_DATA = {
    "note": "La plus ancienne eau gazeuse naturelle de Tunisie (source exploitée dès 1900).",
    "img": "assets/img/garci_1l.jpg",
    "types": [
-    "gazeuse",
     "plate"
    ],
    "products": [
-    {
-     "liters": 1.0,
-     "format": "1 L",
-     "category": "gazeuse",
-     "flavor": null,
-     "img": "assets/img/garci_1l.jpg",
-     "prices": {
-      "Géant": 0.64
-     },
-     "magasins": {
-      "Géant": [
-       1,
-       2
-      ]
-     },
-     "par_mag": {
-      "Géant": {
-       "bourgo-mall": 0.64
-      }
-     },
-     "non_dispo": [
-      "Carrefour"
-     ]
-    },
     {
      "liters": 1.0,
      "format": "1 L",
@@ -1091,7 +1066,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       32,
+       34,
        39
       ]
      },
@@ -1107,6 +1082,7 @@ window.EAUX_DATA = {
        "ennasr_1": 0.83,
        "gammarth": 0.83,
        "gazelle": 0.83,
+       "hammamet": 0.83,
        "ksarsaid": 0.83,
        "ksarsaid_lcv": 0.83,
        "lac2": 0.83,
@@ -1121,6 +1097,7 @@ window.EAUX_DATA = {
        "mof_lcv": 0.83,
        "mos": 0.83,
        "mourouj": 0.83,
+       "mrezgua_lcv": 0.83,
        "sahloul": 0.83,
        "sfax_express": 0.83,
        "sfax_jadida": 0.83,
@@ -1771,7 +1748,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       32,
+       30,
        39
       ]
      },
@@ -1791,8 +1768,6 @@ window.EAUX_DATA = {
        "gammarth": 0.76,
        "gazelle": 0.76,
        "hammamet": 0.76,
-       "ksarsaid": 0.76,
-       "ksarsaid_lcv": 0.76,
        "lac2": 0.76,
        "manar_city": 0.76,
        "manar_city_lcv": 0.76,
@@ -1963,7 +1938,10 @@ window.EAUX_DATA = {
        "marsa_express": 5.35,
        "tunis_livraison": 5.35
       }
-     }
+     },
+     "non_dispo": [
+      "Géant"
+     ]
     }
    ]
   },
@@ -2110,6 +2088,20 @@ window.EAUX_DATA = {
      "img": null,
      "prices": {
       "Aziza": 0.69
+     },
+     "non_dispo": [
+      "Carrefour",
+      "Géant"
+     ]
+    },
+    {
+     "liters": 2.0,
+     "format": "2 L",
+     "category": "plate",
+     "flavor": null,
+     "img": null,
+     "prices": {
+      "Aziza": 0.83
      },
      "non_dispo": [
       "Carrefour",
@@ -2549,20 +2541,20 @@ window.EAUX_DATA = {
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2026-12-26",
+   "dernier_ok": "2026-12-27",
    "nb": 38,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2026-12-26",
-   "nb": 37
+   "dernier_ok": "2026-12-27",
+   "nb": 35
   },
   "aziza": {
-   "dernier_ok": "2026-12-26",
-   "nb": 7
+   "dernier_ok": "2026-12-27",
+   "nb": 8
   },
   "monoprix": {
-   "dernier_ok": "2026-12-26",
+   "dernier_ok": "2026-12-27",
    "nb": 8
   }
  },
