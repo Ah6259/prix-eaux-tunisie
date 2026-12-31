@@ -25,7 +25,7 @@
     T.confirme = ar ? "عند الاتصال، اسأل عن الماء المتوفر والسعر والتوصيل." : "Au téléphone, demandez l'eau disponible, le prix et la livraison.";
     T.domicile = ar ? "يوصل إلى المنزل" : "Livre à domicile";
   }
-  T.vide = ar ? "لا يوجد بعد أحد في هذه المنطقة. جرّب حيا آخر." : "Pas encore de " + M[1] + " dans cette zone. Essayez un autre endroit.";
+  T.vide = ar ? "لا يوجد بعد أحد على أقل من 40 كلم. جرّب مدينة أخرى." : "Pas encore " + (/^[aeiouyéèh]/i.test(M[1]) ? "d'" : "de ") + M[1] + " à moins de 40 km. Essayez une autre ville.";
   T.trop = ar ? "عمليات بحث كثيرة. أعد المحاولة بعد دقيقة." : "Trop de recherches. Réessayez dans une minute.";
   T.environ = ar ? "حوالي " : "environ ";
   function demander(pos, n) {
