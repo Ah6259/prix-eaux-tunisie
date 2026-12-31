@@ -14,12 +14,12 @@
     titre: M[2] + " الأقرب إليك", suivant: "إذا لم يجب، جرّب التالي.", confirme: "عند الاتصال، تأكد أنه يتنقل إلى منزلك واسأل عن السعر.",
     appeler: "اتصل", plus: "عرض الأبعد", vous: "موقعك", domicile: "يذكر التنقل إلى المنزل", verifie: "✓ تم التحقق", km: function (x) { return x + " كلم"; }, m: function (x) { return x + " م"; },
     loin: "لا يوجد أحد على أقل من 30 كلم. هؤلاء هم الأقرب:", charge: "جاري البحث…", rate: "تعذر تحميل القائمة. تحقق من الاتصال ثم أعد المحاولة.",
-    note: "أرقام مهنية منشورة للعموم. لم نتحقق من المهنيين الذين لا يحملون علامة «تم التحقق».", carte: "عند الوصول، اطلب الاسم والبطاقة المهنية.", urgence: "حالة طارئة؟ اتصل بالرقم", probleme: "الإبلاغ عن مشكلة", approx: "المسافة محسوبة من وسط الحي."
+    note: "أرقام منشورة للعموم أو قدمها المهني نفسه. لم نتحقق من المهنيين الذين لا يحملون علامة «تم التحقق».", carte: "عند الوصول، اطلب الاسم والبطاقة المهنية.", urgence: "حالة طارئة؟ اتصل بالرقم", probleme: "الإبلاغ عن مشكلة", approx: "المسافة محسوبة من وسط الحي."
   } : {
     titre: "Les " + M[0] + " les plus proches", suivant: "S'il ne répond pas, essayez le suivant.", confirme: "Au téléphone, vérifiez qu'il se déplace chez vous et demandez son prix.",
     appeler: "Appeler", plus: "Voir plus loin", vous: "Votre position", domicile: "Indique se déplacer", verifie: "✓ Vérifié", km: function (x) { return x + " km"; }, m: function (x) { return x + " m"; },
     loin: "Personne à moins de 30 km. Voici les plus proches :", charge: "Recherche…", rate: "La liste n'a pas pu se charger. Vérifiez votre connexion, puis réessayez.",
-    note: "Numéros professionnels publics. Les personnes sans la marque « Vérifié » n'ont pas été contrôlées par nous.", carte: "À l'arrivée, demandez le nom et la carte professionnelle.", urgence: "Urgence ? Appelez le", probleme: "Signaler un problème", approx: "Distance calculée depuis le centre du quartier."
+    note: "Numéros publics ou donnés par le professionnel. Les personnes sans la marque « Vérifié » n'ont pas été contrôlées par nous.", carte: "À l'arrivée, demandez le nom et la carte professionnelle.", urgence: "Urgence ? Appelez le", probleme: "Signaler un problème", approx: "Distance calculée depuis le centre du quartier."
   };
   if (S === "eau") {
     T.confirme = ar ? "عند الاتصال، اسأل عن الماء المتوفر والسعر والتوصيل." : "Au téléphone, demandez l'eau disponible, le prix et la livraison.";
