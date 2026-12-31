@@ -10,6 +10,8 @@
                    ces prix ne se lisaient pas depuis GitHub) -> courte page « n'est plus suivi » en noindex,
                    hors du plan du site et sans lien (pas de 404 pour Google) : page_retiree() / RETIRES
 """
+import hashlib
+from pathlib import Path
 import json
 import os
 import sys
@@ -34,7 +36,7 @@ SOURCES_HTML = ('Prix indicatifs relevés sur les boutiques en ligne : '
                 'Les noms, marques et logos des enseignes appartiennent à leurs propriétaires.')
 
 # Version de la feuille de style (cache des téléphones) : la changer avec celle d'index.html
-CSS_V = "20261225a"
+CSS_V = "20261231a"
 
 # Logo (goutte en aplats dans un carré bleu, comme l'icône du téléphone) : même dessin que l'en-tête de l'accueil
 LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg-eau{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1797C4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg-eau{n})"/><path d="M256 84C256 84 142 236 142 318a114 114 0 0 0 228 0C370 236 256 84 256 84Z" fill="#fff"/><path d="M256 84C256 84 370 236 370 318a114 114 0 0 1-114 114Z" fill="#D5EEF7"/><path d="M150 336Q203 306 256 336T362 336Q356 410 256 432Q156 410 150 336Z" fill="#7FCBE6"/><path d="M256 336Q309 366 362 336Q356 410 256 432Z" fill="#5DB7D9"/></svg>')
@@ -80,6 +82,7 @@ def pied(racine, lang="fr"):
   <nav class="pied-nav" aria-label="{T("Liens utiles", "روابط مفيدة")}"><a href="{racine}">{T("Comparateur des prix de l'eau", "مقارن أسعار الماء")}</a>
   <a href="{racine}prix-stika/">{T("Prix de la stika aujourd'hui", "سعر الستيكة اليوم")}</a>
   <a href="{racine}quelle-eau/">{T("Quelle eau choisir ?", "أي ماء تختار؟")}</a>
+  <a href="{racine}fournisseurs/">{T("Fournisseurs d'eau près de vous", "مزودو الماء القريبون منك")}</a>
   <a href="{racine}rapports/">{T("Rapports du mois (prix par marque)", "تقارير الشهر (الأسعار حسب العلامة)")}</a>
   <a href="{racine}a-propos/">{T("Comment fonctionne le site ?", "كيف يعمل الموقع؟")}</a>
   <a href="https://eau.clicvia.com/{ar_}" rel="noopener">{T("Où trouver de l'eau (sources, majels)", "أين تجد الماء (عيون، مواجل)")}</a>
@@ -167,7 +170,7 @@ def _gabarit(SITE, chemin, titre, description, h1, corps, jsonld=None, ar_titre=
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://docs.google.com https://formspree.io https://api-email.clicvia.com https://prix-eaux-tunisie.goatcounter.com; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://proches.clicvia.com https://docs.google.com https://formspree.io https://api-email.clicvia.com https://prix-eaux-tunisie.goatcounter.com; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="{'noindex, follow, ' if noindex else ''}noai, noimageai">
 <script src="{racine}protection.js?v={CSS_V}"></script>
@@ -515,6 +518,75 @@ def page_retiree(magasin, SITE):
     return LG.BOUTON.sub("", h)          # pas de version arabe : pas de bouton de langue
 
 
+def page_fournisseurs(SITE, lang="fr"):
+    """fournisseurs/ (31/12/2026, Ahmed) : le client donne sa position, voit les fournisseurs d'eau les plus proches et APPELLE lui-même.
+    Formulaire, carte et liste = plateforme commune (assets/plateforme/, copiée par synchroniser_formulaire.py de projets-ahmed : ne pas
+    modifier ici). La liste est PRIVÉE : servie 5 par 5 par https://proches.clicvia.com, jamais dans ce dépôt public (test_site.mjs)."""
+    T = lambda fr, ar: ar if lang == "ar" else fr
+    dos = Path(__file__).resolve().parent.parent / "assets" / "plateforme" / "assets"
+    noms = ("reglages.js", "quartiers.js", "relation.js", "proches-client.js", "formulaire.js", "un-seul-bouton.js")
+    v = hashlib.sha256(b"".join((dos / n).read_bytes() for n in (*noms, "style.css"))).hexdigest()[:8]
+    base = ("../../" if lang == "ar" else "../") + "assets/plateforme/"
+    scripts = "\n".join(f'<script defer src="../assets/plateforme/assets/{n}?v={v}"></script>' for n in noms)
+    etapes = T(["Vous indiquez où vous êtes : GPS ou quartier.", "Vous voyez les fournisseurs les plus proches, sur une carte.",
+                "Vous appelez vous-même celui de votre choix.", "Vous convenez ensemble de l'eau, du prix et de la livraison."],
+               ["تحدّد مكانك: الموقع أو الحي.", "ترى أقرب المزودين على الخريطة.", "تتصل بنفسك بمن تختار.", "تتفقان على الماء والسعر والتوصيل."])
+    choisir = T("Indiquez où vous êtes", "حدد مكانك")
+    maison = ('<svg class="ico-maison" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+              'stroke-linejoin="round" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6h6v6"/></svg>')
+    corps = f"""
+<link rel="stylesheet" href="../assets/plateforme/assets/style.css?v={v}">
+{scripts}
+<div class="plateforme">
+  <ol class="etapes">{"".join(f"<li>{x}</li>" for x in etapes)}</ol>
+  <form id="demande" class="ds-carte f99" data-base="{base}" novalidate>
+    <div class="avance" aria-live="polite">
+      <button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">{choisir}</span></button>
+      <p class="avance-etat" id="avance-etat"></p>
+    </div>
+    <fieldset class="etape" id="e1" hidden><input id="nom" type="hidden"><input id="tel" type="hidden"></fieldset>
+    <fieldset class="etape" id="e2" hidden></fieldset>
+    <fieldset class="etape" id="e3"><legend><span class="num">1</span> {T("Où êtes-vous ?", "أين أنت؟")}</legend>
+      <div class="deux-choix" id="deux-choix">
+        <button type="button" class="choix-carte choix-plan" id="c-carte" aria-pressed="false">
+          <span class="plan"><img src="../assets/plateforme/assets/carte-bouton.webp?v=2" alt="" width="640" height="400"><span class="halo" aria-hidden="true"></span><span class="gps">GPS</span></span>
+          <strong>{T("Sur la carte", "على الخريطة")}</strong><span>{T("Ma position GPS", "موقعي الحالي")}</span></button>
+        <button type="button" class="choix-carte" id="c-adresse" aria-pressed="false">{maison}<strong>{T("Mon quartier", "حيّي")}</strong><span>{T("Grand Tunis", "تونس الكبرى")}</span></button>
+      </div>
+      <p class="ds-aide credit-plan">{T("Image de carte", "صورة الخريطة")} : © <bdi>OpenStreetMap</bdi></p>
+      <div id="bloc-carte" hidden>
+        <div id="carte" class="carte-position" role="application" aria-label="{T("Carte : touchez l'endroit où vous êtes", "الخريطة: اضغط على مكانك")}"></div>
+        <p class="ds-aide" id="carte-etat"></p>
+        <button class="ds-btn ds-btn--2" type="button" id="b-gps" hidden></button>
+        <div id="aide-gps" class="aide-gps" hidden><p>{T("Le téléphone a bloqué la position pour ce site. Autorisez la localisation dans les réglages du navigateur, ou touchez simplement la carte.",
+                                                            "الهاتف منع الموقع لهذا الموقع. اسمح بتحديد الموقع في إعدادات المتصفح، أو اضغط على الخريطة.")}</p></div>
+        <button class="ds-btn ds-btn--2" type="button" id="vers-adresse"></button>
+        <div class="ds-champ" hidden><input id="precision" type="hidden"></div>
+      </div>
+      <div id="bloc-adresse" hidden>
+        <button class="lien-changer" type="button" id="vers-carte">{T("Plutôt sur la carte (GPS)", "على الخريطة بدلا من ذلك")}</button>
+        <div class="deux">
+          <div class="ds-champ"><label for="gouv">{T("Gouvernorat", "الولاية")}</label><select class="ds-entree" id="gouv"></select></div>
+          <div class="ds-champ"><label for="quartier">{T("Quartier", "الحي")}</label><select class="ds-entree" id="quartier"></select></div>
+        </div>
+        <div class="ds-champ" hidden><input id="adresse" type="hidden"></div>
+      </div>
+    </fieldset>
+    <div class="avance-bas"><button class="ds-btn ds-btn--large btn-avance" type="submit" id="envoyer-bas" aria-disabled="true" aria-describedby="avance-etat"><span class="envoyer-txt">{choisir}</span></button></div>
+    <p id="demande-msg" role="status"></p>
+    <p class="prudence">{T("Votre position est arrondie à 1 km environ pour la recherche et n'est jamais gardée. Le prix est celui du fournisseur : demandez-le au téléphone.",
+                           "موقعك يُقرّب إلى حوالي 1 كلم للبحث ولا يُحفظ أبدًا. السعر هو سعر المزود: اسأل عنه عبر الهاتف.")}</p>
+  </form>
+</div>
+<p>{T("Vous vendez ou livrez de l'eau et vous voulez apparaître ici, corriger votre fiche ou la retirer ? Écrivez à", "هل تبيع الماء أو توصله وتريد الظهور هنا أو تصحيح بياناتك أو حذفها؟ راسلنا على")} <a href="mailto:eau@clicvia.com" dir="ltr"><bdi>eau@clicvia.com</bdi></a>.</p>
+"""
+    if lang == "ar":
+        return _gabarit(SITE, "fournisseurs", "مزودو الماء المعدني القريبون منك في تونس", "ابحث عن أقرب مزود أو موزع للماء المعدني: حدّد مكانك، شاهد الأقرب على الخريطة واتصل به مباشرة.",
+                        "مزودو الماء القريبون منك", corps, lang="ar")
+    return _gabarit(SITE, "fournisseurs", "Fournisseur d'eau minérale près de vous en Tunisie", "Trouvez un dépôt, un grossiste ou un livreur d'eau minérale près de chez vous : indiquez où vous êtes, voyez les plus proches et appelez.",
+                    "Fournisseurs d'eau près de vous", corps)
+
+
 def page_a_propos(data, SITE, maj_fr, lang="fr"):
     """« Comment fonctionne le site ? » (25/10/2026, règle commune § 44 d'Ahmed) : à quoi sert le site, d'où viennent les prix,
     chaque fonction visible (une ligne chacune), gratuit, vos données, mises à jour, site indépendant.
@@ -561,6 +633,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         "<b>السعر الأقصى الرسمي</b>: تحت الترتيب، سطر صغير يذكّر بالسعر الأقصى للقارورة الذي حدّدته الدولة منذ 19/08/2026 (0,5 و1 و1,5 و2 لتر).",
         "<b>الماء المفضّل لدى الحرفاء</b>: صوّت لمائك (صوت واحد لكل هاتف أو حاسوب) وشاهد الترتيب.",
         "<b>بلّغ عن سعر رأيته في المغازة</b>: العلامة، الحجم، السعر، المغازة والتاريخ؛ يُنشر بعد التثبّت في بطاقة العلامة وعلى تيليغرام.",
+        '<a href="../fournisseurs/">مزودو الماء القريبون منك</a>: حدّد حيّك أو موقعك (مقرّب إلى حوالي 1 كلم، ولا يُحفظ أبدًا)؛ ترى الأقرب على الخريطة وتتصل بهم بنفسك.',
         "<b>الطلب والتوصيل (قريبًا)</b>: أزرار « + » تحضّر سلة، لكن الطلب غير مفتوح بعد.",
         "<b>تنبيهات التخفيضات</b>: قناة تيليغرام ترسل انخفاض الأسعار والأسعار المبلَّغ عنها.",
         '<b>مواد التنظيف إلى بيتك</b>: رابط نحو موقعنا <a href="https://hygiene.clicvia.com/ar/" rel="noopener"><bdi>Hygiène &amp; Maison</bdi></a> (أسعار مواد التنظيف والنظافة، مع التوصيل إلى كامل تونس)؛ نحسب النقرة فقط، دون أي معطى عنك.',
@@ -633,6 +706,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         "<b>Prix maximum officiels</b> : sous le classement, une petite ligne rappelle le prix maximum de la bouteille fixé par l'État depuis le 19/08/2026 (0,5, 1, 1,5 et 2 L).",
         "<b>L'eau préférée des clients</b> : votez pour votre eau (un vote par téléphone ou ordinateur) et voyez le classement.",
         "<b>Signaler un prix vu en magasin</b> : marque, format, prix, magasin et date ; il est publié après vérification, sur la fiche de la marque et sur Telegram.",
+        '<a href="../fournisseurs/">Fournisseurs d&#39;eau près de vous</a> : indiquez votre quartier ou votre position GPS (arrondie à 1 km environ, jamais gardée) ; vous voyez les plus proches sur une carte et vous les appelez vous-même.',
         "<b>Commande &amp; livraison (bientôt)</b> : les boutons « + » préparent un panier, mais la commande n'est pas encore ouverte.",
         "<b>Alertes / PROMO</b> : le canal Telegram envoie les baisses de prix et les prix signalés.",
         '<b>Produits d&#39;entretien livrés</b> : un lien vers notre site <a href="https://hygiene.clicvia.com/" rel="noopener">Hygiène &amp; Maison</a> (prix des produits d&#39;entretien et d&#39;hygiène, livrés partout en Tunisie) ; seul le clic est compté, sans aucune donnée sur vous.',
@@ -684,6 +758,7 @@ def generer(data, COMPO, SITE, ROOT, maj_fr):
     pages = (("prix-stika", lambda l: page_prix_stika(data, SITE, maj_fr, l)),
              ("quelle-eau", lambda l: page_quelle_eau(data, COMPO, SITE, maj_fr, l)),
              ("a-propos", lambda l: page_a_propos(data, SITE, maj_fr, l)),
+             ("fournisseurs", lambda l: page_fournisseurs(SITE, l)),
              *((c, (lambda m: lambda l: page_magasin(data, m, SITE, maj_fr, l))(m)) for m, (c, _) in MAGASINS.items()))
     for chemin, faire in pages:
         fr = faire("fr")

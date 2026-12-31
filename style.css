@@ -867,6 +867,7 @@ header.site{background:var(--surface); box-shadow:0 1px 0 var(--line),0 4px 14px
 /* barres-fenêtres : icône dans une pastille, carte blanche */
 .sig-bar{border-radius:var(--ds-r); padding:10px 12px; transition:border-color .15s, transform .15s}
 .sig-bar:hover{transform:translateY(-1px)}
+a.sig-bar-lien{text-decoration:none; color:inherit}
 .sig-bar .sig-ico{
   width:34px; height:34px; border-radius:var(--ds-r-sm); flex:none; display:grid; place-items:center;
   background:var(--accent-soft); color:var(--accent)}

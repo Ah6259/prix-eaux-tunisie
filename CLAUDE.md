@@ -843,3 +843,8 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
   FR + AR) : MÊME calcul, à changer ensemble. Plus du double entre deux magasins = erreur probable, rien d'affiché.
 - Tests : test_disponibilite.py (2 magasins, Djerba en panne / vide, Tunis City en panne), test_site.mjs (écart affiché, FONCTIONS). Versions 20261225a
   (index.html, CSS_V).
+
+## 31/12/2026 — page `fournisseurs/` (+ `ar/`) : fournisseurs d'eau les plus proches (accord d'Ahmed)
+- Le client donne sa position (GPS ou quartier), voit les 5 plus proches et APPELLE lui-même. Barre sur l'accueil, lien dans les pieds de page.
+- La liste est PRIVÉE : servie 5 par 5 (10 au plus, 40 km) par https://proches.clicvia.com, jamais dans ce dépôt public (test_site.mjs le vérifie).
+- `assets/plateforme/` est FABRIQUÉ par `synchroniser_formulaire.py` de projets-ahmed (§ 99.26-28) : ne jamais le modifier ici. Page : `page_fournisseurs()` de tools/build_guides.py.

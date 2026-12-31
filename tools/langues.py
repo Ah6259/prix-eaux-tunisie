@@ -374,6 +374,8 @@ ACCUEIL = [
     ('<h2>L\'eau préférée des clients</h2>\n      <span class="sum-cta">Voir</span>', '<h2>الماء المفضّل لدى الحرفاء</h2>\n      <span class="sum-cta">شاهد</span>'),
     ('<h2>Signaler un prix vu en magasin</h2>\n      <span class="sum-cta"><span class="sig-cta-txt">Voir</span>',
      '<h2>بلّغ عن سعر رأيته في المغازة</h2>\n      <span class="sum-cta"><span class="sig-cta-txt">شاهد</span>'),
+    ('<h2>Fournisseurs d\'eau près de vous</h2>\n      <span class="sum-cta"><span class="sig-cta-txt">Voir</span><span class="sig-cta-fl" aria-hidden="true">›</span></span>\n    </a>\n    <!-- fin fournisseurs -->',
+     '<h2>مزودو الماء القريبون منك</h2>\n      <span class="sum-cta"><span class="sig-cta-txt">شاهد</span><span class="sig-cta-fl" aria-hidden="true">›</span></span>\n    </a>\n    <!-- fin fournisseurs -->'),
     ('<h2>Commande &amp; livraison <span class="bientot">bientôt</span></h2>\n      <span class="sum-cta"><span class="sig-cta-txt">Voir</span>',
      '<h2>الطلب والتوصيل <span class="bientot">قريبًا</span></h2>\n      <span class="sum-cta"><span class="sig-cta-txt">شاهد</span>'),
     ('<p class="lien-comment"><a href="a-propos/">Comment fonctionne le site ?</a></p>', '<p class="lien-comment"><a href="a-propos/">كيف يعمل الموقع؟</a></p>'),

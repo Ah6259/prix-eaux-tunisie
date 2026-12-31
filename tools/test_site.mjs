@@ -666,6 +666,7 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
     ["vote « L'eau préférée des clients »", /id="match-open"/.test(acc), /L.eau préférée des clients/],
     ["signaler un prix", /id="sig-open"/.test(acc), /Signaler un prix vu en magasin/],
     ["prix signalés (vérifiés, hors classement)", ex("data/signalements.js"), /prix signalés[\s\S]{0,120}hors classement/],
+    ["fournisseurs d'eau près de vous", /href="fournisseurs\/"/.test(acc) && ex("fournisseurs/index.html"), /href="\.\.\/fournisseurs\/"/],
     ["commande & livraison (bientôt)", /id="livraison-open"/.test(acc), /Commande &amp; livraison/],
     ["alertes Telegram", /t\.me\/prixeautunisie/.test(acc), /Alertes \/ PROMO[\s\S]{0,40}Telegram/],
     ["lien vers Hygiène & Maison (cercle Clicvia)", /data-lien-site="eau-hygiene"/.test(acc), /Produits d&#39;entretien livrés<\/b>[\s\S]{0,80}hygiene\.clicvia\.com/],
@@ -696,6 +697,13 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
     .filter(c => !/href="(\.\.\/)+a-propos\/"/.test(lire(c + "/index.html")));
   check("lien « Comment fonctionne le site ? » : accueil (sous les barres + pied de page) et pied de page des pages fabriquées" + (sansLien.length ? " — manque : " + sansLien.join(", ") : ""),
     !!doc.querySelector('.lien-comment a[href="a-propos/"]') && !!doc.querySelector('footer a[href="a-propos/"]') && !sansLien.length);
+}
+
+// ---- Fournisseurs d'eau (31/12/2026, Ahmed : « on ne donne pas notre base de données ») : page présente, AUCUN numéro ni liste dans ce dépôt public
+{
+  const f = lire("fournisseurs/index.html"), d = "assets/plateforme/assets/", js = ["reglages.js", "quartiers.js", "relation.js", "proches-client.js", "formulaire.js"].map(n => lire(d + n)).join("\n");
+  check("fournisseurs/ : plateforme commune, service privé autorisé par la CSP", /id="demande"/.test(f) && /connect-src[^;"]*https:\/\/proches\.clicvia\.com/.test(f) && /proches\.clicvia\.com\/proches/.test(lire(d + "reglages.js")));
+  check("fournisseurs/ : aucune liste de fournisseurs dans le site (privée)", !existsSync(join(root, d + "proches")) && !/"[2-59]\d{7}"/.test(js) && !/tel:\+216\d/.test(f));
 }
 
 // ---- « Mon Carrefour » (07/11/2026, choix d'Ahmed) : données INVENTÉES (règle § 37) : un magasin qui n'a pas une eau en stock =
@@ -745,7 +753,7 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
 //      avec son canonical, son bouton de langue (vrai lien vers l'autre adresse), des liens qui marchent, des titres arabes uniques.
 {
   const SITE = "https://prix-eau.clicvia.com/";
-  const frPages = ["index.html", ...guides, "prix-eau-carrefour/index.html", "prix-eau-geant/index.html", "a-propos/index.html", ...marques, ...rapports]
+  const frPages = ["index.html", ...guides, "prix-eau-carrefour/index.html", "prix-eau-geant/index.html", "a-propos/index.html", "fournisseurs/index.html", ...marques, ...rapports]
     .filter(f => existsSync(join(root, f)));
   const chemin = f => f.replace(/index\.html$/, "");
   const manquantes = frPages.filter(f => !existsSync(join(root, "ar/" + f)));
