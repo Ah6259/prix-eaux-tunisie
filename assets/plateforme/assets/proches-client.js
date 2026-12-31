@@ -1,14 +1,13 @@
 /* SOURCE UNIQUE : projets-ahmed « plateforme mise en relation/moteur/proches-client.js », copiée par synchroniser_formulaire.py : ne jamais modifier une copie. */
 /* MODE DIRECT (31/12/2026, Ahmed : « dès que le client met son adresse, il a la liste des fournisseurs les plus proches ; c'est à lui de les
-   appeler, sans WhatsApp ») : carte + liste triée par distance, bouton « Appeler ». La position du client reste dans son téléphone.
-   Listes en cases de 0,25° (listes_proches.py) : seules les cases proches sont téléchargées, jamais toute la base.
-   Fiche = [id, nom, lat, lon, téléphone 8 chiffres, lieu, à domicile dit par la fiche 0|1, vérifié par nous 0|1, position = zone 0|1].
-   REGLAGES.SERVEUR (liste PRIVÉE, ex. eau) : la page demande les plus proches à https://proches.clicvia.com avec une position arrondie (~1 km) ; aucune
-   liste n'est dans le site (Ahmed, 31/12/2026 : « on ne donne pas notre base de données »). */
+   appeler, sans WhatsApp ») : carte + liste triée par distance, bouton « Appeler ».
+   Liste PRIVÉE pour toutes les plateformes (« on ne donne pas notre base de données ») : REGLAGES.SERVEUR = https://proches.clicvia.com/proches reçoit une
+   position arrondie (~1 km), jamais gardée, et rend 5 fiches (10 au plus) ; aucune liste n'est dans un site.
+   Fiche = [id, nom, lat, lon, téléphone 8 chiffres, lieu, à domicile dit par la fiche 0|1, vérifié par nous 0|1, position = zone 0|1]. */
 (function () {
   "use strict";
   var ar = document.documentElement.lang === "ar", R = window.REGLAGES || {}, S = R.SUIVI || "";
-  var f = document.getElementById("demande"), BASE = (f && f.dataset.base) || "", PAS = 5, LOIN = 30, CASE = 0.25;
+  var f = document.getElementById("demande"), PAS = 5, LOIN = 30;
   var MOTS = { tahlil: ["infirmiers", "infirmier", "الممرضون", "الممرض"], tbib: ["médecins généralistes", "médecin", "الأطباء العامون", "الطبيب"], eau: ["fournisseurs d'eau", "fournisseur", "مزودو الماء", "المزود"] };
   var M = MOTS[S] || ["fournisseurs", "fournisseur", "المزودون", "المزود"];
   var T = ar ? {
@@ -26,7 +25,7 @@
     T.confirme = ar ? "عند الاتصال، اسأل عن الماء المتوفر والسعر والتوصيل." : "Au téléphone, demandez l'eau disponible, le prix et la livraison.";
     T.domicile = ar ? "يوصل إلى المنزل" : "Livre à domicile";
   }
-  T.vide = ar ? "لا يوجد بعد مزود في هذه المنطقة. جرّب حيا آخر." : "Pas encore de fournisseur dans cette zone. Essayez un autre endroit.";
+  T.vide = ar ? "لا يوجد بعد أحد في هذه المنطقة. جرّب حيا آخر." : "Pas encore de " + M[1] + " dans cette zone. Essayez un autre endroit.";
   T.trop = ar ? "عمليات بحث كثيرة. أعد المحاولة بعد دقيقة." : "Trop de recherches. Réessayez dans une minute.";
   T.environ = ar ? "حوالي " : "environ ";
   function demander(pos, n) {
@@ -39,31 +38,14 @@
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; if (t === "button") e.type = "button"; return e; }
   function km(a, b) { return window.Relation.distanceKm(a, b); }
   function dist(x) { return x < 1 ? T.m(Math.max(50, Math.round(x * 20) * 50)) : T.km((x < 10 ? x.toFixed(1) : String(Math.round(x))).replace(".", ",")); }
-  function lire(n) { return fetch(BASE + "assets/proches/" + n + ".json?v=" + (R.PROCHES || "1")).then(function (r) { if (!r.ok) throw new Error(n); return r.json(); }); }
-  /** Distance la plus courte entre la position et une case (0 si dedans). */
-  function kmCase(pos, k) {
-    var p = k.split("_"), la = +p[0] * CASE, lo = +p[1] * CASE;
-    return km(pos, { lat: Math.min(Math.max(pos.lat, la), la + CASE), lon: Math.min(Math.max(pos.lon, lo), lo + CASE) });
-  }
-  var index = null, etat = null, numero = 0;
-  /** Charge les cases dans l'ordre jusqu'à être sûr d'avoir les n plus proches. */
+  var etat = null, numero = 0;
   function chercher(e, n) {
-    if (R.SERVEUR) return demander(e.pos, n).then(function (d) {
+    return demander(e.pos, n).then(function (d) {
       e.suite = d.suite;
       d.pros.forEach(function (x) { if (!e.trouves.some(function (t) { return t.x[0] === x[0]; })) e.trouves.push({ x: x, km: km(e.pos, { lat: x[2], lon: x[3] }) }); });
       if (n <= PAS) e.trouves.sort(function (a, b) { return a.km - b.km; });   // la suite s'ajoute à la fin : l'ordre déjà lu ne bouge pas
       return e;
     });
-    function suite() {
-      e.trouves.sort(function (a, b) { return a.km - b.km; });
-      if (!e.cases.length || (e.trouves.length >= n && e.trouves[n - 1].km <= e.cases[0].km)) return Promise.resolve(e);
-      var c = e.cases[0];
-      return lire(c.k).then(function (L) {
-        e.cases.shift();
-        L.forEach(function (x) { e.trouves.push({ x: x, km: km(e.pos, { lat: x[2], lon: x[3] }) }); }); return suite();
-      });
-    }
-    return suite();
   }
   function zone() {
     var z = document.getElementById("resultats-proches");
@@ -103,7 +85,7 @@
       z.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true });
     }
     for (var i = e.liste.children.length; i < L.length; i++) e.liste.appendChild(ligne(L[i], i));
-    e.info.textContent = ""; e.plus.hidden = R.SERVEUR ? !e.suite : !e.cases.length && e.trouves.length <= e.n;
+    e.info.textContent = ""; e.plus.hidden = !e.suite;
     window.CHARGER_CARTE().then(function (C) {
       if (e.no !== numero) return;
       if (!e.carte) {
@@ -125,10 +107,7 @@
     var no = ++numero, msg = document.getElementById("demande-msg"); msg.textContent = T.charge;
     if (etat && etat.carte) etat.carte.remove();
     etat = null;
-    return (index || R.SERVEUR ? Promise.resolve(index || []) : lire("index")).then(function (x) {
-      index = x;
-      return chercher({ no: no, pos: pos, n: PAS, trouves: [], cases: x.map(function (k) { return { k: k, km: kmCase(pos, k) }; }).sort(function (a, b) { return a.km - b.km; }) }, PAS);
-    }).then(function (e) { if (no !== numero) return; etat = e; msg.textContent = ""; dessiner(e, true); compter("recherche-" + S, "Recherche des plus proches"); },
+    return chercher({ no: no, pos: pos, n: PAS, trouves: [] }, PAS).then(function (e) { if (no !== numero) return; etat = e; msg.textContent = ""; dessiner(e, true); compter("recherche-" + S, "Recherche des plus proches"); },
       function (x) { if (no === numero) msg.textContent = dire(x); });
   }
   window.PROCHES = { afficher: afficher };
