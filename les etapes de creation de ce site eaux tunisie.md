@@ -542,3 +542,5 @@ ouveau site - procedure.md` (toutes les leçons du site de l'eau y sont).
   7. (22/12/2026, Monoprix) prévoir un magasin de secours, et écrire sous le prix le nom du magasin VRAIMENT lu, jamais un nom fixe.
 - **Lire plusieurs magasins d'une même enseigne (25/12/2026, Géant)** : un magasin PRINCIPAL (sa panne = panne de l'enseigne) et des magasins qui
   complètent (leur panne est ignorée ce jour-là) ; écrire « dans N magasins sur M » et, si le prix change, « de … à … selon le magasin ».
+- **Bilan de fin d'année (31/12/2026)** : le tirer des rapports du mois déjà calculés, annoncer la vraie période des relevés (jamais « l'année » si elle est
+  incomplète), et dire qu'un écart peut venir d'un changement de magasins suivis.

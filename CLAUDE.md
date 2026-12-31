@@ -848,3 +848,12 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
 - Le client donne sa position (GPS ou quartier), voit les 5 plus proches et APPELLE lui-même. Barre sur l'accueil, lien dans les pieds de page.
 - La liste est PRIVÉE : servie 5 par 5 (10 au plus, 40 km) par https://proches.clicvia.com, jamais dans ce dépôt public (test_site.mjs le vérifie).
 - `assets/plateforme/` est FABRIQUÉ par `synchroniser_formulaire.py` de projets-ahmed (§ 99.26-28) : ne jamais le modifier ici. Page : `page_fournisseurs()` de tools/build_guides.py.
+
+## 31/12/2026 — idées 76 et 77 (« fais » d'Ahmed)
+- **Bilan de fin d'année** `rapports/2026/` (+ `ar/`) : stika médiane de chaque mois par marque, tirée de `data/rapports.json` (`bilan()` et `page_bilan()` de
+  tools/build_rapports.py ; écrit tout seul dès que décembre a un rapport, donc aussi en 2027). La période annoncée est la VRAIE (relevés depuis le 25/09/2026) ;
+  mois de moins de 15 jours signalé « * » ; avertissement : un écart peut venir d'un magasin ajouté ou en rupture (`MAGASINS_ANNEE`, à compléter chaque année).
+  `data-rapport-nom` du bouton Partager (protection.js). Tests : test_rapports.py, test_site.mjs. Versions 20261231b.
+  Le robot Facebook du portail ne publie que `rapports/AAAA-MM/` : le bilan n'est pas publié tout seul.
+- **Aziza Mahdia** : essai silencieux (`aziza-mahdia` de tools/essai_glovo.py). **Bilan le 07/01/2027** : s'il a des eaux chaque jour, le lire en plus de Gabès
+  (Aziza n'a pas le même prix partout : Melliti 1,5 L 0,660 à Mahdia, 0,680 à Gabès). La recherche du matin donne le résultat à Ahmed ce jour-là.

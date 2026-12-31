@@ -54,6 +54,10 @@ MAGASINS = [
     # le 19/12), adresse publique notée dans tools/sources_a_explorer.md, lisible par GitHub (robot tester-source), rien contourné.
     {"id": "mg-maxi-tunis", "nom": "MG Maxi Tunis", "enseigne": "MG",
      "url": "https://glovoapp.com/fr/tn/tunis/stores/mg-maxi-tis?content=eaux-plates-c.59582631"},
+    # 31/12/2026 (idée 76 du carnet, « fais » d'Ahmed) : Aziza Mahdia, revenu sur Glovo le 31/12 (vide du 19 au 30/12) ; essai jusqu'au
+    # 07/01/2027 : s'il a des eaux chaque jour, le lire en plus de Gabès (« de … à … selon le magasin », secours du matin).
+    {"id": "aziza-mahdia", "nom": "Aziza Mahdia", "enseigne": "Aziza",
+     "url": "https://glovoapp.com/fr/tn/mahdia/stores/magasins-aziza-mdh-1?content=eaux-c.50810722"},
 ]
 
 # magasins affichés sur le site : relevé du soir gardé pour le robot des prix (Monoprix ajouté le 22/12/2026)

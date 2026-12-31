@@ -36,7 +36,7 @@ SOURCES_HTML = ('Prix indicatifs relevés sur les boutiques en ligne : '
                 'Les noms, marques et logos des enseignes appartiennent à leurs propriétaires.')
 
 # Version de la feuille de style (cache des téléphones) : la changer avec celle d'index.html
-CSS_V = "20261231a"
+CSS_V = "20261231b"
 
 # Logo (goutte en aplats dans un carré bleu, comme l'icône du téléphone) : même dessin que l'en-tête de l'accueil
 LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg-eau{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1797C4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg-eau{n})"/><path d="M256 84C256 84 142 236 142 318a114 114 0 0 0 228 0C370 236 256 84 256 84Z" fill="#fff"/><path d="M256 84C256 84 370 236 370 318a114 114 0 0 1-114 114Z" fill="#D5EEF7"/><path d="M150 336Q203 306 256 336T362 336Q356 410 256 432Q156 410 150 336Z" fill="#7FCBE6"/><path d="M256 336Q309 366 362 336Q356 410 256 432Z" fill="#5DB7D9"/></svg>')
@@ -644,7 +644,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         f"صفحة لكل مغازة: {liens_mag}، مع أفضل سعر في مكان آخر للمقارنة.",
         '<a href="../prix-stika/">سعر الستيكة اليوم</a>: كل العلامات، من الأرخص إلى الأغلى.',
         '<a href="../quelle-eau/">أي ماء تختار؟</a>: مياه قليلة الملح، خفيفة، غنية بالكالسيوم أو المغنيزيوم.',
-        '<a href="../rapports/">تقارير الشهر</a>: السعر الوسيط لكل علامة وتطوّره، محسوب من الأسعار المقروءة كل يوم.',
+        '<a href="../rapports/">تقارير الشهر</a>: السعر الوسيط لكل علامة وتطوّره، محسوب من الأسعار المقروءة كل يوم؛ وفي آخر السنة، <b>حصيلة</b> بسعر الستيكة شهرًا بشهر.',
         '<a href="../video/?lang=ar">الفيديو التقديمي</a> للموقع، لتشاركه.'])}
   {bloc("مجاني، على هاتفك", [
         "الموقع <b>مجاني تمامًا</b>، دون تسجيل ودون دفع.",
@@ -717,7 +717,7 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         f"Une page par magasin : {liens_mag}, avec le meilleur prix ailleurs pour comparer.",
         '<a href="../prix-stika/">Prix de la stika aujourd&#39;hui</a> : toutes les marques, de la moins chère à la plus chère.',
         '<a href="../quelle-eau/">Quelle eau choisir ?</a> : eaux peu salées, légères, riches en calcium ou en magnésium.',
-        '<a href="../rapports/">Rapports du mois</a> : prix médian par marque et évolution, calculés sur les prix relevés chaque jour.',
+        '<a href="../rapports/">Rapports du mois</a> : prix médian par marque et évolution, calculés sur les prix relevés chaque jour ; en fin d\'année, un <b>bilan</b> montre la stika mois par mois.',
         '<a href="../video/">Vidéo de présentation</a> du site, à partager.'])}
   {bloc("Gratuit, sur votre téléphone", [
         "Le site est <b>entièrement gratuit</b>, sans inscription et sans paiement.",

@@ -259,7 +259,9 @@ check("robots.txt laisse passer Googlebot, Bingbot et les autres", regle("Google
 // rapports du mois (18/10/2026, règle commune § 25) : mêmes règles de sécurité que les autres pages
 const moisRapports = existsSync(join(root, "rapports")) ? readdirSync(join(root, "rapports")).filter(m => /^\d{4}-\d{2}$/.test(m)) : [];
 const rapports = ["rapports/index.html", ...moisRapports.map(m => `rapports/${m}/index.html`)].filter(f => existsSync(join(root, f)));
-const toutesPages = ["index.html", ...guides, ...marques, ...rapports];
+// bilans de fin d'année (31/12/2026, idée 77) : rapports/AAAA/, mêmes règles que les autres pages
+const bilans = existsSync(join(root, "rapports")) ? readdirSync(join(root, "rapports")).filter(a => /^\d{4}$/.test(a)).map(a => `rapports/${a}/index.html`) : [];
+const toutesPages = ["index.html", ...guides, ...marques, ...rapports, ...bilans];
 // 08/11/2026 (plan SEO d'Ahmed, tous les sites) : titre <= 70 caractères et description <= 170 sur chaque page (Google coupe au-delà)
 { const dec = x => x.replace(/&#x27;|&#39;|&apos;/g, "’").replace(/&amp;/g, "&").replace(/&quot;/g, '"'), longs = [];
   for (const p of toutesPages) { const h = lire(p); const t = dec((h.match(/<title>([^<]*)<\/title>/) || [])[1] || ""), d = dec((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
@@ -502,6 +504,21 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
         && hh.includes("Un rapport de <b>Prix des Eaux de Tunisie</b>") && /name="description" content="Prix des Eaux de Tunisie — rapport du mois/.test(hh); })
     && lire("protection.js").includes('closest("button[data-partage-rapport]")') && lire("protection.js").includes("Rapport du mois de Prix des Eaux de Tunisie : ") && !lire("protection.js").includes("Prix des Eaux de Tunisie (prix-eau.clicvia.com)"));
   check("rapports : premier mois sans fausse évolution (« Premier rapport », pas de colonne Évolution)", (h0 => h0.includes("Premier rapport") && !h0.includes("<th>Évolution</th>"))(lire(`rapports/${ms[0]}/index.html`)));
+  // bilan de fin d'année (31/12/2026, idée 77) : chaque chiffre = médiane du mois × 6, recalculée depuis l'historique ; vraie période annoncée
+  for (const a of [...new Set(ms.map(x => x.slice(0, 4)))].filter(a => H.mois[a + "-12"] && ms.filter(x => x.startsWith(a)).length > 1)) {
+    const hb = existsSync(join(root, `rapports/${a}/index.html`)) ? lire(`rapports/${a}/index.html`) : "", ar = existsSync(join(root, `ar/rapports/${a}/index.html`)) ? lire(`ar/rapports/${a}/index.html`) : "";
+    const mb = ms.filter(x => x.startsWith(a)), noms = [...new Set(mb.flatMap(x => Object.keys(H.mois[x].marques)))];
+    const cases = page => Object.fromEntries([...page.matchAll(/<tr><td>(?:<bdi>)?(?:<a [^>]*>)?(?:<bdi>)?([^<]+)<[\s\S]*?<\/tr>/g)].map(t => [t[1], [...t[0].matchAll(/<td class='n'>([^<]*)<\/td>/g)].map(c => c[1])]));
+    const cf = cases(hb), ca = cases(ar);
+    const faux = noms.filter(n => mb.some((x, i) => { const v = HI.filter(j => j.date.slice(0, 7) === x && j.parMarque && j.parMarque[n]).map(j => j.parMarque[n]);
+      const c = (cf[n] || [])[i]; return v.length < 3 ? c !== "—" : !c || Math.abs(parseFloat(c.replace(",", ".")) - med(v) * 6) > 0.004; }));
+    check(`bilan ${a} : stika de chaque mois = 6 × médiane des prix relevés (${noms.length} marques), « — » sous 3 jours, mêmes chiffres en arabe` + (faux.length ? " — faux : " + faux.join(", ") : ""),
+      noms.length > 5 && !faux.length && JSON.stringify(cf) === JSON.stringify(ca));
+    check(`bilan ${a} : période vraie dans le titre, début des relevés dit, avertissement sur les écarts, bouton Partager à son adresse, dans la liste et le plan du site`,
+      (mb.length === 12 || (!/<title>[^<]*(bilan|année) 2\d{3}/i.test(hb) && hb.includes("Nos relevés commencent le"))) && hb.includes("Attention</strong> : un écart")
+      && (hb.match(new RegExp(`data-partage-rapport="https://prix-eau\\.clicvia\\.com/rapports/${a}/"`, "g")) || []).length === 2 && hb.includes('data-rapport-nom="Bilan de ')
+      && lire("protection.js").includes('getAttribute("data-rapport-nom")') && lire("rapports/index.html").includes(`href='${a}/'`) && sm.includes(`<loc>https://prix-eau.clicvia.com/rapports/${a}/</loc>`));
+  }
   check("pied de page des pages générées : lien « Rapports du mois »", lire("prix-stika/index.html").includes('href="../rapports/"') && lire("tools/build_guides.py").includes("Rapports du mois"));
 }
 
@@ -679,6 +696,7 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
     ["prix de la stika", ex("prix-stika/index.html"), /href="\.\.\/prix-stika\/"/],
     ["quelle eau choisir", ex("quelle-eau/index.html"), /href="\.\.\/quelle-eau\/"/],
     ["rapports du mois", ex("rapports/index.html"), /href="\.\.\/rapports\/"[^<]*>Rapports du mois<\/a> :/],
+    ["bilan de fin d'année", bilans.length > 0, /en fin d.année, un <b>bilan<\/b>/],
     ["vidéo de présentation", ex("video/index.html"), /href="\.\.\/video\/"/],
     ["installation sur le téléphone / hors connexion", ex("manifest.webmanifest") && ex("sw.js") && /serviceWorker/.test(prot), /installer sur votre téléphone[\s\S]{0,200}sans connexion/],
     ["statistiques anonymes sans cookies", /goatcounter/.test(acc), /sans cookies/],
@@ -753,7 +771,7 @@ check("cloche d'alerte qui vibre (.cloche-vibre, règle commune)", /\.cloche-vib
 //      avec son canonical, son bouton de langue (vrai lien vers l'autre adresse), des liens qui marchent, des titres arabes uniques.
 {
   const SITE = "https://prix-eau.clicvia.com/";
-  const frPages = ["index.html", ...guides, "prix-eau-carrefour/index.html", "prix-eau-geant/index.html", "a-propos/index.html", "fournisseurs/index.html", ...marques, ...rapports]
+  const frPages = ["index.html", ...guides, "prix-eau-carrefour/index.html", "prix-eau-geant/index.html", "a-propos/index.html", "fournisseurs/index.html", ...marques, ...rapports, ...bilans]
     .filter(f => existsSync(join(root, f)));
   const chemin = f => f.replace(/index\.html$/, "");
   const manquantes = frPages.filter(f => !existsSync(join(root, "ar/" + f)));

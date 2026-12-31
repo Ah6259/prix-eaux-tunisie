@@ -15,7 +15,7 @@ La commande et la livraison d'eau ne sont PAS encore ouvertes : le site compare 
 - [Prix de l'eau chez Géant Tunisie](https://prix-eau.clicvia.com/prix-eau-geant/) : bouteille et stika de chaque marque chez Géant, comparées à Carrefour.
 - [Prix de l'eau chez Aziza](https://prix-eau.clicvia.com/prix-eau-aziza/) : prix des eaux du magasin Aziza de Gabès, vus sur Glovo (application de livraison), comparés à Carrefour et Géant.
 - [Prix de l'eau chez Monoprix](https://prix-eau.clicvia.com/prix-eau-monoprix/) : prix des eaux du magasin Monoprix de Sfax (ou de Tunis), vus sur Glovo, comparés aux autres magasins.
-- [Rapports du mois](https://prix-eau.clicvia.com/rapports/) : prix médian de la bouteille de 1,5 L et de la stika par marque, la moins chère du mois et l'évolution, calculés sur les prix relevés chaque jour.
+- [Rapports du mois](https://prix-eau.clicvia.com/rapports/) : prix médian de la bouteille de 1,5 L et de la stika par marque, la moins chère du mois et l'évolution, calculés sur les prix relevés chaque jour ; bilan de fin d'année : https://prix-eau.clicvia.com/rapports/2026/ (de septembre à décembre 2026).
 - [Comment fonctionne le site ?](https://prix-eau.clicvia.com/a-propos/) : d'où viennent les prix, comment ils sont vérifiés, mises à jour, qui publie le site.
 - Une page par marque, par exemple [Safia](https://prix-eau.clicvia.com/marque/safia/), [Marwa](https://prix-eau.clicvia.com/marque/marwa/), [Sabrine](https://prix-eau.clicvia.com/marque/sabrine/), [Melliti](https://prix-eau.clicvia.com/marque/melliti/), [Aqualine](https://prix-eau.clicvia.com/marque/aqualine/) : prix de chaque format dans chaque magasin, composition et source de l'eau.
 

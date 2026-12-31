@@ -27,7 +27,7 @@ def _lignes(dessin, texte, police, largeur):
     return lignes + ([cur] if cur else [])
 
 
-def fabriquer(chemin_sortie, titre, mois, chiffre, sous_titre=""):
+def fabriquer(chemin_sortie, titre, mois, chiffre, sous_titre="", ruban="RAPPORT DU MOIS"):
     """Écrit l'image ; renvoie True, ou False si Pillow manque."""
     try:
         from PIL import Image, ImageDraw
@@ -38,7 +38,7 @@ def fabriquer(chemin_sortie, titre, mois, chiffre, sous_titre=""):
     d.rectangle([0, 0, 1200, 14], fill=TERRE)
     # ruban « Rapport du mois · octobre 2026 »
     f_ruban = _police("DejaVuSans-Bold.ttf", 30)
-    ruban = f"RAPPORT DU MOIS · {mois.upper()}"
+    ruban = f"{ruban} · {mois.upper()}"
     w = d.textlength(ruban, font=f_ruban)
     d.rounded_rectangle([64, 60, 64 + w + 40, 60 + 56], radius=12, fill=TERRE)
     d.text((84, 70), ruban, font=f_ruban, fill=(255, 255, 255))

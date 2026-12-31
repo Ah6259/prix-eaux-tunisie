@@ -1,10 +1,10 @@
 {
  "a-propos/index.html": {
-  "empreinte": "9af8973166de41b5",
+  "empreinte": "5a0c01ab00ba3520",
   "date": "2026-12-31"
  },
  "ar/a-propos/index.html": {
-  "empreinte": "c75802fcc558d331",
+  "empreinte": "2b0df4104ba37cc9",
   "date": "2026-12-31"
  },
  "ar/fournisseurs/index.html": {
@@ -191,8 +191,12 @@
   "empreinte": "2665e69acc6c8ba5",
   "date": "2026-12-31"
  },
+ "ar/rapports/2026/index.html": {
+  "empreinte": "c3fcaafdb86e29db",
+  "date": "2026-12-31"
+ },
  "ar/rapports/index.html": {
-  "empreinte": "0272f24acad00030",
+  "empreinte": "e0855602970a1630",
   "date": "2026-12-31"
  },
  "fournisseurs/index.html": {
@@ -379,8 +383,12 @@
   "empreinte": "252711c25b6141d5",
   "date": "2026-12-31"
  },
+ "rapports/2026/index.html": {
+  "empreinte": "b3b520ee354523f9",
+  "date": "2026-12-31"
+ },
  "rapports/index.html": {
-  "empreinte": "452b669f708f0923",
+  "empreinte": "c540c7af81b6fe4f",
   "date": "2026-12-31"
  },
  "video/index.html": {

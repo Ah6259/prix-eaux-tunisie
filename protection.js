@@ -103,7 +103,8 @@ document.addEventListener("click", function (e) {
   if (!b) return;
   var lien = b.getAttribute("data-partage-rapport"), titre = b.getAttribute("data-titre") || document.title;
   var ar = document.documentElement.lang === "ar";
-  var texte = titre + (ar ? "\nتقرير الشهر من أسعار الماء في تونس: " : "\nRapport du mois de Prix des Eaux de Tunisie : ");   // AUCUNE adresse ici : Facebook montrerait l'accueil
+  var nom = b.getAttribute("data-rapport-nom") || (ar ? "تقرير الشهر من أسعار الماء في تونس: " : "Rapport du mois de Prix des Eaux de Tunisie : ");   // bilan de fin d'année : son propre nom
+  var texte = titre + "\n" + nom;   // AUCUNE adresse ici : Facebook montrerait l'accueil
   try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "partage" + location.pathname, title: "Partage", event: true }); } catch (err) {}
   if (navigator.share) { navigator.share({ title: titre, text: texte, url: lien })["catch"](function () {}); return; }
   var fini = function () { b.classList.add("copie-ok"); setTimeout(function () { b.classList.remove("copie-ok"); }, 4000); };

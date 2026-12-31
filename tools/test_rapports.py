@@ -26,6 +26,16 @@ check("un mois FINI n'est plus jamais modifié", h["mois"]["2026-09"]["marques"]
 check("le mois en cours est recalculé chaque jour", h["mois"]["2026-10"]["au"] == "2026-10-04" and h["mois"]["2026-10"]["jours"] == 4)
 check("date de publication gardée (1er jour où la page a existé)", h["mois"]["2026-10"]["debut"] == "2026-10-03")
 check("mois précédent de janvier = décembre", R.mois_precedent("2027-01") == "2026-12")
+# bilan de fin d'année (31/12/2026, idée 77) : rapports/AAAA/
+def _h(ms):
+    return {"mois": {m: {"du": m + "-01", "au": m + "-28", "jours": n, "marques": {k: {"med": v} for k, v in q.items()},
+                         "stika_min": {"prix": 3.6, "date": m + "-01", "marques": ["A"]}} for m, n, q in ms}}
+_b = R.bilan(_h([("2026-09", 6, {"A": 0.6, "B": 0.7, "C": 0.5}), ("2026-12", 30, {"A": 0.6, "B": 0.8})]), "2026")
+check("bilan : une marque absente un mois = case vide, jamais un prix inventé", _b["marques"]["C"] == [0.5, None] and "C" not in _b["pleines"])
+check("bilan : marques stables, moins chère de chaque mois, mois court signalé",
+      _b["stables"] == ["A"] and _b["tete"]["2026-09"] == (0.5, ["C"]) and _b["courts"] == ["2026-09"])
+check("bilan : rien avant que décembre ait son rapport, ni avec un seul mois",
+      R.bilan(_h([("2027-01", 30, {"A": 1}), ("2027-02", 5, {"A": 1})]), "2027") is None and R.bilan(_h([("2027-12", 30, {"A": 1})]), "2027") is None)
 import re as _re
 from pathlib import Path as _P
 _rac = _P(__file__).resolve().parent.parent

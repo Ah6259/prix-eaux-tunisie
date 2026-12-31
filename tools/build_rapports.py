@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FICHIER = ROOT / "data" / "rapports.json"
 MIN_JOURS = 3
 VARIATION_MAX = 60
+NBSP = "\u00a0"
+MOIS_COURTS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 MOIS_AR = ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
@@ -292,7 +294,7 @@ def page_ar(m, d, prev, courant, ids, SITE, G):
                       json.dumps(ld, ensure_ascii=False), None, racine="../../", og_type="article", og_image=img, lang="ar")
 
 
-def apercu(m, titre_img, mt, chiffre, sous):
+def apercu(m, titre_img, mt, chiffre, sous, ruban="RAPPORT DU MOIS"):
     """Image d'aperçu propre à l'article (18/10/2026 : au partage, Facebook montrait l'image du site). Le nom dépend du contenu :
     quand les chiffres changent, nouvelle adresse, donc Facebook prend la nouvelle image. Sans Pillow : image générale du site."""
     import hashlib
@@ -306,7 +308,142 @@ def apercu(m, titre_img, mt, chiffre, sous):
     for f in os.listdir(dossier):
         if f.startswith("apercu-") and f != os.path.basename(rel):
             os.remove(os.path.join(dossier, f))
-    return rel if AP.fabriquer(os.path.join(racine, rel), titre_img, mt, chiffre, sous) else "assets/og-image-v7.jpg"
+    return rel if AP.fabriquer(os.path.join(racine, rel), titre_img, mt, chiffre, sous, ruban) else "assets/og-image-v7.jpg"
+
+
+# ---------------------------------------------------------------- bilan de fin d'année (31/12/2026, idée 77, « fais » d'Ahmed)
+# rapports/AAAA/ : la stika médiane de CHAQUE mois par marque, tirée des rapports du mois (data/rapports.json), aucun nouveau calcul.
+# Écrit dès que décembre a un rapport. La page dit toujours la vraie période (2026 : de septembre à décembre, relevés depuis le 25/09).
+JOURS_MOIS_COMPLET = 15   # un mois avec moins de jours de relevés est signalé (*) sous le tableau
+# magasins suivis pendant l'année : un écart peut venir d'un magasin ajouté, pas d'une vraie hausse (on compare le comparable)
+MAGASINS_ANNEE = {
+    "2026": ("Les magasins suivis ont changé pendant la période : Aziza est lu depuis le 28 novembre, Monoprix depuis le 22 décembre.",
+             "تغيّرت المغازات المتابَعة خلال الفترة: ⁨Aziza⁩ منذ 28 نوفمبر و⁨Monoprix⁩ منذ 22 ديسمبر."),
+}
+
+
+def bilan(hist, annee):
+    """Chiffres du bilan d'une année, ou None si décembre n'a pas de rapport (ou s'il n'y a qu'un mois)."""
+    ms = sorted(m for m in hist["mois"] if m[:4] == annee)
+    if len(ms) < 2 or ms[-1] != f"{annee}-12":
+        return None
+    H = hist["mois"]
+    noms = sorted({n for m in ms for n in H[m]["marques"]})
+    marques = {n: [(H[m]["marques"].get(n) or {}).get("med") for m in ms] for n in noms}
+    pleines = {n: v for n, v in marques.items() if all(v)}
+    d_min = min((H[m]["stika_min"] for m in ms), key=lambda s: (s["prix"], s["date"]))
+    tete = {}
+    for m in ms:
+        p = min(x["med"] for x in H[m]["marques"].values())
+        tete[m] = (p, sorted(n for n, x in H[m]["marques"].items() if x["med"] == p))
+    return {"mois": ms, "marques": marques, "pleines": pleines, "du": H[ms[0]]["du"], "au": H[ms[-1]]["au"], "jours": sum(H[m]["jours"] for m in ms),
+            "courts": [m for m in ms if H[m]["jours"] < JOURS_MOIS_COMPLET], "stika_min": d_min, "tete": tete,
+            "stables": sorted(n for n, v in pleines.items() if len(set(v)) == 1)}
+
+
+def page_bilan(annee, b, hist, fini, ids, SITE, G, lang="fr"):
+    """Page du bilan (français ou arabe) : mêmes chiffres dans les deux langues."""
+    ar = lang == "ar"
+    T = lambda f, a: a if ar else f
+    esc = G._esc
+    iso = (lambda s: G._iso(s)) if ar else (lambda s: s)
+    D = lambda v: G._dt(v, "ar") if ar else _dt(v)
+    nom_mois = lambda m: (MOIS_AR if ar else MOIS)[int(m[5:7]) - 1]
+    jour = jour_ar if ar else jour_txt
+    virgule = T(", ", "، ")
+    ms = b["mois"]
+    periode = f"{nom_mois(ms[0])} {T('à', 'إلى')} {nom_mois(ms[-1])} {annee}"
+    # marques présentes le dernier mois d'abord (de la moins chère à la plus chère), puis celles qui ont disparu des relevés
+    rang = sorted(b["marques"].items(), key=lambda x: (x[1][-1] is None, x[1][-1] or 0, x[0]))
+    lien = lambda n: f"<a href='../../marque/{ids[n]}/'>{esc(n)}</a>" if n in ids else esc(n)
+    stika = lambda v: "—" if v is None else f"{v * 6:.3f}".replace(".", ",")
+
+    def ecart(v):
+        e = variation(v[-1], v[0])
+        return "—" if e is None else f"{'+' if e > 0 else ''}{e}{NBSP}%"
+    lignes = "".join(f"<tr><td>{lien(n)}</td>" + "".join(f"<td class='n'>{stika(x)}</td>" for x in v) + f"<td class='n'>{ecart(v)}</td></tr>" for n, v in rang)
+    court = lambda m: nom_mois(m) if ar else MOIS_COURTS[int(m[5:7]) - 1]      # tableau entier visible à 390 px
+    entetes = "".join(f"<th>{court(m)}{'*' if m in b['courts'] else ''}</th>" for m in ms)
+    st = b["stika_min"]
+    tete = T(" ; ", "؛ ").join(f"{nom_mois(m)}{T(' : ', ': ')}{iso(esc(virgule.join(noms)))} ({iso(D(p * 6))})" for m, (p, noms) in b["tete"].items())
+    bref = [T("Stika la moins chère, mois par mois (prix médian) : ", "أرخص ستيكة، شهرًا بشهر (السعر الوسيط): ") + tete + ".",
+            T(f"Prix le plus bas vu sur toute la période : <strong>{D(st['prix'])}</strong> la stika, le {jour(st['date'])} ({esc(', '.join(st['marques']))}).",
+              f"أدنى سعر في كامل الفترة: <strong>{D(st['prix'])}</strong> للستيكة، يوم {jour(st['date'])} ({iso(esc('، '.join(st['marques'])))}).")]
+    if b["stables"]:
+        bref.append(T(f"Même prix médian tous les mois : {esc(', '.join(b['stables']))}.", f"السعر الوسيط نفسه في كل الأشهر: {iso(esc('، '.join(b['stables'])))}."))
+    bref.append(T(f"{len(b['pleines'])} marques ont un prix tous les mois, sur {len(b['marques'])} marques vues.",
+                  f"{len(b['pleines'])} علامة لها سعر في كل الأشهر، من أصل {len(b['marques'])} علامة شوهدت."))
+    statut = (T(f"Bilan définitif : {b['jours']} jours de relevés, du {jour(b['du'])} au {jour(b['au'])}.",
+                f"حصيلة نهائية: {b['jours']} يومًا من القراءات، من {jour(b['du'])} إلى {jour(b['au'])}.") if fini
+              else T(f"Chiffres au {jour(b['au'])}, mis à jour chaque jour jusqu'à la fin de décembre.", f"أرقام إلى غاية {jour(b['au'])}، تُحدَّث كل يوم حتى نهاية ديسمبر."))
+    avant = ("" if ms[0].endswith("-01") else
+             T(f" Nos relevés commencent le {jour(b['du'])} : ce bilan ne dit rien des prix d'avant cette date.",
+               f" تبدأ قراءاتنا يوم {jour(b['du'])}: لا تقول هذه الحصيلة شيئًا عن الأسعار قبل هذا التاريخ."))
+    courts = "".join(T(f"<br>* {nom_mois(m).capitalize()} : {hist['mois'][m]['jours']} jours de relevés seulement.",
+                       f"<br>* {nom_mois(m)}: {hist['mois'][m]['jours']} أيام من القراءات فقط.") for m in b["courts"])
+    change = MAGASINS_ANNEE.get(annee, ("", ""))[1 if ar else 0]
+    url = f"{SITE}/{'ar/' if ar else ''}rapports/{annee}/"
+    h1 = T(f"Prix de l'eau : {MOIS_COURTS[int(ms[0][5:7]) - 1]} à {MOIS_COURTS[int(ms[-1][5:7]) - 1]} {annee}", f"سعر الماء: {periode}")   # une ligne au téléphone
+    titre = T(f"Prix de l'eau en Tunisie, {periode} : bilan", f"سعر الماء في تونس، {periode}: الحصيلة")
+    desc = T(f"Bilan de {periode} : prix médian de la stika d'eau 1,5 L, mois par mois, pour {len(b['marques'])} marques en Tunisie. Prix relevés chaque jour, gratuit."
+             .replace("de octobre", "d'octobre").replace("de août", "d'août").replace("de avril", "d'avril"),
+             f"حصيلة {periode}: السعر الوسيط لستيكة الماء 1,5 لتر، شهرًا بشهر، لـ{len(b['marques'])} علامة في تونس. أسعار مقروءة كل يوم، مجانًا.")
+    nom_partage = T("Bilan de Prix des Eaux de Tunisie : ", "حصيلة من أسعار الماء في تونس: ")
+    bouton = bouton_partage(url, titre, lang).replace(" data-titre=", f' data-rapport-nom="{esc(nom_partage)}" data-titre=', 1)
+    mois_liens = " · ".join(f"<a href='../{m}/'>{nom_mois(m)} {annee}</a>" for m in ms)
+    corps = f"""
+  <p class="rp-signature">{T("Un bilan de <b>Prix des Eaux de Tunisie</b> · prix-eau.clicvia.com", "حصيلة من <b>أسعار الماء في تونس</b> · <bdi>prix-eau.clicvia.com</bdi>")}</p>
+  {bouton}
+  <section>
+    <p class="intro">{statut}{avant}</p>
+    <ul class="intro">{"".join(f"<li>{x}</li>" for x in bref)}</ul>
+  </section>
+  <section>
+    <h2>{T("La stika (6 × 1,5 L) mois par mois, en DT", "الستيكة (6 × 1,5 لتر) شهرًا بشهر، بالدينار")}</h2>
+    <div class="tableau-defile"><table class="guide-table magasin"><tr><th>{T("Marque", "العلامة")}</th>{entetes}<th>{T("Écart", "الفارق")}</th></tr>{lignes}</table></div>
+    <p class="intro">{T(f"Écart : entre {nom_mois(ms[0])} et {nom_mois(ms[-1])}. « — » : moins de {MIN_JOURS} jours de prix ce mois-là.", f"الفارق: بين {nom_mois(ms[0])} و{nom_mois(ms[-1])}. « — »: أقل من {MIN_JOURS} أيام من الأسعار في ذلك الشهر.")}{courts}</p>
+  </section>
+  <section>
+    <h2>{T("Comment lire ces chiffres", "كيف تُقرأ هذه الأرقام")}</h2>
+    <p class="intro">{T("Chaque jour, le robot garde pour chaque marque la bouteille d'eau plate 1,5 L la moins chère des magasins suivis. Le <strong>prix médian</strong> d'un mois est celui du milieu : la moitié des jours moins cher, l'autre moitié plus cher. La stika = 6 bouteilles. Aucune estimation : seulement des prix relevés.",
+      "كل يوم، يحتفظ الروبوت لكل علامة بأرخص قارورة ماء عادي 1,5 لتر في المغازات المتابَعة. <strong>السعر الوسيط</strong> للشهر هو الذي في الوسط: نصف الأيام أرخص منه والنصف الآخر أغلى. الستيكة = 6 قوارير. لا تقدير: فقط أسعار مقروءة.")}</p>
+    <p class="intro"><strong>{T("Attention", "انتباه")}</strong>{T(" : ", ": ")}{T("un écart n'est pas toujours une hausse ou une baisse décidée par la marque. Il peut aussi venir d'un magasin moins cher qui n'avait plus cette eau en stock.",
+      "الفارق ليس دائمًا زيادة أو تخفيضًا من العلامة. قد يأتي أيضًا من نفاد هذا الماء في المغازة الأرخص.")} {change}</p>
+  </section>
+  {bouton}
+  <section>
+    <h2>{T("Le détail de chaque mois", "تفاصيل كل شهر")}</h2>
+    <p class="intro">{mois_liens} · <a href="../">{T("tous les rapports", "كل التقارير")}</a></p>
+    <p class="intro">{T("Pour citer ces chiffres :", "للاستشهاد بهذه الأرقام:")} <em>{T("Source : Prix des Eaux de Tunisie, ", "المصدر: أسعار الماء في تونس، ")}<bdi>{url}</bdi></em></p>
+  </section>"""
+    cle = f"bilan-{annee}"
+    if cle not in _APERCUS:                                  # image française, la même pour les deux langues (comme les rapports du mois)
+        fr = f"{MOIS[int(ms[0][5:7]) - 1]} à {MOIS[int(ms[-1][5:7]) - 1]} {annee}"
+        _APERCUS[cle] = apercu(annee, "Prix de l’eau en bouteille en Tunisie, mois par mois", fr,
+                               f"Stika la moins chère vue : {_dt(st['prix'])}", f"Stika 6 × 1,5 L, prix médian · {len(b['marques'])} marques", ruban="BILAN")
+    img = _APERCUS[cle]
+    org = {"@type": "Organization", "name": "Prix des Eaux de Tunisie", "url": SITE + "/"}
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": titre[:110], "inLanguage": lang,
+           "datePublished": f"{annee}-12-31", "dateModified": max(b["au"], f"{annee}-12-31"), "url": url, "author": org, "publisher": org, "image": SITE + "/" + img},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": T("Accueil", "الرئيسية"), "item": SITE + T("/", "/ar/")},
+              {"@type": "ListItem", "position": 2, "name": T("Rapports du mois", "تقارير الشهر"), "item": SITE + T("/rapports/", "/ar/rapports/")},
+              {"@type": "ListItem", "position": 3, "name": periode, "item": url}]}]
+    return G._gabarit(SITE, f"rapports/{annee}", titre, desc, h1, corps, json.dumps(ld, ensure_ascii=False), None, racine="../../",
+                      og_type="article", og_image=img, lang=lang)
+
+
+def bilans(hist):
+    """{année: chiffres} de toutes les années qui ont un bilan."""
+    return {a: b for a in sorted({m[:4] for m in hist["mois"]}) if (b := bilan(hist, a))}
+
+
+def lignes_bilans(hist, lang):
+    """Lien(s) vers les bilans, en tête de la liste des rapports."""
+    return "".join(f"<li><a href='{a}/'><strong>" + (f"حصيلة {MOIS_AR[int(b['mois'][0][5:7]) - 1]} إلى ديسمبر {a}" if lang == "ar"
+                   else f"Bilan {MOIS[int(b['mois'][0][5:7]) - 1]} à décembre {a}") + "</strong></a> — "
+                   + (f"{len(b['marques'])} علامة، شهرًا بشهر" if lang == "ar" else f"{len(b['marques'])} marques, mois par mois") + "</li>"
+                   for a, b in sorted(bilans(hist).items(), reverse=True))
 
 
 def page_liste(hist, courant, SITE, G, lang="fr"):
@@ -316,7 +453,7 @@ def page_liste(hist, courant, SITE, G, lang="fr"):
         corps = f"""
   <section>
     <p class="intro">كل شهر، سعر الماء المعبّأ لكل العلامات المتابَعة، محسوب آليًا من الأسعار المقروءة كل يوم في المغازات. مجانًا.</p>
-    <ul class="intro">{items}</ul>
+    <ul class="intro">{lignes_bilans(hist, "ar")}{items}</ul>
   </section>"""
         return G._gabarit(SITE, "rapports", "تقارير الشهر: سعر الماء المعبّأ في تونس | أسعار الماء في تونس",
                           "كل شهر، السعر الوسيط لقارورة الماء 1,5 لتر وللستيكة لكل العلامات التي تُباع في تونس، الأرخص والتطوّر. "
@@ -328,7 +465,7 @@ def page_liste(hist, courant, SITE, G, lang="fr"):
   <section>
     <p class="intro">Chaque mois, le prix de l'eau en bouteille de toutes les marques suivies, calculé automatiquement sur les prix relevés
     chaque jour en magasin. Gratuit.</p>
-    <ul class="intro">{items}</ul>
+    <ul class="intro">{lignes_bilans(hist, "fr")}{items}</ul>
   </section>"""
     return G._gabarit(SITE, "rapports", "Rapports du mois : prix de l'eau en bouteille en Tunisie | Prix des Eaux de Tunisie",
                       "Chaque mois, le prix médian de la bouteille d'eau 1,5 L et de la stika pour toutes les marques vendues en Tunisie, "
@@ -356,6 +493,10 @@ def generer(data, SITE, G, fichier=None):
         prev = hist["mois"].get(mois_precedent(m))
         LG.ajouter(f"rapports/{m}/", page(m, d, prev, courant, ids, SITE, G), page(m, d, prev, courant, ids, SITE, G, "ar"))
         urls.append((f"{SITE}/rapports/{m}/", d["au"]))
+    for a, b in bilans(hist).items():
+        fini = serie[-1]["date"][:4] > a                     # premier relevé de l'année suivante : décembre est figé, le bilan aussi
+        LG.ajouter(f"rapports/{a}/", page_bilan(a, b, hist, fini, ids, SITE, G), page_bilan(a, b, hist, fini, ids, SITE, G, "ar"))
+        urls.append((f"{SITE}/rapports/{a}/", None))         # date du plan du site = dernier vrai changement (tools/lastmod.py)
     LG.ajouter("rapports/", page_liste(hist, courant, SITE, G), page_liste(hist, courant, SITE, G, "ar"))
     urls.insert(0, (f"{SITE}/rapports/", hist["mois"][courant]["au"]))
     return urls
