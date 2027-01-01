@@ -58,6 +58,10 @@ MAGASINS = [
     # 07/01/2027 : s'il a des eaux chaque jour, le lire en plus de Gabès (« de … à … selon le magasin », secours du matin).
     {"id": "aziza-mahdia", "nom": "Aziza Mahdia", "enseigne": "Aziza",
      "url": "https://glovoapp.com/fr/tn/mahdia/stores/magasins-aziza-mdh-1?content=eaux-c.50810722"},
+    # 01/01/2027 (idée 78 du carnet, accord d'Ahmed) : Medina Market Tunis (supérette, 16 eaux le 01/01) ; essai SILENCIEUX jusqu'au
+    # 08/01/2027 : ses prix bougent-ils, surtout Aziz 1,5 L à 0,500 et Bargou 1,5 L à 0,600 (aucun prix sur le site) ?
+    {"id": "medina-market-tunis", "nom": "Medina Market Tunis", "enseigne": "Medina Market",
+     "url": "https://glovoapp.com/fr/tn/tunis/stores/medina-market-tis?content=eaux-c.49340438"},
 ]
 
 # magasins affichés sur le site : relevé du soir gardé pour le robot des prix (Monoprix ajouté le 22/12/2026)

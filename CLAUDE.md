@@ -857,3 +857,7 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
   Le robot Facebook du portail ne publie que `rapports/AAAA-MM/` : le bilan n'est pas publié tout seul.
 - **Aziza Mahdia** : essai silencieux (`aziza-mahdia` de tools/essai_glovo.py). **Bilan le 07/01/2027** : s'il a des eaux chaque jour, le lire en plus de Gabès
   (Aziza n'a pas le même prix partout : Melliti 1,5 L 0,660 à Mahdia, 0,680 à Gabès). La recherche du matin donne le résultat à Ahmed ce jour-là.
+
+## 01/01/2027 — idée 78 (accord d'Ahmed)
+- **Medina Market Tunis** (supérette sur Glovo) : essai silencieux (`medina-market-tunis` de tools/essai_glovo.py), rien sur le site. **Bilan le 08/01/2027** :
+  ses prix bougent-ils, surtout Aziz et Bargou 1,5 L (aucun prix sur le site) ? La recherche du matin donne le résultat à Ahmed ce jour-là (suite possible : idée 79).
