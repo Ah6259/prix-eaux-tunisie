@@ -285,7 +285,10 @@ sur("CSP présente, sans script en ligne permis", s => /http-equiv="Content-Secu
 sur("aucun script dans la page (bloqué par la CSP)", s => !/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>/.test(s) && !/<[a-z]+ [^>]*\son(error|load|click)=/.test(s));
 sur("aucun gestionnaire d'événement en ligne (attribut on…=, bloqué par la CSP)", s => !/<[a-z][^>]*\son[a-z]+\s*=/i.test(s));
 check("app.js ne génère aucun attribut on…= dans son HTML (bloqué par la CSP)", !/\son[a-z]+=["'`]/.test(lire("app.js")));
-sur("statistiques GoatCounter (sans cookies) chargées, CSP compatible", s => s.includes('<script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+// 01/01/2027 : l'adresse comptée (préfixe du site + adresse officielle de la page) est écrite DANS la balise : count.js est async et
+// protection.js defer sur l'accueil, le compteur pouvait partir avant que le préfixe soit posé (visites comptées sans /prix-eaux-tunisie)
+const adresseGc = s => "/prix-eaux-tunisie" + ((s.match(/<link rel="canonical" href="https:\/\/prix-eau\.clicvia\.com(\/[^"]*)">/) || [])[1] || "ABSENTE");
+sur("statistiques GoatCounter (sans cookies) chargées, CSP compatible", s => s.includes(`<script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" data-goatcounter-settings='{"path":"${adresseGc(s)}"}' async src="https://gc.zgo.at/count.js"></script>`)
   && /script-src[^;]*https:\/\/gc\.zgo\.at/.test(s) && /connect-src[^;]*https:\/\/prix-eaux-tunisie\.goatcounter\.com/.test(s) && /img-src[^;]*https:\/\/prix-eaux-tunisie\.goatcounter\.com/.test(s));
 // manifeste : id UNIQUE = chemin du site (tous les sites d'Ahmed partagent ah6259.github.io ; sinon « déjà installée »)
 let man = {}; try { man = JSON.parse(lire("manifest.webmanifest")); } catch (e) {}

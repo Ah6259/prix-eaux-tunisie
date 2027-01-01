@@ -160,6 +160,22 @@ def _seo_langue(page, lang):
     return page
 
 
+# 01/01/2027 : count.js est « async » ; sur l'accueil, protection.js (qui pose window.goatcounter.path) est « defer » : quand le compteur
+# partait le premier, la visite était comptée SANS le préfixe du site. L'adresse à compter est maintenant écrite dans la balise du
+# compteur (réglage officiel de GoatCounter « data-goatcounter-settings ») : plus aucun ordre à respecter entre les scripts.
+# Pas de « defer » sur count.js : un compteur lent retarderait DOMContentLoaded, donc ce que protection.js et app.js préparent.
+PREFIXE_GC = "/prix-eaux-tunisie"
+COMPTEUR_GC = re.compile(r'<script data-goatcounter="([^"]+)"(?: data-goatcounter-settings=\'[^\']*\')?')
+
+
+def compteur(page):
+    """Adresse comptée = préfixe du site + adresse officielle (canonical) de la page. Sans effet si la page n'a pas de compteur."""
+    c = re.search(r'<link rel="canonical" href="https://[^/"]+(/[^"]*)">', page)
+    if not c:
+        return page                                    # le test du site refuse une page sans adresse dans son compteur
+    return COMPTEUR_GC.sub(lambda m: f'<script data-goatcounter="{m.group(1)}" data-goatcounter-settings=\'{{"path":"{PREFIXE_GC + c.group(1)}"}}\'', page)
+
+
 def finir(fr, ar, chemin):
     """Pages française et arabe d'un même chemin -> versions finales (hreflang, canonical, html lang/dir, bouton de langue,
     liens de la page arabe). Sans effet de bord ; refaire deux fois donne le même résultat (l'accueil est relu chaque nuit)."""
@@ -199,7 +215,7 @@ def finir(fr, ar, chemin):
     # (avant : Noto Sans Arabic de Google Fonts)
     ar = ar.replace('fonts/figtree-latin.woff2" as="font"', 'fonts/noto-kufi-arabic.woff2" as="font"', 1)
     ar = ar.replace('<meta name="apple-mobile-web-app-title" content="Prix Eaux">', '<meta name="apple-mobile-web-app-title" content="أسعار الماء">', 1)
-    return fr, ar
+    return compteur(fr), compteur(ar)
 
 
 def ajouter(chemin, fr, ar):
@@ -259,6 +275,7 @@ def page_unique(fichier):
     h2 = _sans_langues(h2)
     h2 = BOUTON.sub("", h2)
     h2 = re.sub(r'<meta property="og:locale:alternate" content="[^"]*">\n?', "", h2)
+    h2 = compteur(h2)
     if h2 != h:
         with open(fichier, "w", encoding="utf-8", newline="\n") as f:
             f.write(h2)

@@ -861,3 +861,8 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
 ## 01/01/2027 — idée 78 (accord d'Ahmed)
 - **Medina Market Tunis** (supérette sur Glovo) : essai silencieux (`medina-market-tunis` de tools/essai_glovo.py), rien sur le site. **Bilan le 08/01/2027** :
   ses prix bougent-ils, surtout Aziz et Bargou 1,5 L (aucun prix sur le site) ? La recherche du matin donne le résultat à Ahmed ce jour-là (suite possible : idée 79).
+
+## 01/01/2027 — visites de l'accueil comptées sans le préfixe du site (GoatCounter)
+- Depuis les scripts en `defer` de l'accueil, count.js (`async`) pouvait partir AVANT protection.js : « / » au lieu de « /prix-eaux-tunisie/ ». L'adresse comptée est maintenant écrite dans la
+  balise du compteur (`data-goatcounter-settings`, posé par `compteur()` de tools/langues.py d'après le canonical de chaque page ; ignoré par l'empreinte de tools/lastmod.py). Ne pas mettre
+  count.js en `defer` : un compteur lent retarderait la page. Test « statistiques GoatCounter » de test_site.mjs (adresse de chaque page).

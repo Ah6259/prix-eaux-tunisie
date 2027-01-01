@@ -18,6 +18,7 @@ from pathlib import Path
 MOIS = ("janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre|"
         "جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر|أكتوبر|نوفمبر|ديسمبر|يناير|فبراير|أبريل|مايو|يونيو|يوليو|أغسطس")
 _DATES = [
+    re.compile(r" data-goatcounter-settings='[^']*'"),   # adresse comptée par les statistiques : technique, pas le contenu (01/01/2027)
     re.compile(r"\?v=[\w.-]+"),
     re.compile(r"\d{4}-\d{2}-\d{2}(?:T[\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?"),
     re.compile(r"\d{1,2}/\d{1,2}/\d{4}"),

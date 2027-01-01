@@ -753,7 +753,7 @@ def generer(data, COMPO, SITE, ROOT, maj_fr):
     for m, (c, _) in RETIRES.items():
         d = ROOT / c
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page_retiree(m, SITE), encoding="utf-8", newline="\n")
+        (d / "index.html").write_text(LG.compteur(page_retiree(m, SITE)), encoding="utf-8", newline="\n")
     urls = []
     pages = (("prix-stika", lambda l: page_prix_stika(data, SITE, maj_fr, l)),
              ("quelle-eau", lambda l: page_quelle_eau(data, COMPO, SITE, maj_fr, l)),
