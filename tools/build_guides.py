@@ -14,6 +14,7 @@ import hashlib
 from pathlib import Path
 import json
 import os
+import re
 import sys
 import urllib.parse
 from datetime import datetime
@@ -414,6 +415,57 @@ def _mag(p, magasin, lang="fr"):
     return out + (f"<br><small>{f}</small>" if f else "")
 
 
+# Carrefour : code de magasin -> ville ou quartier (idée 80, 02/01/2027). Code inconnu (nouveau magasin) = son nom, sans « Carrefour (Market) ».
+LIEUX_CARREFOUR = {
+    "bizerte": "Bizerte", "bizerte_lcv": "Bizerte", "boumhal": "Boumhal", "boumhal_lcv": "Boumhal", "marsa": "La Marsa",
+    "marsa_express": "La Marsa", "tunis_livraison": "La Marsa", "sfax_mall": "Sfax", "sfax_jadida": "Sfax", "sfax_lafrane": "Sfax",
+    "sfax_express": "Sfax", "mof_lcv": "Sfax", "mos": "Sousse", "Khzema": "Sousse", "sahloul": "Sousse", "sousse_express": "Sousse",
+    "sousse_livraison": "Sousse", "ariana": "Ariana", "borj_cedria": "Borj Cédria", "cun": "Centre Urbain Nord", "djerba": "Djerba",
+    "midoun_lcv": "Djerba", "gabes": "Gabès", "gabes_lcv": "Gabès", "gammarth": "Gammarth", "ksarsaid": "Ksar Said",
+    "ksarsaid_lcv": "Ksar Said", "aouina": "L'Aouina", "gazelle": "La Gazelle", "mahdia": "Mahdia", "mahdia_lcv": "Mahdia",
+    "manar_city": "Manar City", "manar_city_lcv": "Manar City", "manzah9": "Menzah 9", "mourouj": "Mourouj 1", "hammamet": "Hammamet",
+    "mrezgua_lcv": "Hammamet", "lac2": "Tunisia Mall", "ennasr_1": "Ennasr 1"}
+MOINS_CHER_MAX = 6
+
+
+def moins_cher_ou(data):
+    """Eaux que quelques magasins Carrefour vendent MOINS CHER que le prix le plus courant (idée 80, 02/01/2027) :
+    [(marque, produit, prix bas, prix courant, [(lieu, tous ses magasins ?)])], la plus grosse économie d'abord.
+    Mêmes données et même garde-fou que fourchette() (plus du double = erreur probable : ignoré)."""
+    noms = data.get("magasins_carrefour") or {}
+    res = []
+    for b in data["brands"]:
+        for p in b.get("products") or []:
+            courant = p["prices"].get("Carrefour")
+            par = (p.get("par_mag") or {}).get("Carrefour") or {}
+            if courant is None or p.get("flavor") or not fourchette(p, "Carrefour") or min(par.values()) > courant - 0.001:
+                continue
+            bas, lieux = min(par.values()), {}
+            for code, v in par.items():
+                lieu = LIEUX_CARREFOUR.get(code) or re.sub(r"^Carrefour (Market )?", "", noms.get(code, code))
+                lieux.setdefault(lieu, []).append(abs(v - bas) < 0.0005)
+            res.append((b, p, bas, courant, sorted((l, all(x)) for l, x in lieux.items() if any(x))))
+    return sorted(res, key=lambda x: (-(x[3] - x[2]) / x[3], x[0]["name"], x[1]["liters"]))[:MOINS_CHER_MAX]
+
+
+def _bloc_moins_cher(data, lang="fr"):
+    T = lambda fr, ar: ar if lang == "ar" else fr
+    lignes = moins_cher_ou(data)
+    if not lignes:
+        return ""
+
+    def ou(lieux):
+        return T(", ", "، ").join((f"<bdi>{_esc(l)}</bdi>" if lang == "ar" else _esc(l))
+                                  + ("" if tous else T(" (certains magasins)", " (بعض المغازات)")) for l, tous in lieux)
+    tr = "".join(f"<tr><td><a href='../marque/{b['id']}/'>{_esc(b['name'])}</a> <small>{_fmt_l(p['liters'], lang)}</small></td>"
+                 f"<td>{ou(lieux)}</td><td class='n'>{_dt(bas, lang)}</td><td class='n'>{_dt(courant, lang)}</td></tr>"
+                 for b, p, bas, courant, lieux in lignes)
+    return (f"<section id='moins-cher-ou'><h2>{T('Où Carrefour est moins cher', 'أين Carrefour أرخص')}</h2>"
+            f"<p>{T('Le même Carrefour n’a pas partout le même prix. Aujourd’hui, ces bouteilles sont moins chères dans ces villes ou quartiers :', 'الأسعار ليست نفسها في كل مغازات Carrefour. اليوم، هذه القوارير أرخص في هذه المدن أو الأحياء:')}</p>"
+            f"<table class='guide-table magasin'><tr><th>{T('Marque', 'العلامة')}</th><th>{T('Où', 'أين')}</th><th>{T('Prix là-bas', 'السعر هناك')}</th>"
+            f"<th>{T('Prix courant', 'السعر الأكثر انتشارًا')}</th></tr>{tr}</table></section>")
+
+
 def page_magasin(data, magasin, SITE, maj_fr, lang="fr"):
     """Prix de l'eau chez un magasin : une ligne par produit (marque + format), le moins cher d'abord.
     Colonne « ailleurs dès » = meilleur prix des autres magasins suivis (pour comparer d'un coup d'œil)."""
@@ -469,6 +521,7 @@ def page_magasin(data, magasin, SITE, maj_fr, lang="fr"):
     {_partage(SITE, chemin, f"💧 سعر الماء في {nom_ar} اليوم: {court}.", lang)}
   </section>
   {tableau(lambda p: abs(p["liters"] - 1.5) < .01 and p["category"] == "plate", "ماء 1,5 لتر", fmt=False)}
+  {_bloc_moins_cher(data, "ar") if magasin == "Carrefour" else ""}
   {tableau(lambda p: p["liters"] <= .75, "قوارير صغيرة (0,5 لتر وأقل)")}
   {tableau(lambda p: not (abs(p["liters"] - 1.5) < .01 and p["category"] == "plate") and p["liters"] > .75, "أحجام أخرى وماء غازي")}
   <section><p class="sub">قارن مع: {autres} · <a href="../prix-stika/">كل العلامات</a> · <a href="../">المقارن</a>.</p></section>"""
@@ -486,6 +539,7 @@ def page_magasin(data, magasin, SITE, maj_fr, lang="fr"):
     {_partage(SITE, chemin, f"💧 Prix de l'eau chez {magasin} aujourd'hui : {court}.")}
   </section>
   {tableau(lambda p: abs(p["liters"] - 1.5) < .01 and p["category"] == "plate", "Eau 1,5 L", fmt=False)}
+  {_bloc_moins_cher(data) if magasin == "Carrefour" else ""}
   {tableau(lambda p: p["liters"] <= .75, "Petites bouteilles (0,5 L et moins)")}
   {tableau(lambda p: not (abs(p["liters"] - 1.5) < .01 and p["category"] == "plate") and p["liters"] > .75, "Autres formats et eau gazeuse")}
   <section><p class="sub">Comparer avec : {autres} · <a href="../prix-stika/">toutes les marques</a> · <a href="../">le comparateur</a>.</p></section>"""
@@ -612,8 +666,9 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         f"من المتاجر الإلكترونية لـ<b>{_iso('Carrefour')}</b> و<b>{_iso('Géant')}</b>، وعلى <b>{_iso('Glovo')}</b> لـ<b>{_iso('Aziza')}</b> و<b>{_iso('Monoprix')}</b>: روبوت يقرأ أسعارها آليًا كل ليلة ({liens_mag}).",
         f"<b>أسعار {_iso('Aziza')}</b> هي أسعار مغازتها في قابس كما تظهر على {_iso('Glovo')} (تطبيق توصيل)، ومكتوب تحتها « سعر على {_iso('Glovo')}، مغازة قابس ».",
         f"<b>أسعار {_iso('Monoprix')}</b> تُقرأ أيضًا على {_iso('Glovo')}: مغازة صفاقس، أو مغازة تونس إذا كانت صفاقس مغلقة؛ والمغازة المقروءة مكتوبة تحت كل سعر.",
-        f"لا نحتفظ بالسعر إلا إذا كان المنتوج <b>متوفرًا</b>. في Carrefour، يقرأ الموقع كل مغازة؛ وفي Géant، مغازتي {_iso('Tunis City')} و{_iso('Bourgo Mall')} (جربة). ويكتب « في N مغازة من M » تحت السعر إذا لم يكن الماء في كل المغازات.",
+        f"لا نحتفظ بالسعر إلا إذا كان المنتوج <b>متوفرًا</b>. في Carrefour، يقرأ الموقع كل مغازة؛ وفي Géant، مغازات {_iso('Tunis City')} و{_iso('Azur City')} (بن عروس) و{_iso('Bourgo Mall')} (جربة). ويكتب « في N مغازة من M » تحت السعر إذا لم يكن الماء في كل المغازات.",
         "إذا تغيّر السعر من مغازة إلى أخرى لنفس العلامة التجارية، يُكتب الفرق تحت السعر: « من 0,630 إلى 0,670 د.ت حسب المغازة » (مثال). السعر الكبير هو الأكثر انتشارًا في Carrefour، وسعر Tunis City في Géant.",
+        "<b>أين Carrefour أرخص</b>: تعرض <a href=\"../prix-eau-carrefour/\">صفحة Carrefour</a> المدن والأحياء التي تُباع فيها نفس القارورة بسعر أقل اليوم.",
         "المنتوج الذي لا تبيعه مغازة اليوم يُكتب أمامه « غير متوفر ».",
         "<b>مغازة Carrefour متاعي</b>: اختر مغازتك فوق الترتيب؛ تصبح أسعار Carrefour أسعار هذه المغازة بالذات، والماء غير الموجود في مخزونها يُكتب « غير متوفر ». يبقى اختيارك في هاتفك (لا يُرسل شيء).",
         f"إذا لم يجب متجر، تبقى آخر أسعاره معروضة {CP.MAX_JOURS_REPRISE}{N}أيام على الأكثر، ثم تُحذف.",
@@ -685,8 +740,9 @@ def page_a_propos(data, SITE, maj_fr, lang="fr"):
         f"Des boutiques en ligne et des applications de livraison des magasins <b>{mags}</b> : un robot lit leurs prix automatiquement chaque nuit ({liens_mag}).",
         "<b>Prix d'Aziza vus sur Glovo</b> : ce sont ceux de son magasin de Gabès, lus sur l'application de livraison Glovo ; ils portent la mention « prix vu sur Glovo, magasin de Gabès ».",
         "<b>Prix de Monoprix vus sur Glovo</b> aussi : magasin de Sfax, ou celui de Tunis si Sfax est fermé ; le magasin lu est écrit sous chaque prix.",
-        "Un prix n'est gardé que si le produit est <b>en stock</b>. Chez Carrefour, le site lit chaque magasin ; chez Géant, les magasins Tunis City et Bourgo Mall (Djerba). Il écrit « dans N magasins sur M » sous le prix quand l'eau n'est pas partout.",
+        "Un prix n'est gardé que si le produit est <b>en stock</b>. Chez Carrefour, le site lit chaque magasin ; chez Géant, les magasins Tunis City, Azur City (Ben Arous) et Bourgo Mall (Djerba). Il écrit « dans N magasins sur M » sous le prix quand l'eau n'est pas partout.",
         "Quand le prix change d'un magasin à l'autre de la même enseigne, l'écart est écrit sous le prix : « <b>de 0,630 à 0,670 DT selon le magasin</b> » (exemple). Le prix affiché en grand est le plus courant chez Carrefour, et celui de Tunis City chez Géant.",
+        "<b>Où Carrefour est moins cher</b> : la <a href=\"../prix-eau-carrefour/\">page Carrefour</a> montre les villes et quartiers où la même bouteille coûte moins cher aujourd'hui.",
         "Un produit qu'une enseigne ne vend pas aujourd'hui est marqué « non disponible ».",
         "<b>Mon Carrefour</b> : choisissez votre magasin Carrefour au-dessus du classement ; les prix Carrefour deviennent ceux de CE magasin, et une eau qu'il n'a pas en stock est marquée « non disponible ». Votre choix reste dans votre téléphone (rien n'est envoyé).",
         f"Si une boutique ne répond pas, ses derniers prix restent affichés {CP.MAX_JOURS_REPRISE}{N}jours au plus, puis ils sont retirés.",

@@ -328,7 +328,8 @@ def carrefour():
 # ---------------------------------------------------------------- Géant
 # Magasins Géant Drive lus (idée 61, « fais » d'Ahmed, 25/12/2026) : le 1er est le magasin PRINCIPAL (Géant en panne s'il est illisible) ;
 # les suivants complètent (à Djerba, 4 eaux absentes de Tunis City le 25/12). Un magasin complémentaire illisible ou vide = ignoré ce jour-là.
-GEANT_MAGASINS = ("tunis-city", "bourgo-mall")
+# 02/01/2027 (idée 71, accord d'Ahmed) : Azur City (Ben Arous), 8 jours de comparaison : mêmes prix que Tunis City, 3 eaux de plus.
+GEANT_MAGASINS = ("tunis-city", "bourgo-mall", "azur-city")
 
 
 def geant():

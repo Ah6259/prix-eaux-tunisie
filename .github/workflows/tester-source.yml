@@ -26,6 +26,18 @@ jobs:
             echo "=================== $u"
             rm -f page.html   # jamais la page du site précédent si celui-ci ne répond pas
             code=$(curl -sSL -m 30 -A "$UA" -o page.html -w "%{http_code}" "$u" || curl -sSLk -m 30 -A "$UA" -o page.html -w "%{http_code}" "$u" || echo ERREUR)
+            # idée 81 (02/01/2027) : 404 ou pas de réponse = un seul nouvel essai avec « www. » (geantdrive.tn ne marche qu'avec)
+            case "$code" in
+              *200|*30?|*403|*429) ;;
+              *) if ! echo "$u" | grep -qE '^https?://www\.'; then
+                   w=$(echo "$u" | sed -E 's#^(https?://)#\1www.#')
+                   rm -f page.html
+                   code2=$(curl -sSL -m 30 -A "$UA" -o page.html -w "%{http_code}" "$w" || curl -sSLk -m 30 -A "$UA" -o page.html -w "%{http_code}" "$w" || echo ERREUR)
+                   echo "SANS « www. » : $code ; NOUVEL ESSAI : $w"
+                   u="$w"; code="$code2"
+                 fi ;;
+            esac
+            [ -f page.html ] || : > page.html
             echo "CODE HTTP : $code   TAILLE : $(wc -c < page.html 2>/dev/null) octets"
             # Cloudflare = toujours un barrage ; « captcha » seulement sur une petite page (un formulaire de contact en a aussi)
             if grep -qiE "just a moment|cf-chl|attention required" page.html 2>/dev/null; then echo "BLOCAGE ANTI-ROBOT DÉTECTÉ"

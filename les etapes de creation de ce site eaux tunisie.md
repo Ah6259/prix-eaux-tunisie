@@ -544,3 +544,8 @@ ouveau site - procedure.md` (toutes les leçons du site de l'eau y sont).
   complètent (leur panne est ignorée ce jour-là) ; écrire « dans N magasins sur M » et, si le prix change, « de … à … selon le magasin ».
 - **Bilan de fin d'année (31/12/2026)** : le tirer des rapports du mois déjà calculés, annoncer la vraie période des relevés (jamais « l'année » si elle est
   incomplète), et dire qu'un écart peut venir d'un changement de magasins suivis.
+
+## 02/01/2027 — un magasin de plus et « où c'est moins cher »
+- Avant d'ajouter un magasin d'une enseigne déjà suivie : le comparer plusieurs jours avec le magasin principal (Géant Azur City : 8 jours, mêmes prix),
+  puis ajouter son code dans la liste du robot, avec un test « injoignable = ignoré ce jour-là ».
+- Quand une enseigne n'a pas le même prix partout, dire au visiteur OÙ c'est moins cher (ville), d'après les prix déjà relevés magasin par magasin.

@@ -1,11 +1,11 @@
 {
  "a-propos/index.html": {
-  "empreinte": "5a0c01ab00ba3520",
-  "date": "2026-12-31"
+  "empreinte": "b8e230806398ac1e",
+  "date": "2027-01-02"
  },
  "ar/a-propos/index.html": {
-  "empreinte": "2b0df4104ba37cc9",
-  "date": "2026-12-31"
+  "empreinte": "c2424f2d57bfdefa",
+  "date": "2027-01-02"
  },
  "ar/fournisseurs/index.html": {
   "empreinte": "8dc8c96c75176327",
@@ -156,7 +156,7 @@
   "date": "2027-01-02"
  },
  "ar/prix-eau-carrefour/index.html": {
-  "empreinte": "3083ae1b7ec130e1",
+  "empreinte": "dabb1a64bc31c661",
   "date": "2027-01-02"
  },
  "ar/prix-eau-geant/index.html": {
@@ -348,7 +348,7 @@
   "date": "2027-01-02"
  },
  "prix-eau-carrefour/index.html": {
-  "empreinte": "ada3d3d65758c4aa",
+  "empreinte": "4c0e0d82015dfb61",
   "date": "2027-01-02"
  },
  "prix-eau-geant/index.html": {

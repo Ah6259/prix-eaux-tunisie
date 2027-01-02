@@ -109,7 +109,8 @@ verifie("Géant : produit à quantité 0 écarté", not any(o["marque"] == "SAFI
 
 # 25/12/2026 (idée 61) : 2 magasins Géant lus (Tunis City principal, Bourgo Mall à Djerba)
 PAGES_GEANT = {"tunis-city": article("AQUALINE", "1.5L", "0,630", 50) + article("SAFIA", "1.5L", "0,690", 9),
-               "bourgo-mall": article("AQUALINE", "1.5L", "0,600", 20) + article("MELLITI", "1.5L", "0,610", 5) + article("SAFIA", "1.5L", "0,690", 0)}
+               "bourgo-mall": article("AQUALINE", "1.5L", "0,600", 20) + article("MELLITI", "1.5L", "0,610", 5) + article("SAFIA", "1.5L", "0,690", 0),
+               "azur-city": None}   # 02/01/2027 : 3e magasin (idée 71), d'abord injoignable : ignoré, tout reste « sur 2 »
 
 
 def faux_geant(url, *a, **k):
@@ -125,12 +126,18 @@ verifie("Géant : 2 magasins lus ; eau vendue à Djerba seulement -> gardée, [1
         g["MELLITI"]["prix"] == 0.61 and g["MELLITI"]["magasins"] == [1, 2] and g["SAFIA"]["magasins"] == [1, 2] and len(g) == 3
         and g["AQUALINE"]["prix"] == 0.63 and g["AQUALINE"]["magasins"] == [2, 2]
         and g["AQUALINE"]["par_mag"] == {"tunis-city": 0.63, "bourgo-mall": 0.6}, g)
+PAGES_GEANT["azur-city"] = article("AQUALINE", "1.5L", "0,630", 5) + article("CRISTALINE", "0.5L", "0,400", 8)
+g = {o["marque"]: o for o in c.geant()}
+verifie("Géant : 3 magasins lus (Azur City, idée 71) ; eau vendue à Azur City seulement -> gardée, [1, 3] ; partout -> [3, 3], prix de Tunis City",
+        set(g) == {"AQUALINE", "SAFIA", "MELLITI", "CRISTALINE"} and g["CRISTALINE"]["prix"] == 0.4 and g["CRISTALINE"]["magasins"] == [1, 3]
+        and g["AQUALINE"]["magasins"] == [3, 3] and g["AQUALINE"]["prix"] == 0.63, g)
+PAGES_GEANT["azur-city"] = None
 for cas in (None, ""):
     PAGES_GEANT["bourgo-mall"] = cas
     g = {o["marque"]: o for o in c.geant()}
     verifie(f"Géant : Djerba {'injoignable' if cas is None else 'sans rayon'} -> Tunis City seul, sans mention « sur 2 »",
             set(g) == {"AQUALINE", "SAFIA"} and all(o["magasins"] == [1, 1] for o in g.values()), g)
-PAGES_GEANT.update({"tunis-city": None, "bourgo-mall": article("MELLITI", "1.5L", "0,610", 5)})
+PAGES_GEANT.update({"tunis-city": None, "bourgo-mall": article("MELLITI", "1.5L", "0,610", 5), "azur-city": article("MELLITI", "1.5L", "0,610", 5)})
 try:
     c.geant()
     panne_ok = False
@@ -186,6 +193,19 @@ verifie("site : seules les enseignes suivies (Carrefour, Géant, Aziza, Monoprix
 verifie("site : Aziza et Monoprix (un seul magasin lu sur Glovo) ne sont jamais dites « non disponible », même pour une eau qu'elle n'a pas",
         all(not {"Aziza", "Monoprix"} & set(p.get("non_dispo") or []) for p in list(P.values()) + list(P2.values()))
         and (P.get(("Tiba", 1.5)) or {}).get("prices") == {"Aziza": 0.69})
+
+# 02/01/2027 (idée 80) : « Où Carrefour est moins cher » (build_guides.moins_cher_ou)
+import build_guides as bg  # noqa: E402
+_p = lambda courant, par: {"liters": 1.5, "category": "plate", "flavor": None, "prices": {"Carrefour": courant}, "par_mag": {"Carrefour": par}}
+essai = {"magasins_carrefour": {"neuf": "Carrefour Market Zarzis"}, "brands": [
+    {"id": "a", "name": "A", "products": [_p(0.64, {"bizerte": 0.61, "bizerte_lcv": 0.61, "sfax_mall": 0.61, "mof_lcv": 0.64, "ariana": 0.64, "neuf": 0.61})]},
+    {"id": "b", "name": "B", "products": [_p(0.64, {"bizerte": 0.64, "ariana": 0.69})]},          # seulement plus cher ailleurs : rien
+    {"id": "c", "name": "C", "products": [_p(0.64, {"bizerte": 0.1, "ariana": 0.64})]},           # plus du double : erreur probable, rien
+    {"id": "d", "name": "D", "products": [_p(0.64, {"bizerte": 0.64, "ariana": 0.64})]}]}
+r = bg.moins_cher_ou(essai)
+verifie("page Carrefour : moins cher à Bizerte (tous ses magasins), Sfax (certains), magasin inconnu = son nom ; rien si égal, plus cher ailleurs ou prix aberrant",
+        len(r) == 1 and r[0][2:] == (0.61, 0.64, [("Bizerte", True), ("Sfax", False), ("Zarzis", True)]), r)
+verifie("page Carrefour : aucun écart -> pas d'encadré", bg._bloc_moins_cher({"brands": essai["brands"][1:]}) == "")
 
 # le site affiche bien ces informations (app.js, pages marque, pages magasin)
 app = (ROOT / "app.js").read_text(encoding="utf-8")

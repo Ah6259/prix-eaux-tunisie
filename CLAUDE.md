@@ -866,3 +866,11 @@ vérification Google Search Console). Dans le dossier parent `_claude code proje
 - Depuis les scripts en `defer` de l'accueil, count.js (`async`) pouvait partir AVANT protection.js : « / » au lieu de « /prix-eaux-tunisie/ ». L'adresse comptée est maintenant écrite dans la
   balise du compteur (`data-goatcounter-settings`, posé par `compteur()` de tools/langues.py d'après le canonical de chaque page ; ignoré par l'empreinte de tools/lastmod.py). Ne pas mettre
   count.js en `defer` : un compteur lent retarderait la page. Test « statistiques GoatCounter » de test_site.mjs (adresse de chaque page).
+
+## 02/01/2027 — idées 71, 75, 80, 81 (« fais tout » d'Ahmed)
+- **Géant Azur City** (Ben Arous) = 3e magasin de `GEANT_MAGASINS` (collect_prices.py) ; Tunis City reste le PRINCIPAL ; « dans N magasins sur 3 ».
+- **« Où Carrefour est moins cher »** (`#moins-cher-ou` de `prix-eau-carrefour/` + ar/) : `moins_cher_ou()` de build_guides.py, 6 eaux au plus, d'après `par_mag` ;
+  ville ou quartier = `LIEUX_CARREFOUR` (nouveau magasin : à compléter, sinon son nom) ; « (certains magasins) » si tous ceux de la ville n'ont pas ce prix ;
+  rien si aucun écart. Tests : test_disponibilite.py, FONCTIONS de test_site.mjs.
+- **MG Maxi : NON ajouté** (1 eau par jour) ; essai silencieux jusqu'au 31/01/2027, n'en reparler le matin que s'il tient 7 jours de suite à 3 eaux ou plus.
+- `tester-source.yml` : 404 ou pas de réponse = un seul nouvel essai avec « www. » (jamais après un refus 403 / 429).
