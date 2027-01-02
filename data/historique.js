@@ -2585,7 +2585,7 @@ window.EAUX_HISTO = {
     "Melliti"
    ],
    "parMarque": {
-    "Aqualine": 0.67,
+    "Aqualine": 0.63,
     "Beya": 0.66,
     "Brima": 0.65,
     "Cristaline": 0.61,
