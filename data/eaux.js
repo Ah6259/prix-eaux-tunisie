@@ -1,5 +1,5 @@
 window.EAUX_DATA = {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "currency": "DT",
  "stores": [
   "Carrefour",
@@ -54,7 +54,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       13,
+       14,
        39
       ],
       "Géant": [
@@ -64,6 +64,7 @@ window.EAUX_DATA = {
      },
      "par_mag": {
       "Carrefour": {
+       "aouina": 0.42,
        "ariana": 0.42,
        "boumhal": 0.42,
        "boumhal_lcv": 0.42,
@@ -94,13 +95,14 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       20,
+       21,
        39
       ]
      },
      "par_mag": {
       "Carrefour": {
        "Khzema": 0.67,
+       "aouina": 0.67,
        "ariana": 0.67,
        "bizerte": 0.63,
        "bizerte_lcv": 0.63,
@@ -341,7 +343,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       37,
+       35,
        39
       ]
      },
@@ -358,8 +360,6 @@ window.EAUX_DATA = {
        "cun": 0.65,
        "djerba": 0.65,
        "ennasr_1": 0.65,
-       "gabes": 0.65,
-       "gabes_lcv": 0.65,
        "gammarth": 0.65,
        "hammamet": 0.66,
        "ksarsaid": 0.65,
@@ -403,7 +403,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       31,
+       29,
        39
       ]
      },
@@ -425,8 +425,6 @@ window.EAUX_DATA = {
        "ksarsaid": 0.9,
        "ksarsaid_lcv": 0.9,
        "lac2": 0.9,
-       "mahdia": 0.9,
-       "mahdia_lcv": 0.9,
        "manar_city": 0.9,
        "manar_city_lcv": 0.9,
        "manzah9": 0.9,
@@ -866,6 +864,12 @@ window.EAUX_DATA = {
       "Géant": 0.69,
       "Monoprix": 0.69
      },
+     "magasins": {
+      "Carrefour": [
+       38,
+       39
+      ]
+     },
      "par_mag": {
       "Carrefour": {
        "Khzema": 0.69,
@@ -881,7 +885,6 @@ window.EAUX_DATA = {
        "ennasr_1": 0.69,
        "gabes": 0.69,
        "gabes_lcv": 0.69,
-       "gammarth": 0.69,
        "gazelle": 0.69,
        "hammamet": 0.69,
        "ksarsaid": 0.69,
@@ -1490,7 +1493,7 @@ window.EAUX_DATA = {
      },
      "magasins": {
       "Carrefour": [
-       8,
+       9,
        39
       ],
       "Géant": [
@@ -1502,6 +1505,7 @@ window.EAUX_DATA = {
       "Carrefour": {
        "ariana": 0.4,
        "borj_cedria": 0.4,
+       "cun": 0.4,
        "gabes": 0.4,
        "gabes_lcv": 0.4,
        "gazelle": 0.4,
@@ -2269,7 +2273,8 @@ window.EAUX_DATA = {
      "prices": {
       "Carrefour": 0.69,
       "Géant": 0.69,
-      "Monoprix": 0.69
+      "Monoprix": 0.69,
+      "Aziza": 0.74
      },
      "par_mag": {
       "Carrefour": {
@@ -2345,7 +2350,22 @@ window.EAUX_DATA = {
    "types": [
     "plate"
    ],
-   "products": [],
+   "products": [
+    {
+     "liters": 1.5,
+     "format": "1.5 L",
+     "category": "plate",
+     "flavor": null,
+     "img": null,
+     "prices": {
+      "Aziza": 0.69
+     },
+     "non_dispo": [
+      "Carrefour",
+      "Géant"
+     ]
+    }
+   ],
    "img_credit": {
     "credit": "Photo : Open Food Facts, CC BY-SA",
     "source": "Open Food Facts",
@@ -2525,20 +2545,20 @@ window.EAUX_DATA = {
  ],
  "statut_sources": {
   "carrefour": {
-   "dernier_ok": "2027-01-01",
+   "dernier_ok": "2027-01-02",
    "nb": 38,
    "par_magasin": true
   },
   "geant": {
-   "dernier_ok": "2027-01-01",
+   "dernier_ok": "2027-01-02",
    "nb": 38
   },
   "aziza": {
-   "dernier_ok": "2027-01-01",
-   "nb": 7
+   "dernier_ok": "2027-01-02",
+   "nb": 9
   },
   "monoprix": {
-   "dernier_ok": "2027-01-01",
+   "dernier_ok": "2027-01-02",
    "nb": 8
   }
  },
